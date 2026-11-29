@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-11-28T01:54:18Z",
- "briefNote": "Saturday crawl: news gathered via web search (feeds and CoinCarp could not be fetched today); token-sale lists, ETF data and weekly sections carried over.",
+ "updatedAt": "2026-11-29T01:55:09Z",
+ "briefNote": "Sunday crawl: news, ETF flows and macro gathered via web search (RSS feeds, Farside and CoinCarp could not be fetched today); token-sale lists, unlocks and weekly sections carried over.",
  "brief": [
-  "**BTC & sentiment:** bitcoin bounced toward ~$61.5K after Thanksgiving, then slipped back under $60K on Friday even as Wall Street rallied; a ~$7B month-end options expiry has rolled off. The Fear & Greed index sits around 10, deep in extreme fear, and ETH is trading below $1,650.",
-  "**ETFs:** US markets were shut on 26 Nov; the last reported spot ETH day was a $68.5M outflow on 25 Nov (ninth straight), with net assets near $8.9B. Spot BTC funds have lost roughly $5.4B in November, their worst month on record, and spot SOL funds saw a small $0.9M outflow on 27 Nov.",
-  "**Macro:** a quiet weekend. Next week brings China PMIs (30 Nov), Eurozone flash HICP and US ISM manufacturing/JOLTS (1 Dec), ISM services (3 Dec) and the November jobs report on 4 Dec, ahead of the 8–9 Dec FOMC.",
-  "**Hyperliquid:** HYPE rebounded after Franklin Templeton said it will add the token to a crypto ETF in December; a supply update shows ~49M HYPE burned so far.",
-  "**Liquidity watch:** CryptoQuant says a lasting BTC recovery needs USDT supply to start growing again; ~12K ETH tied to this year's Binance hack moved on-chain.",
-  "**Policy:** Fidelity filed for a spot LINK ETF, ESMA plans to overhaul the EU MiCA register by 2027, and Injective is lobbying the SEC to allow on-chain order books for tokenized stocks.",
-  "**Unlocks (next 3 days):** Falcon Finance releases ~$21M of FF (~6% of circulating) on 29 Nov, then Sui's monthly ~$8M unlock lands on 1 Dec."
+  "**BTC & sentiment:** bitcoin drifted around $59.5K on Saturday after Friday's bounce faded, in thin weekend trade. Sentiment stays in extreme fear (Fear & Greed near 10) and ETH remains below $1,650.",
+  "**ETFs:** spot ETH funds lost another $69.3M in the half-day session on 27 Nov, a tenth straight outflow day; spot BTC ETFs are closing out their worst month on record (~$5.4B out in November). Next flows print Monday 30 Nov.",
+  "**World Liberty shock:** Trump-backed WLFI fell more than 50% overnight on 28 Nov and its USD1 stablecoin briefly lost its peg (around $0.94–0.96). Watch for knock-on stress in DeFi markets that use USD1 as collateral.",
+  "**Macro:** quiet weekend; the Fed's pre-FOMC blackout has started. Next week: China PMIs (30 Nov–1 Dec), Eurozone flash HICP and US ISM manufacturing/JOLTS (1 Dec), ADP (2 Dec), ISM services and jobless claims (3 Dec), then November payrolls on 4 Dec ahead of the 8–9 Dec FOMC.",
+  "**Hyperliquid:** HYPE is holding up better than most alts after Franklin Templeton said it will add the token to a crypto ETF in December; ~49M HYPE has been burned to date.",
+  "**Policy:** Fidelity's spot LINK ETF filing and ESMA's plan to overhaul the MiCA register by 2027 remain the week's main regulatory threads; BNB Chain has also outlined a new high-throughput L1 architecture.",
+  "**Unlocks (next 3 days):** Falcon Finance releases ~$21M of FF (~6% of circulating) today, 29 Nov; Sui's monthly ~$8M unlock follows on 1 Dec."
  ],
  "launches": [
   {
@@ -378,6 +378,38 @@
   {
    "chain": "Market",
    "date": "28 Nov",
+   "source": "The Washington Post",
+   "title": "Trump-backed crypto token plunges by more than 50 percent overnight",
+   "summary": "World Liberty Financial's WLFI token lost more than half its value in a day, adding to pressure on an already fearful market.",
+   "url": "https://www.washingtonpost.com/business/2026/11/28/trump-backed-crypto-token-plunges-by-more-than-50-percent-overnight/"
+  },
+  {
+   "chain": "Market",
+   "date": "28 Nov",
+   "source": "Bloomingbit",
+   "title": "USD1 Depegs to $0.96 as World Liberty Financial's WLFI Token Plunges",
+   "summary": "The USD1 stablecoin tied to World Liberty slipped to about 96 cents as the WLFI sell-off spread, with some reports showing lows near 94 cents.",
+   "url": "https://en.bloomingbit.io/feed/news/125435"
+  },
+  {
+   "chain": "Market",
+   "date": "28 Nov",
+   "source": "KuCoin News",
+   "title": "Ethereum spot ETFs recorded a $69.27 million net outflow on November 27, marking the 10th consecutive day of outflows.",
+   "summary": "US spot ether funds lost another $69M in the half-day post-Thanksgiving session, extending their outflow run to ten trading days.",
+   "url": "https://www.kucoin.com/news/flash/ethereum-spot-etfs-record-69-27m-net-outflow-on-november-27-marking-10th-consecutive-day-of-outflows"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "28 Nov",
+   "source": "Eurasia Business News",
+   "title": "Crypto Market Today, November 28, 2026: Bitcoin Near $59,500 as Friday’s Rebound Fades",
+   "summary": "Bitcoin hovered around $59.5K on Saturday after its brief Friday bounce faded in thin weekend trading.",
+   "url": "https://eurasiabusinessnews.com/2026/11/28/crypto-market-today-november-28-2026-bitcoin-near-59500-as-fridays-rebound-fades/"
+  },
+  {
+   "chain": "Market",
+   "date": "28 Nov",
    "source": "TokenPost",
    "title": "Crypto Fear and Greed Index Falls to 10 in Extreme Fear Range",
    "summary": "The sentiment gauge sank to 10, deep in extreme fear, despite bitcoin's late-week bounce.",
@@ -582,167 +614,15 @@
    "title": "Solana Changelog: November 26, 2026",
    "summary": "The Solana team's regular roundup of recent client, tooling and protocol changes.",
    "url": "https://solana.com/news/solana-changelog-november-26-2026"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "25 Nov",
-   "source": "The Crypto Times",
-   "title": "Hyperliquid (HYPE) Price Drops 7% as Abraxas Capital Exits, SFC Alert Weighs",
-   "summary": "HYPE slid after Abraxas Capital unwound its position and a Hong Kong SFC warning added pressure.",
-   "url": "https://www.cryptotimes.io/2026/11/25/hyperliquid-hype-price-drops-7-as-abraxas-capital-exits-sfc-alert-weighs/"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "25 Nov",
-   "source": "The Block",
-   "title": "Bitcoin falls below $58,000 as CoinShares' Butterfill sees 'tail end of the bear market'",
-   "summary": "BTC slid under $58K midweek while CoinShares' research head argued the downturn is in its late stages.",
-   "url": "https://www.theblock.co/news/markets/2026-11-25-bitcoin-falls-below-58000-coinshares-butterfill-sees-tail-end-bear-market-446678"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "25 Nov",
-   "source": "Motley Fool",
-   "title": "Crypto Market Today, Nov. 25: Bitcoin, Ethereum, and Solana as Short Liquidations Fuel Fragile Rebound",
-   "summary": "A wave of short liquidations lifted majors off their lows, though the bounce looked thin.",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/11/25/crypto-market-today-nov-25-bitcoin-ethereum-and-solana-as-short-liquidations-fuel-fragile-rebound/"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "25 Nov",
-   "source": "Cointelegraph",
-   "title": "Bitcoin wallets holding 10 to 10,000 BTC have shed 150,000 BTC since November 2",
-   "summary": "Santiment data shows mid-size and whale wallets cutting holdings as BTC fell about a quarter this month.",
-   "url": "https://x.com/Cointelegraph/status/2125666128567447838"
-  },
-  {
-   "chain": "Market",
-   "date": "25 Nov",
-   "source": "KuCoin/SoSoValue",
-   "title": "Ethereum spot ETFs record $64.02M net outflow on November 24, marking 8th consecutive day of outflows",
-   "summary": "US spot ether funds extended their redemption streak to eight sessions, with ETHA the largest seller.",
-   "url": "https://www.kucoin.com/news/flash/ethereum-spot-etfs-record-64-02m-net-outflow-on-november-24-marking-8th-consecutive-day-of-outflows"
-  },
-  {
-   "chain": "Market",
-   "date": "25 Nov",
-   "source": "CoinCentral",
-   "title": "Bitcoin ETFs Shed $232M as Ethereum Records Eighth Day of Outflows",
-   "summary": "Spot BTC funds lost roughly $232M on 24 Nov, adding to November's record redemptions.",
-   "url": "https://coincentral.com/bitcoin-etfs-shed-232m-as-ethereum-records-eighth-day-of-outflows"
-  },
-  {
-   "chain": "Market",
-   "date": "25 Nov",
-   "source": "CNBC",
-   "title": "PCE inflation report October 2026: Fed's preferred inflation gauge accelerated to 3.8%",
-   "summary": "Headline PCE rose to 3.8% y/y in October and core prices beat forecasts ahead of the December FOMC.",
-   "url": "https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html"
-  },
-  {
-   "chain": "Market",
-   "date": "25 Nov",
-   "source": "Advisor Perspectives",
-   "title": "Q3 GDP Second Estimate: Real GDP At 4.3%, Higher Than Expected",
-   "summary": "US Q3 growth was revised up to 4.3% from 3.4%, driven by business and AI-related investment.",
-   "url": "https://www.advisorperspectives.com/dshort/updates/2026/11/25/gdp-gross-domestic-product-q3-2026-second-estimate"
-  },
-  {
-   "chain": "Market",
-   "date": "25 Nov",
-   "source": "The Block",
-   "title": "Justice Department takes aim at billions in crypto fraud proceeds in historic 'largest ever crackdown'",
-   "summary": "The DOJ announced a sweeping effort to seize crypto fraud proceeds worth billions.",
-   "url": "https://www.theblock.co/news/regulation/2026-11-25-justice-department-takes-aim-billions-crypto-fraud-proceeds-largest-ever-crackdown-446711"
-  },
-  {
-   "chain": "Market",
-   "date": "25 Nov",
-   "source": "The Block",
-   "title": "Sens. Warren, Van Hollen lead push to scrap SEC's Regulation Crypto and innovation exemption",
-   "summary": "Democratic senators are pressing the SEC to withdraw its new crypto rulebook and innovation exemption.",
-   "url": "https://www.theblock.co/news/regulation/2026-11-25-warren-van-hollen-lead-push-scrap-sec-regulation-crypto-innovation-exemption-446756"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "25 Nov",
-   "source": "The Block",
-   "title": "Fidelity files for spot Chainlink ETF with planned Nasdaq listing",
-   "summary": "Fidelity registered a spot LINK fund aimed at Nasdaq, adding to the queue of altcoin ETFs.",
-   "url": "https://www.theblock.co/news/business/2026-11-25-fidelity-chainlink-etf-nasdaq-listing-446735"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "25 Nov",
-   "source": "The Block",
-   "title": "Aave Labs publicly launches savings app as balances top $63 million",
-   "summary": "Aave opened its consumer savings app to the public after deposits passed $63M in early access.",
-   "url": "https://www.theblock.co/news/defi/2026-11-25-aave-labs-publicly-launches-savings-app-as-balances-top-63-million-446674"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "25 Nov",
-   "source": "crypto.news",
-   "title": "Ethereum drops 29% in a month. Can ETH hold $1,650?",
-   "summary": "ETH is down nearly 30% over the month and traders are watching the $1,650 area as support.",
-   "url": "https://crypto.news/ethereum-price-drops-29-percent-1650-support/"
-  },
-  {
-   "chain": "Base",
-   "date": "25 Nov",
-   "source": "TokenPost",
-   "title": "Chain flows: Base leads with $73.41 million net inflow as Ethereum loses $212.47 million",
-   "summary": "Bridge data shows capital rotating into Base while Ethereum mainnet saw the biggest net outflow.",
-   "url": "https://tokenpost.com/news/investing/62522"
-  },
-  {
-   "chain": "Arbitrum",
-   "date": "25 Nov",
-   "source": "Crypto Daily",
-   "title": "ARB Slides 15% in a Week Even as Robinhood Chain Assets Jump 67% on Arbitrum Tech",
-   "summary": "ARB fell sharply on the week even as assets on Arbitrum-built Robinhood Chain grew strongly.",
-   "url": "https://cryptodaily.co.uk/2026/11/arb-slides-15-in-a-week-even-as-robinhood-chain-assets-jump-67-on-arbitrum-tech"
-  },
-  {
-   "chain": "BSC",
-   "date": "25 Nov",
-   "source": "QuantMirror",
-   "title": "LayerZero Opens Canton Coin Bridge to BNB Smart Chain",
-   "summary": "LayerZero enabled bridging of Canton Network's token to BNB Smart Chain.",
-   "url": "https://quantmirror.org/news/layerzero-opens-canton-coin-bridge-to-bnb-smart-chain-32c35ba1"
-  },
-  {
-   "chain": "Solana",
-   "date": "25 Nov",
-   "source": "crypto.news",
-   "title": "Solana falls to $66.75 as traders watch the $65 low",
-   "summary": "SOL gave back its rebound and slipped toward the $65 level that has held several times.",
-   "url": "https://crypto.news/solana-price-66-78-rebound-fades/"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "25 Nov",
-   "source": "Crypto Economy",
-   "title": "Bitcoin Falls Below $59K as HYPE Leads Altcoin Sell-Off With 8% Drop",
-   "summary": "HYPE dropped about 8% to lead altcoin losses as BTC lost $59K.",
-   "url": "https://crypto-economy.com/bitcoin-falls-below-59k-as-hype-leads-altcoin/"
-  },
-  {
-   "chain": "Tron",
-   "date": "25 Nov",
-   "source": "Crypto Briefing",
-   "title": "Tron average transaction fees drop 60% since August 2025 energy price cut",
-   "summary": "Tron's average fees are down about 60% since its energy price reduction last year.",
-   "url": "https://cryptobriefing.com/tron-network-fees-halved-energy-price-cut/"
   }
  ],
  "launchSource": "CoinCarp",
  "launchSourceUrl": "https://www.coincarp.com/past-ido/",
  "etf": {
   "eth": {
-   "source": "Farside Investors (history) + SoSoValue daily reports",
-   "asOf": "2026-11-25",
-   "cumulative": 11028840000,
+   "source": "Farside Investors (history) + SoSoValue daily reports (via KuCoin/Bloomingbit)",
+   "asOf": "2026-11-27",
+   "cumulative": 10959570000,
    "aum": 8870000000,
    "last7d": null,
    "days": [
@@ -3145,6 +3025,10 @@
     {
      "date": "2026-11-25",
      "flow": -68510000
+    },
+    {
+     "date": "2026-11-27",
+     "flow": -69270000
     }
    ],
    "last30d": null,
@@ -3636,15 +3520,8 @@
   ]
  },
  "macro": {
-  "source": "Federal Reserve calendar (Nov/Dec 2026), Newsquawk weekly calendar 23-27 Nov 2026, LiteFinance weekly calendar (GMT times), letterstoayounginvestor & Six Sigma Research week-ahead, forexfundamentals (EZ HICP); CNBC/Advisor Perspectives/StockAnalysis for 25 Nov actuals",
+  "source": "Federal Reserve calendar (Nov/Dec 2026), Newsquawk & LiteFinance weekly calendars, Investrade/Finviz week of 30 Nov–4 Dec 2026; some dates follow the usual release schedule (marked)",
   "events": [
-   {
-    "time": "2026-11-27T18:00:00Z",
-    "event": "US stock market early close (day after Thanksgiving)",
-    "region": "US",
-    "impact": "medium",
-    "note": "13:00 ET; bond market also closes early"
-   },
    {
     "time": "2026-11-30T00:00:00Z",
     "allDay": true,
@@ -3652,6 +3529,13 @@
     "region": "CN",
     "impact": "medium",
     "note": "date per usual month-end schedule, not confirmed"
+   },
+   {
+    "time": "2026-12-01T01:45:00Z",
+    "event": "China RatingDog/Caixin manufacturing PMI (Nov)",
+    "region": "CN",
+    "impact": "medium",
+    "note": "usual first-business-day slot, not confirmed"
    },
    {
     "time": "2026-12-01T10:00:00Z",
@@ -3666,6 +3550,20 @@
     "region": "US",
     "impact": "medium",
     "note": "10:00 ET standard time"
+   },
+   {
+    "time": "2026-12-02T13:15:00Z",
+    "event": "US ADP private payrolls (Nov)",
+    "region": "US",
+    "impact": "medium",
+    "note": "8:15 ET; usual schedule, not confirmed"
+   },
+   {
+    "time": "2026-12-03T13:30:00Z",
+    "event": "US weekly initial jobless claims",
+    "region": "US",
+    "impact": "medium",
+    "note": "8:30 ET"
    },
    {
     "time": "2026-12-03T15:00:00Z",
