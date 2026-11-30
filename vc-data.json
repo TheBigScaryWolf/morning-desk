@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-23",
+ "updatedAt": "2026-11-30",
  "note": "Hand-collected from public reporting, SEC filings (Form D / Form ADV via third-party mirrors) and fund letters. Every figure links to its source. Returns are only what has been publicly reported; most crypto funds never disclose them.",
  "aliases": {
   "a16z": "a16z crypto",
@@ -812,6 +812,26 @@
    "hq": "USA",
    "about": "Coinbase's balance-sheet investing arm; no outside LPs, so no fund raises or reported returns.",
    "funds": []
+  },
+  "TB Ventures": {
+   "aliases": [
+    "TB Ventures",
+    "TBV"
+   ],
+   "type": "Hybrid token + equity VC",
+   "hq": "Singapore",
+   "aum": [],
+   "funds": [
+    {
+     "name": "TBV Fund I",
+     "size": "$30M",
+     "date": "2026-11",
+     "status": "first close",
+     "note": "First close announced 26 Nov 2026 against a $30M target; first-close amount not disclosed. Hybrid strategy: ~60% rules-based buys of tokens with on-chain revenue/buybacks/fee-sharing, ~40% seed/Series A equity in stablecoin, AI-agent, infra and RWA tokenization companies.",
+     "url": "https://www.tokenpost.com/news/business/63142"
+    }
+   ],
+   "perf": []
   }
  },
  "types": {
