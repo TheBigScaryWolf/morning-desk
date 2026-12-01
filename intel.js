@@ -1,16 +1,15 @@
 // Written by the morning crawl.
 window.INTEL = {
- "updatedAt": "2026-11-30T02:08:29Z",
- "briefNote": "Monday crawl: news via The Block/CoinDesk/crypto.news pages and web search (main RSS feeds, Farside and CoinCarp could not be fetched, so token-sale lists are carried over); unlocks, macro, funding, hiring and ecosystem refreshed.",
+ "updatedAt": "2026-12-01T01:55:11Z",
+ "briefNote": "Daily crawl: news via web search (RSS feeds, Farside and CoinCarp could not be fetched this run, so token-sale lists and ETF days are carried over); macro and unlocks pruned to the current window.",
  "brief": [
-  "**BTC & sentiment:** bitcoin lost Friday's bounce and dipped toward $58.5K on Sunday, ending the week near $59.4K (−2%); ETH sits around $1,620–1,660. Sentiment is still extreme fear (Fear & Greed ~10).",
-  "**ETFs:** spot ETH funds have now bled for ten straight sessions (−$69.3M on 27 Nov), with assets down to ~$8.7B; spot BTC ETFs end November with record outflows of roughly $5.8B. Monday's flows print tomorrow morning.",
-  "**Macro:** China's official PMIs are out today and the US calendar is empty; tomorrow brings Eurozone flash HICP, ISM manufacturing and JOLTS, then ADP (Wed), ISM services (Thu) and Friday's November payrolls (consensus ~90K) ahead of the 9 Dec FOMC, where prediction markets lean heavily toward a 25bp hike.",
-  "**World Liberty:** WLFI kept sliding over the weekend (down ~65% on the week and ~95% from its peak) after the USD1 wobble; Bitway (BTW) ran up ~77% the other way.",
-  "**BNB Chain:** Woori Bank is exploring a cross-border stablecoin pilot on BNB Chain, while POTS Money lost ~$5.7M after an attacker used a governance key to mint and dump IBS.",
-  "**Security & policy:** leading cryptographers formed a disclosure group for cryptographic breaks amid AI-cryptanalysis rumours; prediction-market court fights and the FTX/Justin Sun rescue revelations round out the weekend.",
-  "**Ecosystems:** LayerZero's Zero mainnet is slated for today; last week saw SBI/SMFG/Solana Foundation launch SBI Solana Global and Sei ship v6.8.",
-  "**Unlocks (next 3 days):** Bitway releases ~$136M of BTW (~3.3% of circulating) on 2 Dec; Kite (~$15M, 3.8%) and Sui (~$8.5M) unlock on 1 Dec. Hyperliquid's ~$650M core-contributor unlock follows on 6 Dec."
+  "**BTC & sentiment:** bitcoin closed November near $59K, down nearly 25% for the month and its worst since 2022 (about $350B of value lost); it opened December roughly 2% lower and sentiment remains in extreme fear.",
+  "**ETFs:** spot ETH funds posted a ninth straight week of outflows (−$287M last week; assets ~$8.7B), and BlackRock's BTC and ETH ETFs together lost close to $6B in November. Monday's daily print is not out yet.",
+  "**Macro today:** Eurozone flash HICP (10:00 UTC), then US ISM manufacturing and JOLTS plus Fed Vice Chair Bowman's House testimony (15:00 UTC). ADP Wednesday, ISM services Thursday and November payrolls Friday set up the 9 Dec FOMC.",
+  "**Strategy & indexes:** Strategy (MSTR) drops out of MSCI's equity indexes after the 30 Nov close, a potential passive-selling headwind for the largest corporate BTC holder.",
+  "**Miners & AI:** bitcoin miners and AI-compute names rallied on Monday even as BTC held below $60K, extending the miner-to-AI decoupling.",
+  "**XRPL & Solana:** tokenized fund value on the XRP Ledger has grown roughly tenfold to $3.2B; Solana stays weak with its spot ETFs seeing outflows.",
+  "**Unlocks (next 3 days):** this week's unlocks total about $408M. Kite (~$15M, 3.8%), Sui (~$8.5M) and EigenCloud (~$3.8M) release today; Bitway's ~$136M (3.3% of circulating) lands on 2 Dec and ICNT (~$5.9M, 5.6%) on 3 Dec. Hyperliquid's ~$650M contributor unlock follows on 6 Dec."
  ],
  "launches": [
   {
@@ -379,6 +378,102 @@ window.INTEL = {
  "news": [
   {
    "chain": "Market",
+   "date": "1 Dec",
+   "source": "FXStreet",
+   "title": "Anthropic AI research: Are Bitcoin and Ethereum at risk?",
+   "summary": "Analysis argues the recent AI cryptanalysis research poses no immediate threat to BTC or ETH signatures.",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-ethereum-face-no-immediate-threat-from-anthropic-ai-research-202612010101"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "1 Dec",
+   "source": "IT Times",
+   "title": "Crypto Prices on Dec. 1: BTC Drops 2.02%, JST Surges 11.78%",
+   "summary": "Bitcoin opened December about 2% lower while JST led the gainers.",
+   "url": "https://www.ittimes.com/news/articleView.html?idxno=88259"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "30 Nov",
+   "source": "Bloomberg",
+   "title": "Bitcoin Sheds $350 Billion in Worst Month Since 2022 Crypto Rout",
+   "summary": "Bitcoin's November slide wiped roughly $350 billion off its market value, its weakest month in four years.",
+   "url": "https://www.bloomberg.com/news/articles/2026-11-30/bitcoin-sheds-350-billion-in-worst-month-since-2022-crypto-rout"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "30 Nov",
+   "source": "CoinDesk",
+   "title": "Live updates: Bitcoin closes out November near the lows, losing nearly 25%",
+   "summary": "BTC finished the month close to its lows, down almost a quarter over November.",
+   "url": "https://www.coindesk.com/tech/2026/11/30/live-news-tech-futures-rise-premarket-as-bitcoin-holds-near-usd59-000"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "30 Nov",
+   "source": "CoinDesk",
+   "title": "Bitcoin (BTC) price set for worst month since 2022 as stocks rally, put options dominate",
+   "summary": "Equities bounced while bitcoin lagged and options traders kept buying downside protection.",
+   "url": "https://www.coindesk.com/markets/2026/11/30/bitcoin-set-for-november-drop-as-stocks-rebound-options-traders-turn-to-puts"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "30 Nov",
+   "source": "The Block",
+   "title": "Crypto mining and AI-related stocks surge as bitcoin trades below $60,000",
+   "summary": "Miners pivoting to AI compute rallied on Monday even as BTC stayed under $60K.",
+   "url": "https://theblock.co/news/markets/2026-11-30-mining-ai-stocks-surge-bitcoin-trades-below-60000-448135"
+  },
+  {
+   "chain": "Market",
+   "date": "30 Nov",
+   "source": "CoinDesk",
+   "title": "Strategy’s (MSTR) exit from MSCI equity indexes may weigh on bitcoin’s price: Crypto Daily",
+   "summary": "Strategy leaves MSCI's equity indexes after the 30 Nov close, a possible source of passive selling pressure.",
+   "url": "https://www.coindesk.com/daybook-us/2026/11/30/strategy-s-msci-index-exit-may-weigh-on-bitcoin-s-price"
+  },
+  {
+   "chain": "Market",
+   "date": "30 Nov",
+   "source": "TokenPost",
+   "title": "Ether Spot ETFs Post $287 Million Outflow in Ninth Straight Week",
+   "summary": "US spot ether funds logged a ninth consecutive week of net redemptions.",
+   "url": "https://www.tokenpost.com/news/investing/64787"
+  },
+  {
+   "chain": "Market",
+   "date": "30 Nov",
+   "source": "The Crypto Times",
+   "title": "BlackRock's Bitcoin and Ethereum ETFs Lose Nearly $6B in November",
+   "summary": "BlackRock's spot BTC and ETH funds together saw close to $6B leave during the month.",
+   "url": "https://www.cryptotimes.io/2026/11/30/blackrocks-bitcoin-and-ethereum-etfs-lose-nearly-6b-in-november/"
+  },
+  {
+   "chain": "Market",
+   "date": "30 Nov",
+   "source": "TokenPost",
+   "title": "Weekly token unlocks: $408 million scheduled, led by BTW and FF",
+   "summary": "About $408M of tokens unlock this week, with Bitway and Falcon Finance the largest.",
+   "url": "https://www.tokenpost.com/news/investing/65082"
+  },
+  {
+   "chain": "Solana",
+   "date": "30 Nov",
+   "source": "Tradingpedia",
+   "title": "Solana Falters as ETF Outflows, Bearish Signals Persist",
+   "summary": "SOL stays weak as its spot ETFs see outflows and technicals lean bearish.",
+   "url": "https://tradingpedia.com/2026/11/30/solana-falters-as-etf-outflows-bearish-signals-persist"
+  },
+  {
+   "chain": "XRPL",
+   "date": "30 Nov",
+   "source": "Wisevoter",
+   "title": "XRP Ledger Tokenized Funds Hit $3.2 Billion",
+   "summary": "Token Terminal data shows tokenized fund value on XRPL up about tenfold to $3.2B.",
+   "url": "https://wisevoter.com/world/2026/11/30/xrp-ledger-tokenized-funds-reach-3-2-billion"
+  },
+  {
+   "chain": "Market",
    "date": "29 Nov",
    "source": "Cointelegraph",
    "title": "Anthropic lattice 'advance' report, K-shaped crypto recovery: Hodler's Digest",
@@ -576,118 +671,6 @@ window.INTEL = {
    "title": "U.S. Spot Solana ETFs Record $0.9 Million Net Outflow on Nov. 27",
    "summary": "US spot SOL funds saw a small net outflow in the shortened post-Thanksgiving session.",
    "url": "https://www.tokenpost.com/news/investing/63950"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "27 Nov",
-   "source": "Bloomberg",
-   "title": "Bitcoin Bucks Wall Street Rally as It Slips Back Below $60,000",
-   "summary": "Bitcoin fell back under $60K on Friday even as US equities posted a strong rally.",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-27/bitcoin-bounces-as-optimism-returns-to-markets-after-holiday"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "27 Nov",
-   "source": "CoinDesk",
-   "title": "Bitcoin, rising with stocks, is on course to end its seven-week losing streak",
-   "summary": "Earlier in the session BTC was tracking toward its first weekly gain in eight weeks, though it lagged the stock rebound.",
-   "url": "https://www.coindesk.com/markets/2026/11/27/bitcoin-on-course-to-end-seven-week-losing-streak-while-trailing-stock-rebound"
-  },
-  {
-   "chain": "Market",
-   "date": "27 Nov",
-   "source": "The Block",
-   "title": "CryptoQuant says bitcoin price recovery needs USDT supply growth",
-   "summary": "CryptoQuant argues a sustained BTC recovery depends on renewed expansion in Tether's supply.",
-   "url": "https://www.theblock.co/news/markets/2026-11-27-cryptoquant-bitcoin-price-recovery-usdt-supply-growth-447560"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "27 Nov",
-   "source": "Decrypt",
-   "title": "$7 Billion in Bitcoin Options Just Expired: Here’s What It Means",
-   "summary": "A large month-end BTC options expiry rolled off on Deribit, removing a pin on price heading into December.",
-   "url": "https://decrypt.co/384154/7-billion-bitcoin-options-just-expired-what-it-means"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "27 Nov",
-   "source": "Decrypt",
-   "title": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different",
-   "summary": "Decrypt walks through on-chain and market charts suggesting this downturn differs from past cycles.",
-   "url": "https://decrypt.co/384177/bitcoin-4-scary-charts-crypto-winter-bear-market"
-  },
-  {
-   "chain": "Market",
-   "date": "27 Nov",
-   "source": "CoinMarketCap",
-   "title": "Crypto News Today: Binance Ends Freeze, Fidelity Files LINK ETF",
-   "summary": "Daily wrap: Binance lifted a freeze and Fidelity filed for a spot Chainlink ETF.",
-   "url": "https://coinmarketcap.com/academy/article/crypto-news-today-nov-27-2026"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "27 Nov",
-   "source": "Crypto Briefing",
-   "title": "Franklin Templeton to add Hyperliquid's HYPE token to crypto ETF in December",
-   "summary": "Franklin Templeton plans to include HYPE in one of its crypto index ETFs next month, lifting the token.",
-   "url": "https://cryptobriefing.com/franklin-templeton-to-add-hyperliquids-hype-token-to-crypto-etf-in-december/"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "27 Nov",
-   "source": "TokenPost",
-   "title": "Hyperliquid Burns Nearly 49.36 Million HYPE in Supply Update",
-   "summary": "A supply update shows close to 49.4M HYPE burned so far through fees and buybacks.",
-   "url": "https://www.tokenpost.com/news/investing/63889"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "27 Nov",
-   "source": "TokenPost",
-   "title": "Nearly 12,000 ETH Moves From Wallet Tied to 2026 Binance Hack",
-   "summary": "Close to 12K ETH linked to this year's Binance exploit moved on-chain, drawing tracker attention.",
-   "url": "https://www.tokenpost.com/news/technology/63725"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "27 Nov",
-   "source": "crypto.news",
-   "title": "Ethereum slides below $1,650 as ETF outflows top $523M",
-   "summary": "ETH dropped under $1,650 as spot ETH funds extended a long run of outflows.",
-   "url": "https://crypto.news/ethereum-price-below-1650-1605-support/"
-  },
-  {
-   "chain": "Market",
-   "date": "27 Nov",
-   "source": "Crypto Briefing",
-   "title": "ESMA plans overhaul of EU MiCA crypto register by 2027",
-   "summary": "The EU markets regulator intends to revamp its public MiCA register of crypto firms by 2027.",
-   "url": "https://cryptobriefing.com/esma-overhaul-mica-crypto-register-2027"
-  },
-  {
-   "chain": "Market",
-   "date": "27 Nov",
-   "source": "crypto.news",
-   "title": "Three major crypto policy battles take shape in Washington ahead of 2027",
-   "summary": "An outlook on the key US crypto policy fights lining up for next year.",
-   "url": "https://crypto.news/three-major-crypto-policy-battles-take-shape/"
-  },
-  {
-   "chain": "Market",
-   "date": "27 Nov",
-   "source": "KuCoin",
-   "title": "U.S. Spot Bitcoin ETFs Record $5.39 Billion Outflows in November 2026",
-   "summary": "Spot BTC funds have shed about $5.4B this month, the heaviest monthly outflow on record.",
-   "url": "https://www.kucoin.com/news/flash/u-s-spot-bitcoin-etfs-record-5-39-billion-outflows-in-november-2026"
-  },
-  {
-   "chain": "Market",
-   "date": "27 Nov",
-   "source": "Bitcoin.com News",
-   "title": "Injective Urges SEC to Open Tokenized Stock Trading to Order Books",
-   "summary": "Injective asked the SEC to let tokenized equities trade on on-chain order books.",
-   "url": "https://news.bitcoin.com/regulation-and-legal/injective-urges-sec-open-tokenized-stock-trading-order-books"
   }
  ],
  "launchSource": "CoinCarp",
@@ -3787,13 +3770,6 @@ window.INTEL = {
   "source": "BLS 2026 release schedule; ISM ROB calendar; Census retail schedule; BEA schedule; federalreserve.gov Dec 2026 calendar; NBS China 2026 release calendar; ESRI Japan; RBA/ECB/BoJ/BoE meeting calendars; TradingKey & Rio Times week-ahead (29 Nov 2026)",
   "events": [
    {
-    "time": "2026-11-30T01:30:00Z",
-    "event": "China NBS official manufacturing & non-manufacturing PMIs (Nov)",
-    "region": "CN",
-    "impact": "medium",
-    "note": "Already released (09:30 Beijing)"
-   },
-   {
     "time": "2026-12-01T01:45:00Z",
     "event": "China RatingDog manufacturing PMI (Nov)",
     "region": "CN",
@@ -3951,15 +3927,6 @@ window.INTEL = {
  "unlocks": {
   "source": "Tokenomist (token pages + Token Unlocks data via PANews/TokenPost/BlockBeats); gaps filled from Bitcoin Sistemi weekly schedule and TokenWorth calendar. Dates UTC.",
   "items": [
-   {
-    "date": "2026-11-30",
-    "token": "KMNO",
-    "name": "Kamino",
-    "valueUsd": 5100000,
-    "pctCirc": 2.66,
-    "recipients": "",
-    "url": "https://www.tokenpost.com/news/investing/64482"
-   },
    {
     "date": "2026-12-01",
     "token": "KITE",
