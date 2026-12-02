@@ -1,14 +1,15 @@
 {
- "updatedAt": "2026-12-01T01:55:11Z",
- "briefNote": "Daily crawl: news via web search (RSS feeds, Farside and CoinCarp could not be fetched this run, so token-sale lists and ETF days are carried over); macro and unlocks pruned to the current window.",
+ "updatedAt": "2026-12-02T01:55:16Z",
+ "briefNote": "Crawled 2026-12-02 01:55 UTC. RSS feeds and CoinCarp were unreachable this run, so news came from search and the token-sale lists are unchanged.",
  "brief": [
-  "**BTC & sentiment:** bitcoin closed November near $59K, down nearly 25% for the month and its worst since 2022 (about $350B of value lost); it opened December roughly 2% lower and sentiment remains in extreme fear.",
-  "**ETFs:** spot ETH funds posted a ninth straight week of outflows (−$287M last week; assets ~$8.7B), and BlackRock's BTC and ETH ETFs together lost close to $6B in November. Monday's daily print is not out yet.",
-  "**Macro today:** Eurozone flash HICP (10:00 UTC), then US ISM manufacturing and JOLTS plus Fed Vice Chair Bowman's House testimony (15:00 UTC). ADP Wednesday, ISM services Thursday and November payrolls Friday set up the 9 Dec FOMC.",
-  "**Strategy & indexes:** Strategy (MSTR) drops out of MSCI's equity indexes after the 30 Nov close, a potential passive-selling headwind for the largest corporate BTC holder.",
-  "**Miners & AI:** bitcoin miners and AI-compute names rallied on Monday even as BTC held below $60K, extending the miner-to-AI decoupling.",
-  "**XRPL & Solana:** tokenized fund value on the XRP Ledger has grown roughly tenfold to $3.2B; Solana stays weak with its spot ETFs seeing outflows.",
-  "**Unlocks (next 3 days):** this week's unlocks total about $408M. Kite (~$15M, 3.8%), Sui (~$8.5M) and EigenCloud (~$3.8M) release today; Bitway's ~$136M (3.3% of circulating) lands on 2 Dec and ICNT (~$5.9M, 5.6%) on 3 Dec. Hyperliquid's ~$650M contributor unlock follows on 6 Dec."
+  "**BTC & sentiment:** bitcoin opened December with a bounce back above $60K (briefly over $61K) as leverage returned, but the Fear & Greed index is still around 12 and analysts call the rebound fragile with corporate buying stalled.",
+  "**ETFs:** spot ETH funds lost ~$131M on both Monday and Tuesday, extending the outflow streak to 11 sessions; spot BTC ETFs closed November with a record $6.2B of redemptions.",
+  "**Macro today:** US ADP private payrolls at 13:15 UTC. Thursday brings ISM services and jobless claims, Friday the November jobs report, then the FOMC decision on 9 Dec and November CPI on 10 Dec.",
+  "**Hyperliquid:** Fidelity registered a Hyperliquid fund trust (no ETF commitment yet) as the DEX printed ~$314B of November perp volume.",
+  "**Stablecoins & WLFI:** Ripple's RLUSD has overtaken World Liberty's USD1 by ~$280M after USD1's depeg; World Liberty repaid its Dolomite debt and WLFI bounced ~33%.",
+  "**BNB Chain:** executive director Nina Rong is stepping down as the ecosystem prepares a new L1, and BSC's Jenner hard fork is set for 8 Dec.",
+  "**Miners & treasuries:** Hut 8 signed a $7.2B, 18-year AI data-centre lease, while Trump Media borrowed $450M against its BTC to refinance debt.",
+  "**Unlocks (next 3 days):** Bitway's ~$136M (3.3% of circulating) unlock lands today alongside smaller Q and ENA releases; ICNT (~$5.9M, 5.6%) follows on 3 Dec, and Hyperliquid's ~$650M contributor unlock is due 6 Dec."
  ],
  "launches": [
   {
@@ -377,6 +378,150 @@
  "news": [
   {
    "chain": "Market",
+   "date": "2 Dec",
+   "source": "PANews",
+   "title": "Ethereum Spot ETFs Record $131 Million in Total Net Outflows Yesterday, Extending Streak to 11 Consecutive Days",
+   "summary": "Tuesday brought another ~$131M of ether ETF redemptions, making it eleven negative days in a row.",
+   "url": "https://panews.io/articles/01a22fff-95cb-7122-8155-6fe90abce90a"
+  },
+  {
+   "chain": "Market",
+   "date": "2 Dec",
+   "source": "TokenPost",
+   "title": "U.S. Spot Solana ETFs Post $1.53 Million Net Inflow on Dec. 1",
+   "summary": "Solana ETFs saw a small net inflow on Tuesday after a run of outflows.",
+   "url": "https://www.tokenpost.com/news/investing/66521"
+  },
+  {
+   "chain": "BSC",
+   "date": "2 Dec",
+   "source": "The Crypto Times",
+   "title": "BNB Chain Executive Nina Rong Exits as Network Prepares New Layer-1",
+   "summary": "BNB Chain's executive director is stepping down after a year as the ecosystem readies a new layer-1 network.",
+   "url": "https://www.cryptotimes.io/2026/12/02/bnb-chain-executive-nina-rong-exits-as-network-prepares-new-layer-1/"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "1 Dec",
+   "source": "CoinDesk",
+   "title": "Bitcoin (BTC) price tops $61,000 as leverage returns and put options unwind",
+   "summary": "BTC bounced back above $61K after November's rout as traders re-levered and closed out downside hedges.",
+   "url": "https://www.coindesk.com/markets/2026/12/01/bitcoin-bounces-above-usd61-000-after-worst-month-since-2022-as-etf-outflows-hit-ninth-day"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "1 Dec",
+   "source": "CoinDesk",
+   "title": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed: Crypto Daily",
+   "summary": "The daily briefing argues the bounce looks fragile with treasury-company buying paused and ETF redemptions continuing.",
+   "url": "https://www.coindesk.com/daybook-us/2026/12/01/bitcoin-rebound-on-thin-ice-as-corporate-accumulation-stalls-etfs-bleed"
+  },
+  {
+   "chain": "Market",
+   "date": "1 Dec",
+   "source": "CoinDesk",
+   "title": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
+   "summary": "Trump Media took a BTC-collateralised loan to refinance the borrowing it originally used to build its bitcoin position.",
+   "url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc"
+  },
+  {
+   "chain": "XRPL",
+   "date": "1 Dec",
+   "source": "CoinDesk",
+   "title": "Ripple’s RLUSD flips and builds a $280 million lead over Trump-linked USD1",
+   "summary": "Ripple's dollar stablecoin has overtaken World Liberty's USD1 in supply after the latter's recent depeg.",
+   "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
+  },
+  {
+   "chain": "Market",
+   "date": "1 Dec",
+   "source": "The Block",
+   "title": "Spot bitcoin ETFs report worst month on record with $6.2 billion in November outflows",
+   "summary": "US spot bitcoin funds shed a record amount in November, with BlackRock's IBIT accounting for most of the redemptions.",
+   "url": "https://www.theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "1 Dec",
+   "source": "The Block",
+   "title": "Bitcoin flirts with $60,000 after worst month since June 2022",
+   "summary": "BTC hovered around the $60K mark at the start of December following its steepest monthly drop in over four years.",
+   "url": "https://www.theblock.co/news/markets/2026-12-01-bitcoin-flirts-with-60000-after-worst-month-since-june-2022-448213"
+  },
+  {
+   "chain": "Hyperliquid L1",
+   "date": "1 Dec",
+   "source": "The Block",
+   "title": "Fidelity confirms Hyperliquid Fund trust filing, stays quiet on spot HYPE ETF plans",
+   "summary": "Fidelity registered a Hyperliquid trust entity, fuelling speculation about a HYPE product without committing to an ETF.",
+   "url": "https://theblock.co/news/markets/2026-12-01-fidelity-confirms-hyperliquid-fund-trust-filing-quiet-spot-hype-etf-plans-448272"
+  },
+  {
+   "chain": "Hyperliquid L1",
+   "date": "1 Dec",
+   "source": "TokenPost",
+   "title": "Hyperliquid Posts $313.8 Billion in November Perpetual Volume",
+   "summary": "Hyperliquid's perp DEX logged over $300B of monthly volume despite the broad market sell-off.",
+   "url": "https://www.tokenpost.com/news/investing/65902"
+  },
+  {
+   "chain": "Market",
+   "date": "1 Dec",
+   "source": "The Block",
+   "title": "World Liberty Financial clears remaining Dolomite loan debt as WLFI token rebounds 33%",
+   "summary": "World Liberty repaid its outstanding Dolomite borrowing and WLFI recovered part of last week's collapse.",
+   "url": "https://www.theblock.co/news/markets/2026-12-01-world-liberty-financial-clears-dolomite-loan-debt-wlfi-token-rebounds-448257"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "1 Dec",
+   "source": "The Block",
+   "title": "Hut 8 signs 18-year, $7.2 billion data center lease with frontier AI lab; stock jumps 12%",
+   "summary": "The miner locked in a long-term AI data-centre lease, extending the shift of bitcoin miners into compute hosting.",
+   "url": "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "1 Dec",
+   "source": "The Block",
+   "title": "Fireblocks makes quantum-safe bitcoin transactions cheap as coffee in new open-source research",
+   "summary": "Fireblocks published open-source research showing a low-cost way to make bitcoin transfers resistant to quantum attacks.",
+   "url": "https://www.theblock.co/news/web3/2026-12-01-fireblocks-quantum-safe-bitcoin-transactions-cheap-as-coffee-446110"
+  },
+  {
+   "chain": "Market",
+   "date": "1 Dec",
+   "source": "Decrypt",
+   "title": "Morning Minute: Anthropic Publishes Its Incident Review and Crypto Is Safe",
+   "summary": "Crypto markets steadied after an AI-lab incident review indicated core cryptography used by blockchains was not compromised.",
+   "url": "https://decrypt.co/384302/morning-minute-anthropic-publishes-its-incident-review-and-crypto-is-safe"
+  },
+  {
+   "chain": "Market",
+   "date": "1 Dec",
+   "source": "Coinotag",
+   "title": "US Spot Ethereum (ETH) ETFs Post $130.7M Net Outflow on Nov 30, Tenth Straight Session",
+   "summary": "Ether ETFs kept bleeding on Monday, extending their losing streak to ten trading days.",
+   "url": "https://en.coinotag.com/ethereum-etf-net-outflow-130-7m-nov-30"
+  },
+  {
+   "chain": "BSC",
+   "date": "1 Dec",
+   "source": "Blockchain.News",
+   "title": "Jenner Hardfork Scheduled for BNB Smart Chain Mainnet on Dec 8, 2026",
+   "summary": "BNB Smart Chain has set its next mainnet hard fork for 8 December; node operators need to upgrade beforehand.",
+   "url": "https://blockchain.news/news/jenner-hardfork-bnb-smart-chain-dec-2026"
+  },
+  {
+   "chain": "Market",
+   "date": "1 Dec",
+   "source": "TokenPost",
+   "title": "Crypto Fear and Greed Index Remains at 12 in Extreme Fear",
+   "summary": "The sentiment gauge stayed pinned in extreme-fear territory despite the price bounce.",
+   "url": "https://www.tokenpost.com/news/investing/66483"
+  },
+  {
+   "chain": "Market",
    "date": "1 Dec",
    "source": "FXStreet",
    "title": "Anthropic AI research: Are Bitcoin and Ethereum at risk?",
@@ -590,95 +735,15 @@
    "title": "WLFI lost 95% of its peak value. What comes next for Trump's crypto venture?",
    "summary": "A look at World Liberty Financial's options after its governance token collapsed to a small fraction of its high.",
    "url": "https://crypto.news/wlfi-lost-95-of-its-peak-value-what-comes-next-for-trumps-crypto-venture/"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "The Block",
-   "title": "Russian venture capitalist revealed as multibillion-dollar stakeholder in Tether: FT",
-   "summary": "A Financial Times report identifies a Russian investor as holding a stake in the USDT issuer worth billions.",
-   "url": "https://www.theblock.co/news/business/2026-11-28-russian-venture-capitalist-revealed-as-multibillion-dollar-stakeholder-in-tether-ft-447607"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "The Block",
-   "title": "CZ says Netflix's 'The Altruists' is 'basically defamation,' says he is talking to lawyers",
-   "summary": "Binance's founder objects to his portrayal in Netflix's FTX drama and is weighing legal action.",
-   "url": "https://www.theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "crypto.news",
-   "title": "What the Dec. 4 US jobs report could change for Bitcoin",
-   "summary": "Next week's US payrolls data is framed as a key macro catalyst for rate expectations and BTC direction.",
-   "url": "https://crypto.news/what-the-dec-4-us-jobs-report-could-change-for-bitcoin/"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "CoinDesk",
-   "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-   "summary": "Latvia's financial intelligence unit argues Russia's shift to crypto shows sanctions are biting even as evasion methods adapt.",
-   "url": "https://www.coindesk.com/policy/2026/11/28/russia-s-crypto-pivot-shows-sanctions-work-as-evasion-networks-evolve-latvia-fiu-says"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "The Washington Post",
-   "title": "Trump-backed crypto token plunges by more than 50 percent overnight",
-   "summary": "World Liberty Financial's WLFI token lost more than half its value in a day, adding to pressure on an already fearful market.",
-   "url": "https://www.washingtonpost.com/business/2026/11/28/trump-backed-crypto-token-plunges-by-more-than-50-percent-overnight/"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "Bloomingbit",
-   "title": "USD1 Depegs to $0.96 as World Liberty Financial's WLFI Token Plunges",
-   "summary": "The USD1 stablecoin tied to World Liberty slipped to about 96 cents as the WLFI sell-off spread, with some reports showing lows near 94 cents.",
-   "url": "https://en.bloomingbit.io/feed/news/125435"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "KuCoin News",
-   "title": "Ethereum spot ETFs recorded a $69.27 million net outflow on November 27, marking the 10th consecutive day of outflows.",
-   "summary": "US spot ether funds lost another $69M in the half-day post-Thanksgiving session, extending their outflow run to ten trading days.",
-   "url": "https://www.kucoin.com/news/flash/ethereum-spot-etfs-record-69-27m-net-outflow-on-november-27-marking-10th-consecutive-day-of-outflows"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "28 Nov",
-   "source": "Eurasia Business News",
-   "title": "Crypto Market Today, November 28, 2026: Bitcoin Near $59,500 as Friday’s Rebound Fades",
-   "summary": "Bitcoin hovered around $59.5K on Saturday after its brief Friday bounce faded in thin weekend trading.",
-   "url": "https://eurasiabusinessnews.com/2026/11/28/crypto-market-today-november-28-2026-bitcoin-near-59500-as-fridays-rebound-fades/"
-  },
-  {
-   "chain": "Market",
-   "date": "28 Nov",
-   "source": "TokenPost",
-   "title": "Crypto Fear and Greed Index Falls to 10 in Extreme Fear Range",
-   "summary": "The sentiment gauge sank to 10, deep in extreme fear, despite bitcoin's late-week bounce.",
-   "url": "https://www.tokenpost.com/news/investing/63932"
-  },
-  {
-   "chain": "Solana",
-   "date": "28 Nov",
-   "source": "TokenPost",
-   "title": "U.S. Spot Solana ETFs Record $0.9 Million Net Outflow on Nov. 27",
-   "summary": "US spot SOL funds saw a small net outflow in the shortened post-Thanksgiving session.",
-   "url": "https://www.tokenpost.com/news/investing/63950"
   }
  ],
  "launchSource": "CoinCarp",
  "launchSourceUrl": "https://www.coincarp.com/past-ido/",
  "etf": {
   "eth": {
-   "source": "Farside Investors (history) + SoSoValue daily reports (via KuCoin/Odaily)",
-   "asOf": "2026-11-27",
-   "cumulative": 10959570000,
+   "source": "Farside Investors (history) + SoSoValue daily reports (via KuCoin/Odaily/PANews/Coinotag)",
+   "asOf": "2026-12-01",
+   "cumulative": 10697870000,
    "aum": 8702000000,
    "last7d": null,
    "days": [
@@ -3085,6 +3150,14 @@
     {
      "date": "2026-11-27",
      "flow": -69270000
+    },
+    {
+     "date": "2026-11-30",
+     "flow": -130700000
+    },
+    {
+     "date": "2026-12-01",
+     "flow": -131000000
     }
    ],
    "last30d": null,
@@ -3920,39 +3993,24 @@
     "region": "US",
     "impact": "high",
     "note": "Confirmed"
+   },
+   {
+    "time": "2026-12-10T13:30:00Z",
+    "event": "US CPI (Nov)",
+    "region": "US",
+    "impact": "high"
+   },
+   {
+    "time": "2026-12-10T13:30:00Z",
+    "event": "US initial jobless claims (weekly)",
+    "region": "US",
+    "impact": "medium"
    }
   ]
  },
  "unlocks": {
   "source": "Tokenomist (token pages + Token Unlocks data via PANews/TokenPost/BlockBeats); gaps filled from Bitcoin Sistemi weekly schedule and TokenWorth calendar. Dates UTC.",
   "items": [
-   {
-    "date": "2026-12-01",
-    "token": "KITE",
-    "name": "Kite",
-    "valueUsd": 15030000,
-    "pctCirc": 3.8,
-    "recipients": "",
-    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-15-altcoins-this-week-here-s-the-day-by-day-hour-by-hou-3/"
-   },
-   {
-    "date": "2026-12-01",
-    "token": "SUI",
-    "name": "Sui",
-    "valueUsd": 8510000,
-    "pctCirc": 0.31,
-    "recipients": "Early Contributors, Community Reserve, Mysten Labs Treasury",
-    "url": "https://tokenomist.ai/sui/unlock-events"
-   },
-   {
-    "date": "2026-12-01",
-    "token": "EIGEN",
-    "name": "EigenCloud",
-    "valueUsd": 3750000,
-    "pctCirc": 4.7,
-    "recipients": "Investors, Early Contributors",
-    "url": "https://www.kucoin.com/news/flash/sui-kmno-and-ena-tokens-to-face-major-unlocking-this-week"
-   },
    {
     "date": "2026-12-02",
     "token": "BTW",
