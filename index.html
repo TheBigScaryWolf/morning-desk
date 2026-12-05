@@ -1293,21 +1293,21 @@
       $('hire-filters').replaceChildren(...filters.map(([id, label]) =>
         btn('hire-filter-' + id, label, hireFilter === id, () => { hireFilter = id; })));
       const matches = current.filter(r => hireFilter === 'all' || r.mode === hireFilter || (hireFilter === 'hybrid' && r.mode === 'onsite'));
-      $('hire-body').replaceChildren(
+      $('hire-body').replaceChildren(...[
         el('p', { class: 'src', text: 'Employer listings checked in the last 7 days, not a live feed. Remote does not mean worldwide.' }),
         ...(matches.length ? matches.map(r => roleCard(r)) : [el('p', { class: 'muted',
           text: current.length ? 'No recently verified listings match this filter.' : 'No relevant openings verified in the last 7 days.' })]),
         previous.length ? el('details', { style: 'margin-top:10px' }, el('summary', { text: 'Needs recheck (' + previous.length + ')' }),
-          ...previous.map(r => roleCard(r, true))) : null);
+          ...previous.map(r => roleCard(r, true))) : null].filter(Boolean));
     } else {
-      $('hire-body').replaceChildren(
+      $('hire-body').replaceChildren(...[
         el('p', { class: 'src', text: 'Funding is a lead, not a vacancy. These teams had no verified matching role in the scan.' }),
         ...leads.map(h => el('div', { class: 'eco-item' },
           el('div', { class: 'nh' }, h.raise ? chip(h.raise) : null),
           el('b', { text: h.company }), h.what ? el('p', { class: 'muted', style: 'margin:3px 0 0', text: h.what }) : null,
           h.note ? el('p', { class: 'muted', style: 'margin:3px 0 0', text: h.note }) : null,
           link(h.url, /career|jobs/i.test(h.url || '') ? 'Check careers ↗' : 'Visit company ↗', 'hire-action'))),
-        leads.length ? null : el('p', { class: 'muted', text: 'No unverified leads in the current scan.' }));
+        leads.length ? null : el('p', { class: 'muted', text: 'No unverified leads in the current scan.' })].filter(Boolean));
     }
     if (focusId) {
       [...$('hire-tabs').children, ...$('hire-filters').children].find(b => b.getAttribute('id') === focusId)?.focus();

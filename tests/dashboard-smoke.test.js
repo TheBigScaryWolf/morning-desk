@@ -11,7 +11,7 @@ class El{
  get textContent(){return String(this._text)+this.children.map(x=>typeof x==='string'?x:x.textContent).join('');}
  append(...c){this.children.push(...c.filter(x=>x!=null));}
  insertBefore(n,b){this.children.splice(Math.max(0,this.children.indexOf(b)),0,n);}
- replaceChildren(...c){this._text='';this.children=c.filter(x=>x!=null);}
+ replaceChildren(...c){this._text='';this.children=c.map(x=>x==null?String(x):x);}
  addEventListener(n,f){this.events[n]=f;}
  setAttribute(k,v){this.attrs[k]=v;}
  getAttribute(k){return this.attrs[k];}
@@ -52,6 +52,7 @@ assert.match(read('k-oi'),/Partial 1\/4/);
 assert.match(read('fund-sum'),/partial coverage/);
 assert.match(read('fund-body'),/Sample/);
 assert.match(read('hire-body'),/Wormhole Labs/);
+assert.doesNotMatch(read('hire-body'),/null$/);
 assert.doesNotMatch(read('hire-body'),/Cournot Protocol/);
 els.get('hire-tabs').children[1].events.click();
 assert.match(read('hire-body'),/Cournot Protocol/);
