@@ -147,6 +147,34 @@
   .links a { display: inline-block; margin: 0 12px 6px 0; color: var(--series-1); text-decoration: none; }
   .links a:hover { text-decoration: underline; }
   svg text { fill: var(--text-muted); font-size: 10.5px; }
+  /* Morning Desk visual hierarchy; independent of data loading. */
+  .md-nav { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 17px; }
+  .md-nav a { color: #b9d1ef; text-decoration: none; font-weight: 600; padding: 5px 10px; border-radius: 6px; border: 1px solid #333b48; }
+  .md-nav a:hover { background: #253346; text-decoration: underline; }
+  .md-nav a:focus-visible, .md-timeline [tabindex]:focus-visible { outline: 2px solid #a9ccff; outline-offset: 3px; }
+  .md-overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 16px; }
+  .md-primary { background: #171d25; border: 1px solid #354258; border-radius: 12px; padding: 15px; min-width: 0; }
+  .md-heading { color: #f0efec; font-size: 19px; line-height: 1.25; letter-spacing: -.025em; font-weight: 700; margin: 0 0 10px; }
+  .md-primary .verdict { background: #1d2735; border-color: #3b4e68; padding: 10px 11px; gap: 8px; }
+  .md-primary .verdict .why { flex-basis: 210px; }
+  .md-primary .brief, .md-timeline .card { padding: 10px 11px; }
+  .md-primary .brief .sub { line-height: 1.45; color: #a7b3c2; }
+  .md-primary .brief li { margin: 7px 0; }
+  .md-timeline { display: grid; min-width: 0; gap: 8px; }
+  .md-timeline .md-heading { margin-bottom: 2px; }
+  .md-timeline .card .card-h { gap: 3px 8px; margin-bottom: 5px; }
+  .md-timeline .card h3 { font-size: 13px; margin: 0; }
+  .md-timeline .scroll { max-height: 182px; scrollbar-color: #61728b #1d2735; }
+  .md-timeline .cal-item { grid-template-columns: minmax(70px, 85px) minmax(0, 1fr) auto; gap: 8px; }
+  .md-market-heading { margin-top: 26px; }
+  @media (max-width: 880px) { .md-overview { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) {
+    .md-nav { gap: 5px; }
+    .md-nav a { padding-inline: 8px; }
+    .md-primary { padding: 10px; }
+    .md-primary .verdict .why { flex-basis: 100%; }
+    .md-timeline .cal-item { grid-template-columns: minmax(61px, 70px) minmax(0, 1fr) auto; gap: 5px; }
+  }
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script src="btc-live.js" defer></script>
@@ -163,21 +191,13 @@
     </div>
   </header>
 
-  <!-- Verdict -->
-  <section class="card verdict" id="verdict">
-    <span class="badge" id="v-badge" style="background:#c3c2b7">Reading the market…</span>
-    <span class="why" id="v-why"></span>
-    <span class="delta" id="v-delta"></span>
-  </section>
-
-  <!-- Market structure -->
-  <div class="mstrip row" id="mstrip">
-    <section class="card"><div class="l">Total crypto market cap</div><div class="v num" id="m-mcap">—</div><div class="s" id="m-mcap-s"></div></section>
-    <section class="card"><div class="l">BTC dominance</div><div class="v num" id="m-dom">—</div><div class="s">share of total market cap</div></section>
-    <section class="card"><div class="l">BTC dominance ex-stablecoins</div><div class="v num" id="m-domx">—</div><div class="s">BTC ÷ (total − stablecoins)</div></section>
-    <section class="card"><div class="l">ETH / BTC</div><div class="v num" id="m-ethbtc">—</div><div class="s" id="m-ethbtc-s"></div></section>
-    <section class="card"><div class="l">Stablecoin share</div><div class="v num" id="m-stshare">—</div><div class="s">of total market cap</div></section>
-  </div>
+  <nav class="md-nav" aria-label="Dashboard sections">
+    <a href="#overview">Overview</a>
+    <a href="#markets">Markets</a>
+    <a href="#funding">Funding</a>
+    <a href="#hiring">Hiring</a>
+    <a href="#news">News</a>
+  </nav>
 
   <!-- KPI strip -->
   <div class="grid kpis row">
@@ -207,6 +227,50 @@
       <div class="line2 num" id="st-chg"></div>
       <div class="spark" id="st-spark"></div>
     </section>
+  </div>
+
+  <div class="md-overview">
+    <div class="md-primary">
+      <h2 class="md-heading" id="overview">What changed</h2>
+  <!-- Verdict -->
+  <section class="card verdict" id="verdict">
+    <span class="badge" id="v-badge" style="background:#c3c2b7">Reading the market…</span>
+    <span class="why" id="v-why"></span>
+    <span class="delta" id="v-delta"></span>
+  </section>
+
+  <!-- Brief -->
+  <section class="card row brief" id="brief">
+    <div class="card-h"><h3 style="margin:0;font-size:13px">Morning brief</h3><span class="sub" id="brief-sub"></span></div>
+    <div id="brief-body" class="empty">Waiting for the morning crawl…</div>
+  </section>
+
+    </div>
+    <div class="md-primary md-timeline">
+      <h2 class="md-heading">What’s next</h2>
+  <!-- Macro + Unlocks -->
+    <section class="card" id="macro">
+      <div class="card-h"><h3>Macro calendar <span class="sub">· next 7 days, your time zone</span></h3><span class="src" id="macro-src"></span></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Macro calendar events"><div id="macro-body" class="empty">Waiting for the morning crawl…</div></div>
+    </section>
+    <section class="card" id="unlocks">
+      <div class="card-h"><h3>Token unlocks <span class="sub">· next 7–14 days</span></h3><span class="src" id="unl-src"></span></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Token unlock schedule"><table>
+        <thead><tr><th>Date</th><th>Token</th><th class="r">Value</th><th class="r" title="Share of circulating supply">% circ.</th><th>Goes to</th></tr></thead>
+        <tbody id="unl-body"><tr><td colspan="5" class="empty">Waiting for the morning crawl…</td></tr></tbody>
+      </table></div>
+    </section>
+    </div>
+  </div>
+
+  <h2 class="md-heading md-market-heading" id="markets">Markets</h2>
+  <!-- Market structure -->
+  <div class="mstrip row" id="mstrip">
+    <section class="card"><div class="l">Total crypto market cap</div><div class="v num" id="m-mcap">—</div><div class="s" id="m-mcap-s"></div></section>
+    <section class="card"><div class="l">BTC dominance</div><div class="v num" id="m-dom">—</div><div class="s">share of total market cap</div></section>
+    <section class="card"><div class="l">BTC dominance ex-stablecoins</div><div class="v num" id="m-domx">—</div><div class="s">BTC ÷ (total − stablecoins)</div></section>
+    <section class="card"><div class="l">ETH / BTC</div><div class="v num" id="m-ethbtc">—</div><div class="s" id="m-ethbtc-s"></div></section>
+    <section class="card"><div class="l">Stablecoin share</div><div class="v num" id="m-stshare">—</div><div class="s">of total market cap</div></section>
   </div>
 
   <!-- Momentum & positioning (own versions of regime / funding heat) -->
@@ -239,27 +303,6 @@
     <section class="card" id="sectors">
       <div class="card-h"><h2>Sector rotation <span class="sub">· 24h market-cap change</span></h2><span class="src">CoinGecko categories</span></div>
       <div id="sec-body" class="empty">Loading…</div>
-    </section>
-  </div>
-
-  <!-- Brief -->
-  <section class="card row brief" id="brief">
-    <div class="card-h"><h2>Morning brief</h2><span class="sub" id="brief-sub"></span></div>
-    <div id="brief-body" class="empty">Waiting for the morning crawl…</div>
-  </section>
-
-  <!-- Macro + Unlocks -->
-  <div class="grid two-even row">
-    <section class="card" id="macro">
-      <div class="card-h"><h2>Macro calendar <span class="sub">· next 7 days, your time zone</span></h2><span class="src" id="macro-src"></span></div>
-      <div id="macro-body" class="empty">Waiting for the morning crawl…</div>
-    </section>
-    <section class="card" id="unlocks">
-      <div class="card-h"><h2>Token unlocks <span class="sub">· next 7–14 days</span></h2><span class="src" id="unl-src"></span></div>
-      <div class="scroll" style="max-height:330px"><table>
-        <thead><tr><th>Date</th><th>Token</th><th class="r">Value</th><th class="r" title="Share of circulating supply">% circ.</th><th>Goes to</th></tr></thead>
-        <tbody id="unl-body"><tr><td colspan="5" class="empty">Waiting for the morning crawl…</td></tr></tbody>
-      </table></div>
     </section>
   </div>
 
