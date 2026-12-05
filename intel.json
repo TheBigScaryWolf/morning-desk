@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-04T01:55:29Z",
- "briefNote": "Crawled 2026-12-04 01:55 UTC. RSS feeds, CoinCarp and Farside were unreachable this run, so news came from search; token-sale lists are unchanged. ETH ETF flow for 2 Dec was corrected to SoSoValue's -$8.18M; the 3 Dec figure was not yet published, and AUM is the last reported figure.",
+ "updatedAt": "2026-12-05T01:54:51Z",
+ "briefNote": "Crawled 2026-12-05 01:54 UTC. RSS feeds, CoinCarp and Farside were unreachable again, so news came from search and token-sale lists are unchanged. ETH ETF flow for 3 Dec added from SoSoValue via KuCoin; the 4 Dec figure was not yet out and AUM is the last reported figure. Unlock list not refreshed beyond dropping past dates.",
  "brief": [
-  "**BTC & sentiment:** bitcoin crashed ~15% on Thursday to a two-year low near $52K and slipped under $51K in Asia, after the NSA urged a faster move to quantum-resistant encryption; liquidations passed $2.5B and BTC touched its realized price for the first time since 2023.",
-  "**Quantum fallout:** Coinbase's CEO ordered a 'code red' on post-quantum protections, Bitcoin Core devs promised fix proposals by end-January, and Solana, Ethereum and other chains talked up quantum-safe roadmaps; 'quantum-resistant' tokens like ALGO rallied against the tape.",
-  "**ETFs:** spot ETH funds lost ~$8M on 2 Dec, a 12th straight outflow day, while BTC ETFs took in ~$190M that day; Thursday's crash-day flows are still to come. ETH slid below $1,500 at the lows.",
-  "**Macro today:** November payrolls at 13:30 UTC (consensus ~90k) and UMich sentiment at 15:00 UTC; talk of a 50bp hike at next week's FOMC (decision 9 Dec, 19:00 UTC) resurfaced, and November CPI lands 10 Dec.",
-  "**Equities & positioning:** Strategy and Coinbase shares fell hard; JPMorgan says short covering has begun after extreme bearish positioning, while CryptoQuant flags $50K as the next level.",
-  "**Stablecoins & DeFi:** the OCC plans to examine World Liberty's USD1; Lido is moving into lending with stolen-collateral checks; wrapped XRP went live on Solana via Hex Trust and LayerZero.",
-  "**Unlocks (next 3 days):** Hyperliquid's ~$650M core-contributor unlock plus GRAM (~$34M, 1.2% of circulating) and GoldFinger (~$6M) all hit on 6 Dec; BSC's Jenner hard fork follows on 8 Dec."
+  "**BTC & sentiment:** the quantum-driven crash deepened Friday: bitcoin fell through $50K and $49K, a ~$3.6B liquidation wave took it to about $41.7K at the lows, and it has since clawed back above $45K. Strategy's paper loss on its BTC is near $23B.",
+  "**ETFs:** spot ETH funds lost ~$155M on 3 Dec, extending a two-week outflow streak, while spot BTC ETFs shed ~$716M the same day; ETH is stuck in the mid-$1,500s.",
+  "**Macro:** November payrolls unexpectedly fell by 6,000 with unemployment at 4.0%, giving BTC only a brief bounce. Weekend is quiet; next up are the FOMC decision (9 Dec, 19:00 UTC) and Chair Warsh's press conference, then US CPI on 10 Dec.",
+  "**Quantum response:** Ethereum is lining up a 65,536-validator post-quantum devnet for 8 Dec, BNB Chain targets a post-quantum testnet in January, and Ethereum researchers called the original warnings a communications failure.",
+  "**Regulation:** the CFTC finalized a public-interest review rule for prediction-market contracts, and Hyperliquid's policy arm filed a second brief backing the CFTC against CME's challenge to approved perps.",
+  "**Chains:** BNB Chain's Jenner hard fork (with a payments lane) activates 8 Dec; SOL slid back toward $65.",
+  "**Unlocks (next 3 days):** Hyperliquid's ~$650M core-contributor unlock plus GRAM (~$34M, 1.2% of circulating) and GoldFinger (~$6M) all hit on 6 Dec, into a very weak tape."
  ],
  "launches": [
   {
@@ -377,6 +377,126 @@
  "news": [
   {
    "chain": "Bitcoin",
+   "date": "5 Dec",
+   "source": "Le Private Banker",
+   "title": "Bitcoin Sinks to $42,715, Nearly 15% in a Day, Then Claws Back Above $45,000 as Quantum-Security Fears Reach Crypto's Base Layer",
+   "summary": "BTC lost close to 15% in a single day before recovering back above $45K as quantum-security worries spread.",
+   "url": "https://leprivatebanker.com/2026/12/05/bitcoin-sinks-to-42715-nearly-15-in-a-day-then-claws-back-above-45000-as-quantum-security-fears-reach-cryptos-base-layer/"
+  },
+  {
+   "chain": "Market",
+   "date": "4 Dec",
+   "source": "Bitcoin.com News",
+   "title": "Bitcoin Price Sinks to $41,666 as $3.62B in Liquidations Shake Markets",
+   "summary": "A roughly $3.6B wave of forced liquidations knocked bitcoin down to about $41.7K at the lows.",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-sinks-to-41666-as-3-62b-in-liquidations-shake-markets/"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "4 Dec",
+   "source": "CoinDesk",
+   "title": "Live updates: No bottom in sight as bitcoin falls below $50,000, then $49,000",
+   "summary": "Bitcoin broke through $50K and then $49K as a tech-stock selloff tied to an OpenAI revenue report hit risk assets.",
+   "url": "https://www.coindesk.com/tech/2026/12/04/live-news-bitcoin-tests-usd50-000-as-openai-revenue-report-sparks-global-tech-selloff"
+  },
+  {
+   "chain": "Market",
+   "date": "4 Dec",
+   "source": "CNBC",
+   "title": "Jobs report November 2026: Payrolls drop 6,000, unemployment 4%",
+   "summary": "US payrolls unexpectedly shrank by 6,000 in November with the jobless rate at 4%, a weaker print than forecast.",
+   "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+  },
+  {
+   "chain": "Market",
+   "date": "4 Dec",
+   "source": "TokenPost",
+   "title": "Bitcoin Rebounds After November Jobs Report Shows 6,000-Job Loss",
+   "summary": "The soft payrolls number gave bitcoin a short-lived bounce during a brutal week.",
+   "url": "https://www.tokenpost.com/news/investing/68583"
+  },
+  {
+   "chain": "Market",
+   "date": "4 Dec",
+   "source": "KuCoin",
+   "title": "U.S. Bitcoin Spot ETFs Experience $715.6M Net Outflow; Ethereum ETFs See $155.3M",
+   "summary": "US spot BTC ETFs lost about $716M and spot ETH ETFs about $155M on 3 Dec, extending the ETH outflow run.",
+   "url": "https://www.kucoin.com/news/flash/us-bitcoin-spot-etfs-see-715-6m-net-outflow-ethereum-etfs-155-3m"
+  },
+  {
+   "chain": "Market",
+   "date": "4 Dec",
+   "source": "CoinDesk",
+   "title": "U.S. CFTC issues prediction markets rule to ensure trades are in public interest",
+   "summary": "The CFTC finalized a rule creating a public-interest review process for event contracts on prediction markets.",
+   "url": "https://www.coindesk.com/policy/2026/12/04/u-s-cftc-issues-prediction-markets-rule-to-ensure-trades-are-in-public-interest"
+  },
+  {
+   "chain": "Market",
+   "date": "4 Dec",
+   "source": "The Block",
+   "title": "Strategy's MSTR stock continues fall as unrealized bitcoin losses near $23 billion",
+   "summary": "Strategy shares kept sliding to their lowest since 2024 as paper losses on its BTC stack approached $23B.",
+   "url": "https://www.theblock.co/news/markets/2026-12-04-strategy-mstr-stock-lowest-since-2024-bitcoin-unrealized-losses-450739"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "4 Dec",
+   "source": "crypto.news",
+   "title": "Ethereum targets December 8 for post-quantum devnet with 65,536 validators",
+   "summary": "Ethereum developers plan a large post-quantum test network with 65,536 validators starting 8 Dec.",
+   "url": "https://crypto.news/ethereum-post-quantum-devnet-december-8/"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "4 Dec",
+   "source": "The Block",
+   "title": "‘Big comms failure’: Ethlabs researchers say opaque quantum warnings would never fly on Ethereum",
+   "summary": "Ethereum researchers criticized how vaguely the recent quantum warnings were communicated to the market.",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-04-ethlabs-opaque-quantum-warnings-comms-failure-450629"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "4 Dec",
+   "source": "crypto.news",
+   "title": "Ethereum price slips to $1,553 as $1,600 caps rebound",
+   "summary": "ETH failed to hold a bounce above $1,600 and drifted back to the mid-$1,500s.",
+   "url": "https://crypto.news/ethereum-price-december-4-1600-resistance/"
+  },
+  {
+   "chain": "BSC",
+   "date": "4 Dec",
+   "source": "Bitcoinist",
+   "title": "BNB Chain Quantum Resistance Plan Targets January Testnet",
+   "summary": "BNB Chain laid out a post-quantum plan aiming for a testnet within roughly four to eight weeks.",
+   "url": "https://bitcoinist.com/bnb-chain-quantum-resistance"
+  },
+  {
+   "chain": "BSC",
+   "date": "4 Dec",
+   "source": "Wisevoter",
+   "title": "BNB Chain to Activate Jenner Upgrade Dec. 8",
+   "summary": "BNB Smart Chain's Jenner hard fork, which adds a dedicated payment lane, is set to go live on 8 Dec.",
+   "url": "https://wisevoter.com/world/2026/12/04/bnb-chain-jenner-hard-fork-payment-lane"
+  },
+  {
+   "chain": "Solana",
+   "date": "4 Dec",
+   "source": "crypto.news",
+   "title": "Solana slides back to $65, can bulls reclaim $70?",
+   "summary": "SOL fell back toward $65 alongside the wider selloff after failing to hold $70.",
+   "url": "https://crypto.news/solana-price-below-65-december-4/"
+  },
+  {
+   "chain": "Hyperliquid L1",
+   "date": "4 Dec",
+   "source": "The Block",
+   "title": "Hyperliquid Policy Center files second brief backing CFTC in CME perpetual futures fight",
+   "summary": "Hyperliquid's policy arm filed another amicus brief supporting the CFTC against CME's challenge to approved perps.",
+   "url": "https://www.theblock.co/news/markets/2026-12-04-hyperliquid-policy-center-second-amicus-brief-cftc-cme-perpetual-futures-450181"
+  },
+  {
+   "chain": "Bitcoin",
    "date": "4 Dec",
    "source": "Journal Arta",
    "title": "Bitcoin slips below $51,000 after NSA quantum warning as liquidations top $2.56 billion",
@@ -614,126 +734,6 @@
    "title": "TRON Plans Tokenized-Asset Expansion as USDT Supply Tops $92 Billion",
    "summary": "Tron is pushing into tokenized assets as the USDT supply issued on its network passes $92B.",
    "url": "https://tokenpost.com/news/investing/66903"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "2 Dec",
-   "source": "Coinpaper",
-   "title": "Hyperliquid Price Prediction: HYPE Falls 4% as $600 Million Token Unlock Looms",
-   "summary": "HYPE slipped ahead of the large core-contributor unlock scheduled for 6 December.",
-   "url": "https://coinpaper.com/39739/hyperliquid-price-prediction-hype-falls-4-as-600-million-token-unlock-looms"
-  },
-  {
-   "chain": "Market",
-   "date": "2 Dec",
-   "source": "PANews",
-   "title": "Ethereum Spot ETFs Record $131 Million in Total Net Outflows Yesterday, Extending Streak to 11 Consecutive Days",
-   "summary": "Tuesday brought another ~$131M of ether ETF redemptions, making it eleven negative days in a row.",
-   "url": "https://panews.io/articles/01a22fff-95cb-7122-8155-6fe90abce90a"
-  },
-  {
-   "chain": "Market",
-   "date": "2 Dec",
-   "source": "TokenPost",
-   "title": "U.S. Spot Solana ETFs Post $1.53 Million Net Inflow on Dec. 1",
-   "summary": "Solana ETFs saw a small net inflow on Tuesday after a run of outflows.",
-   "url": "https://www.tokenpost.com/news/investing/66521"
-  },
-  {
-   "chain": "BSC",
-   "date": "2 Dec",
-   "source": "The Crypto Times",
-   "title": "BNB Chain Executive Nina Rong Exits as Network Prepares New Layer-1",
-   "summary": "BNB Chain's executive director is stepping down after a year as the ecosystem readies a new layer-1 network.",
-   "url": "https://www.cryptotimes.io/2026/12/02/bnb-chain-executive-nina-rong-exits-as-network-prepares-new-layer-1/"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "1 Dec",
-   "source": "CryptoTicker",
-   "title": "Hyperliquid joins Franklin crypto index ETF on December 1",
-   "summary": "Franklin Templeton's crypto index ETF added HYPE to its basket at the start of December.",
-   "url": "https://cryptoticker.io/en/hyperliquid-franklin-crypto-index-etf-december-1/"
-  },
-  {
-   "chain": "Market",
-   "date": "1 Dec",
-   "source": "Cointelegraph",
-   "title": "Fed Signals Potential Delay in GENIUS Act Rulemaking",
-   "summary": "Fed supervision chief Bowman warned stablecoin rules may not be ready by the GENIUS Act's start date.",
-   "url": "https://cointelegraph.com/news/feds-bowman-warns-stablecoin-rules-may-miss-genius-act-start-date"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "1 Dec",
-   "source": "CoinDesk",
-   "title": "Bitcoin (BTC) price tops $61,000 as leverage returns and put options unwind",
-   "summary": "BTC bounced back above $61K after November's rout as traders re-levered and closed out downside hedges.",
-   "url": "https://www.coindesk.com/markets/2026/12/01/bitcoin-bounces-above-usd61-000-after-worst-month-since-2022-as-etf-outflows-hit-ninth-day"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "1 Dec",
-   "source": "CoinDesk",
-   "title": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed: Crypto Daily",
-   "summary": "The daily briefing argues the bounce looks fragile with treasury-company buying paused and ETF redemptions continuing.",
-   "url": "https://www.coindesk.com/daybook-us/2026/12/01/bitcoin-rebound-on-thin-ice-as-corporate-accumulation-stalls-etfs-bleed"
-  },
-  {
-   "chain": "Market",
-   "date": "1 Dec",
-   "source": "CoinDesk",
-   "title": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
-   "summary": "Trump Media took a BTC-collateralised loan to refinance the borrowing it originally used to build its bitcoin position.",
-   "url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc"
-  },
-  {
-   "chain": "XRPL",
-   "date": "1 Dec",
-   "source": "CoinDesk",
-   "title": "Ripple’s RLUSD flips and builds a $280 million lead over Trump-linked USD1",
-   "summary": "Ripple's dollar stablecoin has overtaken World Liberty's USD1 in supply after the latter's recent depeg.",
-   "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
-  },
-  {
-   "chain": "Market",
-   "date": "1 Dec",
-   "source": "The Block",
-   "title": "Spot bitcoin ETFs report worst month on record with $6.2 billion in November outflows",
-   "summary": "US spot bitcoin funds shed a record amount in November, with BlackRock's IBIT accounting for most of the redemptions.",
-   "url": "https://www.theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "1 Dec",
-   "source": "The Block",
-   "title": "Bitcoin flirts with $60,000 after worst month since June 2022",
-   "summary": "BTC hovered around the $60K mark at the start of December following its steepest monthly drop in over four years.",
-   "url": "https://www.theblock.co/news/markets/2026-12-01-bitcoin-flirts-with-60000-after-worst-month-since-june-2022-448213"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "1 Dec",
-   "source": "The Block",
-   "title": "Fidelity confirms Hyperliquid Fund trust filing, stays quiet on spot HYPE ETF plans",
-   "summary": "Fidelity registered a Hyperliquid trust entity, fuelling speculation about a HYPE product without committing to an ETF.",
-   "url": "https://theblock.co/news/markets/2026-12-01-fidelity-confirms-hyperliquid-fund-trust-filing-quiet-spot-hype-etf-plans-448272"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "1 Dec",
-   "source": "TokenPost",
-   "title": "Hyperliquid Posts $313.8 Billion in November Perpetual Volume",
-   "summary": "Hyperliquid's perp DEX logged over $300B of monthly volume despite the broad market sell-off.",
-   "url": "https://www.tokenpost.com/news/investing/65902"
-  },
-  {
-   "chain": "Market",
-   "date": "1 Dec",
-   "source": "The Block",
-   "title": "World Liberty Financial clears remaining Dolomite loan debt as WLFI token rebounds 33%",
-   "summary": "World Liberty repaid its outstanding Dolomite borrowing and WLFI recovered part of last week's collapse.",
-   "url": "https://www.theblock.co/news/markets/2026-12-01-world-liberty-financial-clears-dolomite-loan-debt-wlfi-token-rebounds-448257"
   }
  ],
  "launchSource": "CoinCarp",
@@ -741,8 +741,8 @@
  "etf": {
   "eth": {
    "source": "Farside Investors (history) + SoSoValue daily reports (via KuCoin/Odaily/PANews/Coinotag)",
-   "asOf": "2026-12-02",
-   "cumulative": 10689690000,
+   "asOf": "2026-12-03",
+   "cumulative": 10534390000,
    "aum": 8702000000,
    "last7d": null,
    "days": [
@@ -3161,6 +3161,10 @@
     {
      "date": "2026-12-02",
      "flow": -8180000
+    },
+    {
+     "date": "2026-12-03",
+     "flow": -155300000
     }
    ],
    "last30d": null,
@@ -3842,48 +3846,14 @@
   ]
  },
  "macro": {
-  "source": "BLS 2026 release schedule; ISM ROB calendar; Census retail schedule; BEA schedule; federalreserve.gov Dec 2026 calendar; NBS China 2026 release calendar; ESRI Japan; RBA/ECB/BoJ/BoE meeting calendars; TradingKey & Rio Times week-ahead (29 Nov 2026)",
+  "source": "BLS 2026 release schedule; ISM ROB calendar; Census retail schedule; BEA schedule; federalreserve.gov Dec 2026 calendar; NBS China 2026 release calendar; ESRI Japan; RBA/ECB/BoJ/BoE meeting calendars; TradingKey & Rio Times week-ahead (29 Nov 2026); CNBC Nov jobs report (4 Dec)",
   "events": [
-   {
-    "time": "2026-12-03T09:00:00Z",
-    "event": "Eurozone HCOB final services/composite PMI (Nov)",
-    "region": "EU",
-    "impact": "medium",
-    "note": "Date/time per usual pattern; unconfirmed"
-   },
-   {
-    "time": "2026-12-03T09:30:00Z",
-    "event": "UK S&P Global final services PMI (Nov)",
-    "region": "UK",
-    "impact": "medium",
-    "note": "Date/time per usual pattern; unconfirmed"
-   },
-   {
-    "time": "2026-12-03T13:30:00Z",
-    "event": "US initial jobless claims (weekly)",
-    "region": "US",
-    "impact": "medium"
-   },
-   {
-    "time": "2026-12-03T15:00:00Z",
-    "event": "US ISM services PMI (Nov) + factory orders (Oct)",
-    "region": "US",
-    "impact": "medium",
-    "note": "ISM services consensus ~54.6, prior 54.5 (Rio Times)"
-   },
-   {
-    "time": "2026-12-03T15:00:00Z",
-    "event": "Nvidia CEO Jensen Huang testifies, Senate Banking (AI export controls)",
-    "region": "US",
-    "impact": "medium",
-    "note": "Per TradingKey week-ahead; AI/risk sentiment"
-   },
    {
     "time": "2026-12-04T13:30:00Z",
     "event": "US jobs report / nonfarm payrolls (Nov)",
     "region": "US",
     "impact": "high",
-    "note": "BLS confirmed. Consensus ~90k, prior 165k; unemployment 4.1% (Rio Times)"
+    "note": "Released: payrolls -6k vs ~90k consensus; unemployment 4.0% (CNBC)"
    },
    {
     "time": "2026-12-04T15:00:00Z",
@@ -3925,7 +3895,7 @@
     "event": "FOMC rate decision + SEP/dot plot",
     "region": "US",
     "impact": "high",
-    "note": "Confirmed. Rio Times cites Polymarket ~94.5% odds of a 25bp hike (29 Nov)"
+    "note": "Confirmed. Weak Nov payrolls (-6k) land days before the decision; Polymarket had ~94.5% odds of a 25bp hike on 29 Nov (Rio Times)"
    },
    {
     "time": "2026-12-09T19:30:00Z",
