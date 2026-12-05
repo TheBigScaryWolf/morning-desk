@@ -157,8 +157,8 @@
     <h1>Morning Desk</h1>
     <div class="meta">
       <span id="clock" class="num"></span>
-      <span>Live data: <span id="live-at">loading…</span></span>
-      <span>News &amp; launches: <span id="intel-at">—</span></span>
+      <span>Feed health: <span id="live-at">waiting for first checks…</span></span>
+      <span>News crawl: <span id="intel-at">—</span></span>
       <button id="refresh">Refresh</button>
     </div>
   </header>
@@ -350,7 +350,7 @@
   <!-- Weekly: raised→hiring + ecosystem -->
   <div class="grid two-even row">
     <section class="card" id="hiring">
-      <div class="card-h"><h2>Raised → now hiring <span class="sub">· BD / partnerships / ecosystem roles</span></h2><span class="sub" id="hire-sub"></span></div>
+      <div class="card-h"><h2>Hiring watch <span class="sub">· verified openings and speculative leads</span></h2><span class="sub" id="hire-sub"></span></div>
       <div id="hire-body" class="empty">Filled by the Monday crawl…</div>
     </section>
     <section class="card" id="ecosystem">
@@ -396,6 +396,7 @@
 
 <!-- Written by the morning crawl. Missing is fine. -->
 <script src="intel.js"></script>
+<script src="data-health.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -482,6 +483,24 @@
   // ---------- state ----------
   const S = { btc: null, chains: [], hist: {}, stableChains: {}, hl: null, cgExch: null, fees: null, dexs: null, sig: {} };
 
+  const FEEDS = new Map(), pending = new Map();
+  const CORE_FEEDS = ['k-btc', 'k-oi', 'k-fg', 'k-stable', 'm-mcap', 'm-ethbtc'];
+  function recordFeed(id, expected, actual, options = {}) {
+    FEEDS.set(id, DeskData.status(FEEDS.get(id), expected, actual, options));
+    tickMeta();
+  }
+  function renderFeed(id) {
+    const card = $(id)?.closest('.card');
+    if (!card) return;
+    let label = card.querySelector('[data-feed-state="' + id + '"]');
+    if (!label) {
+      label = el('div', { class: 'src', 'data-feed-state': id, style: 'margin-top:5px' });
+      card.append(label);
+    }
+    const state = FEEDS.get(id);
+    label.textContent = DeskData.describe(state, ago) + (state?.reason ? ' · ' + state.reason : '');
+  }
+
   // ---------- BTC ----------
   window.__pctEl = (v, d) => pctEl(v, d);
   async function loadBTC() {
@@ -500,6 +519,8 @@
     const pts = (kl?.result?.list || []).map(r => ({ t: +r[0], v: +r[4] })).reverse();
     if (pts.length > 1) { const c7 = (pts.at(-1).v / pts[0].v - 1) * 100; S.sig.btc7 = c7; $('btc-7d').replaceChildren(pctEl(c7, 1), ' 7d'); }
     lineChart($('btc-spark'), pts, { fmt: price });
+    if (pts.length < 2) $('btc-7d').textContent = '7d unavailable';
+    recordFeed('k-btc', 2, Number(p != null && isFinite(p)) + Number(pts.length > 1), { reason: pts.length < 2 ? 'Bybit price history missing' : '' });
   }
 
   // ---------- Fear & Greed ----------
@@ -516,7 +537,8 @@
   }
   async function loadFG() {
     const j = await safe(getJSON('https://api.alternative.me/fng/?limit=31'));
-    const d = j?.data; if (!d?.length) { $('fg-hist').textContent = 'Unavailable'; return; }
+    const d = j?.data; if (!d?.length) { $('fg-hist').textContent = 'Unavailable'; recordFeed('k-fg', 1, 0); return; }
+    recordFeed('k-fg', 1, 1, { sourceAt: Number(d[0].timestamp) * 1000 || null, maxAge: 36 * 3600e3 });
     const g = $('fg-gauge'); g.replaceChildren(gauge(+d[0].value)); S.sig.fg = +d[0].value; S.sig.fgLabel = d[0].value_classification;
     const label = el('div', { style: 'grid-column:1/-1;color:var(--text-primary);font-weight:600;margin-bottom:2px', text: d[0].value_classification });
     const row = (n, i) => d[i] ? [el('span', { class: 'muted', text: n }), el('span', { text: d[i].value + ' · ' + d[i].value_classification })] : [];
@@ -557,10 +579,14 @@
     if (bt?.fundingRate) f.push(el('span', {}, el('span', { class: 'muted', text: 'Funding Bybit ' }), el('span', { class: 'num', text: (+bt.fundingRate * 100).toFixed(4) + '%/8h' })));
     if (hlBtc) f.push(el('span', {}, el('span', { class: 'muted', text: 'HL ' }), el('span', { class: 'num', text: (+hlBtc.funding * 100).toFixed(4) + '%/1h' })));
     $('oi-funding').replaceChildren(...f);
+    const missing = ['Bybit', 'OKX', 'Binance', 'Hyperliquid'].filter(name => !parts.some(([n]) => name === n));
+    recordFeed('k-oi', 4, parts.length, { reason: missing.length ? 'Missing ' + missing.join(', ') : '' });
+    recordFeed('hl', 1, Number(Boolean(hlBtc)));
   }
   async function loadExchanges() {
     const cgx = await safe(getJSON('https://api.coingecko.com/api/v3/derivatives/exchanges?per_page=15'));
     const px = S.btc;
+    recordFeed('exch', 1, Number(Boolean(cgx?.length)));
     if (Array.isArray(cgx)) {
       S.cgExch = cgx; const btc = px || S.btc;
       const rows = cgx.filter(x => x.open_interest_btc).sort((a, b) => b.open_interest_btc - a.open_interest_btc).slice(0, 12);
@@ -615,6 +641,8 @@
       }
       S.stableChains = agg; renderFlows();
     } else $('flow-body').replaceChildren(el('div', { class: 'err', text: 'DefiLlama stablecoins API unreachable.' }));
+    recordFeed('k-stable', 1, Number(Boolean(chart?.length)), { sourceAt: chart?.length ? +chart.at(-1).date * 1000 || null : null, maxAge: 36 * 3600e3 });
+    recordFeed('flows', 1, Number(Boolean(all?.peggedAssets?.length)));
   }
 
   let flowK = 'w';
@@ -643,6 +671,7 @@
   const EXCLUDE = new Set(['Bitcoin']);
   async function loadChains() {
     const j = await safe(getJSON('https://api.llama.fi/v2/chains'));
+    recordFeed('chains', 1, Number(Boolean(j?.length)));
     if (!Array.isArray(j)) { $('chain-body').replaceChildren(el('tr', {}, el('td', { colspan: 9, class: 'err', text: 'DefiLlama unreachable.' }))); return; }
     S.chains = j.filter(c => c.tvl > 0 && !EXCLUDE.has(c.name)).sort((a, b) => b.tvl - a.tvl);
     renderChains(); await fillHist();
@@ -730,36 +759,47 @@
       n.url ? el('a', { class: 'title', href: n.url, target: '_blank', rel: 'noopener', text: n.title }) : el('span', { class: 'title', text: n.title }),
       n.summary ? el('p', { text: n.summary }) : null);
   }
-  let fundWeek = -1, FH = null, fhLoading = false;
+  let fundWeek = -1, FH = null, fhLoading = false, fhThrough = null, fhUpdated = null, fhError = false;
   const FH_DIL = { 'Pre-Seed': .10, 'Pre-seed': .10, 'Seed': .12, 'Series A': .18, 'Series B': .15, 'Series C': .12 };
   async function loadFundHist() {
-    if (FH || fhLoading) return; fhLoading = true;
-    try { const j = await getJSON('funding-history.json?t=' + Math.floor(Date.now() / 36e5)); FH = j.rows || []; } catch (e) { FH = []; }
+    if (fhLoading) return; fhLoading = true;
+    try {
+      const j = await getJSON('funding-history.json?t=' + Math.floor(Date.now() / 36e5));
+      if (!Array.isArray(j?.rows)) throw new Error('Invalid funding history');
+      FH = j.rows; fhThrough = j.meta?.fetchedThrough || j.meta?.coverageThrough || null; fhUpdated = j.meta?.updatedAt || null; fhError = false;
+    } catch (e) { fhError = true; }
     fhLoading = false; renderFunding();
   }
   function last7() {
-    const now = Date.now(), t = (d) => Date.parse(d + 'T00:00:00Z');
-    const cur = FH.filter(x => now - t(x.d) <= 7 * 864e5), prev = FH.filter(x => now - t(x.d) > 7 * 864e5 && now - t(x.d) <= 14 * 864e5);
+    const t = (d) => Date.parse(d + 'T00:00:00Z');
+    const w = DeskData.fundingWindow(FH, fhThrough);
     const map = (x) => { const d = FH_DIL[x.r]; const est = !x.v && d && x.a ? Math.round(x.a / d / 1e5) * 1e5 : null;
       return { project: x.n, what: x.s, round: x.r, date: new Date(t(x.d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), amount: x.a, valuation: x.v || est, valuationEst: !x.v && !!est, valuationNote: est ? `Estimate: assumes ~${Math.round(d * 100)}% sold in a ${x.r}` : '', lead: x.l, others: x.o, url: 'https://www.google.com/search?q=' + encodeURIComponent(`${x.n} ${x.r || ''} raise`) }; };
-    return { rows: cur.map(map), prevN: prev.length, prevSum: prev.reduce((a, x) => a + (x.a || 0), 0) };
+    return { ...w, rows: w.current.map(map), prevN: w.prior.length };
   }
   function renderFunding() {
     const F = window.INTEL?.funding; const weeks = F?.weeks || [];
-    if (!FH) loadFundHist();
+    if (!FH && !fhLoading && !fhError) loadFundHist();
     if (fundWeek >= weeks.length) fundWeek = -1;
     $('fund-weeks').replaceChildren(el('button', { class: fundWeek === -1 ? 'on' : '', text: 'Last 7 days', onclick: () => { fundWeek = -1; renderFunding(); } }),
       ...weeks.map((w, i) => el('button', { class: i === fundWeek ? 'on' : '', text: w.label, onclick: () => { fundWeek = i; renderFunding(); } })));
     let rows, cmp = '';
     if (fundWeek === -1) {
-      if (!FH) { $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty', text: 'Loading the last 7 days…' }))); return; }
-      const L = last7(); rows = L.rows.sort((a, b) => (b.amount || 0) - (a.amount || 0));
-      const sum = rows.reduce((a, r) => a + (r.amount || 0), 0);
-      if (L.prevSum) { const ch = (sum / L.prevSum - 1) * 100; cmp = ` · ${ch >= 0 ? '+' : ''}${ch.toFixed(0)}% vs prior 7 days (${L.prevN} deals, ${usd(L.prevSum)})`; }
+      const L = last7();
+      const updateAt = Date.parse(fhUpdated);
+      const lastCheck = Number.isFinite(L.through) ? 'Verified coverage through ' + new Date(L.through).toISOString().slice(0, 10) + ' UTC.' : Number.isFinite(updateAt) ? 'Source file updated ' + new Date(updateAt).toISOString().slice(0, 10) + ' UTC. Coverage date not verified.' : 'No verified coverage date.';
+      $('fund-src').textContent = lastCheck + ' The source can miss unannounced or late-reported rounds.';
+      if (!FH || fhError || !L.usable) {
+        $('fund-sum').textContent = !FH || fhError ? '· data unavailable' : (Date.now() - (Number.isFinite(L.through) ? L.through : updateAt) > 2 * 864e5 ? '· coverage stale' : '· coverage unverified');
+        const message = fhLoading && !FH ? 'Loading the last 7 days…' : fhError ? 'Fundraising history is unavailable. Try Refresh or a completed week.' : 'Current seven-day coverage is incomplete. Select a completed week for historical figures.';
+        $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty', text: message }))); return;
+      }
+      rows = L.rows.sort((a, b) => (b.amount || 0) - (a.amount || 0));
+      if (L.delta != null) { const ch = L.delta; cmp = ` · ${ch >= 0 ? '+' : ''}${ch.toFixed(0)}% vs prior 7 days (${L.prevN} deals, ${usd(L.priorTotal)})`; }
     } else { const w = weeks[fundWeek]; rows = [...(w.rounds || [])].sort((a, b) => (b.amount || 0) - (a.amount || 0)); }
     const total = rows.reduce((a, r) => a + (r.amount || 0), 0);
     $('fund-sum').textContent = `· ${rows.length} deals · ${usd(total)} disclosed${cmp}`;
-    if (!rows.length) { $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty', text: 'No rounds recorded in this window yet.' }))); return; }
+    if (!rows.length) { $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty', text: 'No reported rounds in this source for the selected window.' }))); return; }
     $('fund-body').replaceChildren(...rows.map(r => el('tr', {},
       el('td', { style: 'white-space:normal;min-width:200px' }, r.url ? el('a', { href: r.url, target: '_blank', rel: 'noopener', style: 'font-weight:600;text-decoration:none', text: r.project }) : el('b', { text: r.project }),
         r.what ? el('div', { class: 'muted', style: 'font-size:12px', text: r.what }) : null),
@@ -769,7 +809,7 @@
       el('td', { class: 'r num' + (r.valuationEst ? ' muted' : ''), title: r.valuationNote || '', text: r.valuation ? (r.valuationEst ? '~' + usd(r.valuation) + ' est.' : (r.valuationPrefix || '') + usd(r.valuation)) : '—' }),
       el('td', { style: 'white-space:normal;min-width:140px', text: (r.lead || []).join(', ') || '—' }),
       el('td', { class: 'muted', style: 'white-space:normal;min-width:180px', text: (r.others || []).join(', ') || '—' }))));
-    $('fund-src').textContent = fundWeek === -1 ? 'Rolling last 7 days from the fundraising history (DefiLlama + CoinCarp, plus the Monday crawl). Recent deals can take a few days to be reported. Valuations marked est. are rough estimates.' : (F?.note || '') + (F?.updatedAt ? ' Updated ' + dateStr(Date.parse(F.updatedAt)) + '.' : '');
+    if (fundWeek !== -1) $('fund-src').textContent = (F?.note || '') + (F?.updatedAt ? ' Updated ' + dateStr(Date.parse(F.updatedAt)) + '.' : '');
   }
   let newsFilter = 'All', launchTab = 'recent';
   function renderIntel() {
@@ -783,7 +823,8 @@
     $('brief-sub').textContent = I.briefNote || '';
     // launches
     renderLaunches(); renderFunding();
-    $('launch-src').replaceChildren('From ', el('a', { href: I.launchSourceUrl || 'https://www.coincarp.com/past-ido/', target: '_blank', rel: 'noopener', text: I.launchSource || 'CoinCarp' }), ', collected by the morning crawl. ROI = current price ÷ sale price; ATH ROI = best price since listing ÷ sale price.');
+    const launchReport = I.launchAsOf ? 'As of ' + I.launchAsOf + '. ' : 'Separate refresh date unverified; listings and quoted prices may be stale. ';
+    $('launch-src').replaceChildren('From ', el('a', { href: I.launchSourceUrl || 'https://www.coincarp.com/past-ido/', target: '_blank', rel: 'noopener', text: I.launchSource || 'CoinCarp' }), '. ' + launchReport + 'ROI = recorded price ÷ sale price; ATH ROI = highest recorded price since listing ÷ sale price.');
     // news
     const chains = ['All', ...new Set((I.news || []).map(n => n.chain).filter(Boolean))];
     $('news-chips').replaceChildren(...chains.map(c => el('button', { class: c === newsFilter ? 'on' : '', text: c, onclick: () => { newsFilter = c; renderIntel(); } })));
@@ -871,6 +912,8 @@
       $('ls-now').replaceChildren(el('div', { style: `width:${L}%;background:var(--up)`, text: `Long ${L.toFixed(1)}%` }), el('div', { style: `width:${Sh}%;background:var(--down);justify-content:flex-end`, text: `Short ${Sh.toFixed(1)}%` }));
       $('ls-now').title = 'Latest hour, Bybit BTCUSDT perp accounts'; }
     else $('ls-now').replaceChildren(el('span', { class: 'err', text: 'Bybit long/short API unreachable.' }));
+    for (const [id, points] of [['btc-130', px], ['btc-oi-130', oiPts], ['ls-130', lsPts]]) if (!points.length) $(id).textContent = 'History unavailable';
+    recordFeed('btc', 3, [px, oiPts, lsPts].filter(points => points.length).length, { maxAge: 24 * 3600e3 });
   }
 
   // ---------- ETF flows ----------
@@ -890,15 +933,18 @@
   }
   async function loadEtfBtc() {
     const j = await safe(getJSON('https://www.tftc.io/bitcoin-etf-flows/data.json'));
-    if (!j?.days?.length) { $('etf-btc-stats').replaceChildren(el('span', { class: 'err', text: 'ETF data source unreachable right now.' })); return; }
-    const days = j.days.map(d => ({ t: Date.parse(d.date + 'T00:00:00Z'), v: d.netFlowUsd ?? d.vendorNetFlowUsd ?? 0 }));
+    const days = (j?.days || []).map(d => ({ t: Date.parse(d.date + 'T00:00:00Z'), v: d.netFlowUsd ?? d.vendorNetFlowUsd })).filter(d => Number.isFinite(d.t) && Number.isFinite(d.v)).sort((a, b) => a.t - b.t);
+    recordFeed('etf-btc', 1, Number(Boolean(days.length)), { sourceAt: days.at(-1)?.t, maxAge: 4 * 864e5 });
+    if (!days.length) { $('etf-btc-stats').replaceChildren(el('span', { class: 'err', text: 'ETF flow unavailable; no confirmed data.' })); return; }
     etfStats($('etf-btc-stats'), days, { aum: j.days.at(-1).totalNetAssetsUsd });
     S.sig.etf7 = days.filter(d => d.t > days.at(-1).t - 7 * 864e5).reduce((a, d) => a + d.v, 0); S.sig.etfLast = days.at(-1).v;
     barChart($('etf-btc-bars'), days.slice(-45));
   }
   function renderEtfEth() {
-    const e = window.INTEL?.etf?.eth; if (!e?.days?.length) return;
-    const days = e.days.map(d => ({ t: Date.parse(d.date + 'T00:00:00Z'), v: d.flow })).sort((a, b) => a.t - b.t);
+    const e = window.INTEL?.etf?.eth;
+    const days = (e?.days || []).map(d => ({ t: Date.parse(d.date + 'T00:00:00Z'), v: d.flow })).filter(d => Number.isFinite(d.t) && Number.isFinite(d.v)).sort((a, b) => a.t - b.t);
+    recordFeed('etf-eth', 1, Number(Boolean(days.length)), { sourceAt: days.at(-1)?.t, maxAge: 4 * 864e5 });
+    if (!days.length) { $('etf-eth-stats').textContent = 'No confirmed ETF flow data.'; return; }
     etfStats($('etf-eth-stats'), days, { cumulative: e.cumulative ?? undefined, aum: e.aum, last7: e.last7d ?? undefined, last30: e.last30d ?? undefined, partial: days.length < 25 });
     barChart($('etf-eth-bars'), days.slice(-45));
     if (e.source) $('etf-eth-src').textContent = 'Collected by the morning crawl · ' + e.source;
@@ -931,8 +977,11 @@
     }
     renderMarketDerived();
     const t = eb?.result?.list?.[0];
+    recordFeed('m-mcap', 1, Number(Boolean(g?.total_market_cap?.usd)));
+    recordFeed('m-ethbtc', 2, Number(Boolean(t)) + Number(Boolean(ek?.result?.list?.length)), { reason: t ? '' : 'Bybit ticker missing' });
     if (t) { $('m-ethbtc').textContent = (+t.lastPrice).toFixed(5); const k = (ek?.result?.list || []).map(r => +r[4]).reverse();
       const parts = [pctEl(+t.price24hPcnt * 100, 1), ' 24h']; if (k.length > 7) parts.push('  ', pctEl((k.at(-1) / k.at(-8) - 1) * 100, 1), ' 7d'); $('m-ethbtc-s').replaceChildren(...parts); }
+    else if (!FEEDS.get('m-ethbtc')?.lastSuccess) $('m-ethbtc-s').textContent = 'Ticker unavailable';
   }
   function renderMarketDerived() {
     const m = S.mkt, st = S.sig.stTotal; if (!m) return;
@@ -969,6 +1018,7 @@
     const uniq = [...new Map(toks.map(c => [c.id, c])).values()];
     const col = (title, rows, fmt) => el('div', {}, el('div', { class: 'muted', style: 'font-size:11.5px;margin-bottom:2px', text: title }),
       ...rows.map(r => el('div', { class: 'mover' }, el('span', {}, r.link ? el('a', { href: r.link, target: '_blank', rel: 'noopener', style: 'text-decoration:none', text: r.name }) : r.name, r.sub ? el('span', { class: 'muted', text: '  ' + r.sub }) : null), pctEl(r.v, 1))));
+    recordFeed('mv-price', 2, Number(Boolean(l1?.length)) + Number(Boolean(l2?.length)), { reason: 'L1/L2 price categories' });
     if (uniq.length) {
       uniq.sort((a, b) => b.price_change_percentage_7d_in_currency - a.price_change_percentage_7d_in_currency);
       const m = (c) => ({ name: c.symbol.toUpperCase(), sub: usd(c.market_cap), v: c.price_change_percentage_7d_in_currency, link: 'https://www.coingecko.com/en/coins/' + c.id });
@@ -981,6 +1031,8 @@
     await Promise.all(Array.from({ length: 6 }, async () => { while (i < need.length) { const c = need[i++]; const h = await safe(getJSON('https://api.llama.fi/v2/historicalChainTvl/' + encodeURIComponent(c.name))); if (Array.isArray(h)) S.hist[c.name] = h.slice(-120).map(p => ({ t: p.date * 1000, v: p.tvl })); } }));
     const tv = top.map(c => ({ name: c.name, sub: usd(c.tvl), v: histChange(c.name, 7, c.tvl) })).filter(x => x.v != null).sort((a, b) => b.v - a.v);
     if (tv.length) $('mv-tvl').replaceChildren(col('Best', tv.slice(0, 5)), col('Worst', tv.slice(-5).reverse()));
+    else $('mv-tvl').textContent = 'Not enough chain history';
+    recordFeed('mv-tvl', top.length || 1, tv.length, { reason: 'chain histories', maxAge: 24 * 3600e3 });
   }
 
 
@@ -1003,7 +1055,7 @@
   const STABLE_RE = /^(USDC|FDUSD|TUSD|USDP|DAI|EUR|EURI|AEUR|USDE|BFUSD|XUSD|USD1|RLUSD|PYUSD|PAXG|XAUT|WBTC|WBETH|BUSD|U|USDS|USDF)$/;
   let radarTab = 'up';
   async function loadScan() {
-    const t = await bget('/api/v3/ticker/24hr?type=MINI'); if (!Array.isArray(t)) { $('rg-state').textContent = 'Binance unreachable from this browser.'; $('rd-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'err', text: 'Binance market data unreachable from this browser.' }))); return; }
+    const t = await bget('/api/v3/ticker/24hr?type=MINI'); if (!Array.isArray(t)) { recordFeed('radar', 1, 0); recordFeed('regime', 1, 0); $('rg-state').textContent = 'Binance unreachable from this browser.'; $('rd-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'err', text: 'Binance market data unreachable from this browser.' }))); return; }
     const uni = t.filter(x => x.symbol.endsWith('USDT') && !/(UP|DOWN|BULL|BEAR)USDT$/.test(x.symbol)).map(x => ({ sym: x.symbol, base: x.symbol.slice(0, -4), qv: +x.quoteVolume, last: +x.lastPrice, open: +x.openPrice }))
       .filter(x => !STABLE_RE.test(x.base) && x.qv > 0).sort((a, b) => b.qv - a.qv).slice(0, 100);
     const kl = await pool(uni, 8, (u) => bget('/api/v3/klines?symbol=' + u.sym + '&interval=1d&limit=365'));
@@ -1014,6 +1066,7 @@
       const vAvg = mean(qv.slice(-21, -1)); const rvol = vAvg ? qv.at(-1) / vAvg : null;
       coins.push({ base: u.base, sym: u.sym, live: u.last, ch24: u.open ? (u.last / u.open - 1) * 100 : null, c, ts, hi52, lo52, pct52: last / hi52 * 100, pos: hi52 > lo52 ? (last - lo52) / (hi52 - lo52) * 100 : 50, rvol, adx: adx14(h, l, c), mom30: c.length > 31 ? (last / c.at(-31) - 1) * 100 : null, vol: u.qv, len: c.length }); });
     S.scan = coins; renderRadar(); computeRegime();
+    recordFeed('radar', uni.length || 1, coins.length, { reason: 'usable pair histories', maxAge: 24 * 3600e3 });
   }
   function renderRadar() {
     const co = S.scan || []; if (!co.length) return;
@@ -1038,7 +1091,8 @@
   $('rd-tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (!b) return; radarTab = b.dataset.k; renderRadar(); });
 
   function computeRegime() {
-    const basket = (S.scan || []).filter(x => x.len >= 350).slice(0, 42); if (basket.length < 15) { $('rg-state').textContent = 'Not enough history to compute.'; return; }
+    const basket = (S.scan || []).filter(x => x.len >= 350).slice(0, 42); if (basket.length < 15) { recordFeed('regime', 1, 0, { reason: 'insufficient history' }); $('rg-state').textContent = 'Not enough history to compute.'; return; }
+    recordFeed('regime', 42, basket.length, { reason: 'usable pair histories', maxAge: 24 * 3600e3 });
     const N = Math.min(...basket.map(x => x.c.length)); const series = [];
     for (let k = 200; k < N; k++) { // k = index from the aligned start
       let above = 0, moms = [];
@@ -1060,7 +1114,9 @@
       const [fr, oi] = await Promise.all([safe(getJSON('https://fapi.binance.com/fapi/v1/fundingRate?symbol=' + b + 'USDT&limit=300')), safe(getJSON('https://fapi.binance.com/futures/data/openInterestHist?symbol=' + b + 'USDT&period=1d&limit=1'))]);
       return { b, fr: Array.isArray(fr) ? fr : [], oi: Array.isArray(oi) && oi[0] ? +oi[0].sumOpenInterestValue : 0 };
     });
-    const ok = res.filter(r => r.fr.length && r.oi > 0); if (ok.length < 5) { $('fh-state').textContent = 'Binance futures unreachable from this browser.'; return; }
+    const ok = res.filter(r => r.fr.length && r.oi > 0);
+    recordFeed('fheat', FH_SYMS.length, ok.length, { reason: 'contracts with funding and OI', maxAge: 3600e3 });
+    if (ok.length < 5) { $('fh-state').textContent = 'Not enough Binance futures data.'; return; }
     const W = ok.reduce((a, r) => a + r.oi, 0); const byDay = {};
     for (const r of ok) for (const f of r.fr) { const d = Math.floor(+f.fundingTime / 864e5); (byDay[d] ||= { s: 0, w: 0, n: {} }); const key = r.b; byDay[d].n[key] = (byDay[d].n[key] || []); byDay[d].n[key].push(+f.fundingRate); }
     const days = Object.keys(byDay).map(Number).sort((a, b) => a - b).map(d => { let s = 0, w = 0; for (const r of ok) { const a = byDay[d].n[r.b]; if (a?.length) { s += mean(a) * r.oi; w += r.oi; } } return { t: d * 864e5, apr: w ? s / w * 3 * 365 * 100 : null }; }).filter(x => x.apr != null);
@@ -1076,6 +1132,7 @@
   const SECTORS = ['layer-1', 'layer-2', 'decentralized-finance-defi', 'meme-token', 'artificial-intelligence', 'ai-agents', 'real-world-assets-rwa', 'gaming', 'privacy-coins', 'decentralized-exchange', 'liquid-staking-tokens', 'restaking', 'depin', 'oracle', 'lending-borrowing', 'zero-knowledge-zk', 'prediction-markets', 'payment-solutions', 'exchange-based-tokens', 'infrastructure', 'bitcoin-ecosystem', 'solana-ecosystem', 'base-ecosystem', 'hyperliquid-ecosystem'];
   async function loadSectors() {
     const c = await safe(getJSON('https://api.coingecko.com/api/v3/coins/categories'));
+    recordFeed('sectors', 1, Number(Boolean(c?.length)));
     if (!Array.isArray(c)) { if (!$('sec-body').querySelector('.sector-row')) $('sec-body').replaceChildren(el('div', { class: 'muted', text: 'CoinGecko is busy; retrying in a couple of minutes…' })); setTimeout(loadSectors, 150000); return; }
     const rows = c.filter(x => SECTORS.includes(x.id) && x.market_cap_change_24h != null).sort((a, b) => b.market_cap_change_24h - a.market_cap_change_24h);
     const max = Math.max(...rows.map(r => Math.abs(r.market_cap_change_24h)), 1);
@@ -1147,11 +1204,17 @@
     const W = window.INTEL?.weekly; if (!W) return;
     if (W.hiring?.length) {
       $('hire-body').className = ''; $('hire-sub').textContent = W.label || '';
-      $('hire-body').replaceChildren(...W.hiring.map(h => el('div', { class: 'eco-item' },
+      const { opened, speculative } = DeskData.hiringGroups(W.hiring);
+      const entry = h => el('div', { class: 'eco-item' },
         el('div', { class: 'nh' }, el('span', { class: 'chip', text: h.raise || '' }), h.what ? el('span', { text: h.what }) : null),
         el('div', {}, h.url ? el('a', { class: 'title', href: h.url, target: '_blank', rel: 'noopener', text: h.company }) : el('b', { text: h.company })),
-        h.roles?.length ? el('div', { style: 'margin-top:3px' }, ...h.roles.map(r => el('div', {}, '→ ', r.url ? el('a', { href: r.url, target: '_blank', rel: 'noopener', style: 'color:var(--series-1);text-decoration:none', text: r.title }) : r.title, r.location ? el('span', { class: 'muted', text: ' · ' + r.location }) : null)))
-          : el('div', { class: 'muted', style: 'margin-top:3px', text: h.note || 'No BD / partnerships roles listed: speculative approach.' }))));
+        h.roles.length ? el('div', { style: 'margin-top:3px' }, ...h.roles.map(r => el('a', { href: r.url, target: '_blank', rel: 'noopener', style: 'margin-right:8px', text: r.title }))) : null,
+        h.note ? el('p', { class: 'muted', style: 'margin:3px 0 0', text: h.note }) : null);
+      $('hire-body').replaceChildren(
+        el('h3', { text: 'Verified openings' }),
+        ...(opened.length ? opened.map(entry) : [el('p', { class: 'muted', text: 'No relevant openings verified in this scan. This does not mean these teams are not hiring.' })]),
+        el('h3', { text: 'Speculative leads · no verified opening' }),
+        ...speculative.map(entry));
     }
     if (W.ecosystem?.length) {
       $('eco-sub').textContent = W.ecoLabel || '';
@@ -1166,22 +1229,46 @@
   }
 
   // ---------- refresh loop ----------
-  let lastLive = 0;
-  async function refreshFast() { await loadBTC(); await loadOI(); lastLive = Date.now(); tickMeta(); renderVerdict(); }
-  async function refreshSlow() { await Promise.all([loadFG(), loadStables(), loadChains(), loadBTC130(), loadEtfBtc(), loadIntel(), loadMarket(), loadExchanges()]); renderMarketDerived(); renderVerdict(); }
-  async function refreshHeavy() { await Promise.all([loadScan(), loadFundingHeat()]); await loadActivity(); await loadMovers(); await loadSectors(); }
+  function runOnce(key, fn) {
+    if (pending.has(key)) return pending.get(key);
+    const task = Promise.resolve().then(fn).catch(error => console.warn(key, error)).finally(() => pending.delete(key));
+    pending.set(key, task);
+    return task;
+  }
+  async function refreshFast() {
+    await Promise.all([runOnce('btc', loadBTC), runOnce('oi', loadOI)]);
+    renderVerdict();
+  }
+  async function refreshSlow() {
+    await Promise.all([runOnce('fear', loadFG), runOnce('stables', loadStables), runOnce('chains', loadChains),
+      runOnce('btc130', loadBTC130), runOnce('etf', loadEtfBtc), runOnce('intel', loadIntel),
+      runOnce('market', loadMarket), runOnce('exchanges', loadExchanges)]);
+    renderMarketDerived(); renderVerdict();
+  }
+  function refreshHeavy() {
+    return Promise.all([runOnce('scan', loadScan), runOnce('heat', loadFundingHeat), runOnce('activity', loadActivity),
+      runOnce('movers-price', loadMoversPrice), runOnce('sectors', loadSectors),
+      runOnce('chains', loadChains).then(() => runOnce('movers-tvl', loadMoversTvl))]);
+  }
   function tickMeta() {
     $('clock').textContent = new Date().toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    $('live-at').textContent = lastLive ? ago(lastLive) : 'loading…';
+    const now = Date.now(), checked = CORE_FEEDS.filter(id => FEEDS.has(id)).length;
+    const complete = CORE_FEEDS.filter(id => { const s = FEEDS.get(id); return s && s.actual === s.expected && now - (s.sourceAt ?? s.lastSuccess) <= s.maxAge; }).length;
+    const any = CORE_FEEDS.some(id => (FEEDS.get(id)?.actual ?? 0) > 0);
+    $('live-at').textContent = checked < CORE_FEEDS.length ? 'Checking ' + checked + '/' + CORE_FEEDS.length + ' core sections…'
+      : complete === CORE_FEEDS.length ? 'All core sections current'
+      : any ? 'Partial · ' + complete + '/' + CORE_FEEDS.length + ' core sections complete'
+      : 'Core feeds unavailable';
+    for (const id of FEEDS.keys()) renderFeed(id);
   }
-  $('refresh').addEventListener('click', () => { S.hist = {}; refreshFast(); refreshSlow(); });
+  $('refresh').addEventListener('click', () => { refreshFast(); refreshSlow(); refreshHeavy(); loadFundHist(); });
   tickMeta(); setInterval(tickMeta, 30000);
   renderIntel(); renderEtfEth(); renderMacro(); renderUnlocks(); renderWeekly();
-  refreshFast().then(() => refreshSlow()).then(() => setTimeout(refreshHeavy, 15000));
+  refreshFast(); refreshSlow(); refreshHeavy();
   setInterval(refreshHeavy, 30 * 60 * 1000);
   setInterval(refreshFast, 60 * 1000);
   setInterval(refreshSlow, 10 * 60 * 1000);
-  let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { loadBTC(); loadFG(); loadStables(); renderChains(); loadBTC130(); loadEtfBtc(); renderEtfEth(); }, 300); });
+  let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { renderChains(); renderEtfEth(); }, 300); });
 })();
 </script>
 </body>
