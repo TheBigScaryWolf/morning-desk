@@ -40,3 +40,21 @@ test('verified roles require explicit verification and an HTTPS URL', () => {
   assert.deepEqual(x.opened.map(c=>c.company), ['B']);
   assert.deepEqual(x.speculative.map(c=>c.company), ['A','C']);
 });
+test('rolling funding windows retain known deals without suggesting stale coverage is complete', () => {
+  const batch = [{d:'2026-06-05',a:1},{d:'2026-11-05',a:5},{d:'2026-11-06',a:6},{d:'2026-12-06',a:999}];
+  const short = fundingWindow(batch, null, now, '30d'), long = fundingWindow(batch, null, now, '6m');
+  assert.deepEqual(short.current, [batch[2]]);
+  assert.equal(short.usable,false);
+  assert.equal(short.delta,null);
+  assert.equal(long.total,12);
+  assert.equal(new Date(fundingWindow([], null, Date.parse('2026-08-31'), '6m').start).toISOString().slice(0,10), '2026-02-28');
+});
+test('hiring results expire, deduplicate and do not infer hiring from funding', () => {
+  const { hiringWatch } = require('../data-health');
+  const role = {company:'Demo', title:'BD', url:'https://demo.com/bd', verified:true, checkedAt:'2026-12-05'};
+  const x = hiringWatch([role, {...role,url:role.url+'/',checkedAt:'2026-12-01'}, {...role,url:'https://demo.com/future',checkedAt:'2026-12-06'}],
+    [{company:'Funded', raise:'$1M'},{company:'Old',roles:[{...role,url:'https://demo.com/old',checkedAt:'2026-11-28'}]}], now);
+  assert.deepEqual(x.current.map(x=>x.url), [role.url]);
+  assert.deepEqual(x.previous.map(x=>x.company), ['Old']);
+  assert.deepEqual(x.leads.map(x=>x.company), ['Funded']);
+});

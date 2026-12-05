@@ -166,6 +166,12 @@
   .md-timeline .card h3 { font-size: 13px; margin: 0; }
   .md-timeline .scroll { max-height: 182px; scrollbar-color: #61728b #1d2735; }
   .md-timeline .cal-item { grid-template-columns: minmax(70px, 85px) minmax(0, 1fr) auto; gap: 8px; }
+  #hiring { border-color: #3b4e68; }
+  .hire-filters { margin-top: 8px; }
+  .hire-filters:empty { display: none; }
+  .hire-body { margin-top: 10px; }
+  .hire-body > p { margin: 6px 0; }
+  .hire-action { display: inline-block; margin-top: 6px; font-size: 12px; }
   .md-market-heading { margin-top: 26px; }
   @media (max-width: 880px) { .md-overview { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) {
@@ -306,6 +312,15 @@
     </section>
   </div>
 
+  <!-- Weekly winners / losers -->
+  <section class="card row" id="movers">
+    <div class="card-h"><h2>Winners &amp; losers · last 7 days</h2><span class="src">Prices: CoinGecko L1/L2 categories (top 60 by market cap) · TVL: DefiLlama (top 30 chains)</span></div>
+    <div class="mover-grid">
+      <div><div class="mini-h">L1 / L2 tokens, price 7d</div><div class="mover-grid" id="mv-price"><div class="empty">Loading…</div></div></div>
+      <div><div class="mini-h">Chains, TVL 7d</div><div class="mover-grid" id="mv-tvl"><div class="empty">Loading…</div></div></div>
+    </div>
+  </section>
+
   <!-- Bitcoin deep-dive -->
   <section class="card row" id="btc">
     <div class="card-h"><h2>Bitcoin · last 130 days</h2><span class="src">Price, open interest &amp; long/short: Bybit BTCUSDT</span></div>
@@ -381,20 +396,23 @@
   <section class="card row" id="funding">
     <div class="card-h">
       <h2>Fundraising <span class="sub" id="fund-sum"></span> <a href="funding.html" style="color:var(--series-1);text-decoration:none;font-size:12px;font-weight:500;margin-left:8px">Full history (11,700+ rounds) →</a> <a href="vcs.html" style="color:var(--series-1);text-decoration:none;font-size:12px;font-weight:500;margin-left:8px">Crypto VCs →</a></h2>
-      <div class="tabs" id="fund-weeks"></div>
+      <div class="tabs" id="fund-weeks" role="group" aria-label="Fundraising period"></div>
     </div>
     <div class="scroll" style="max-height:520px"><table>
       <thead><tr><th>Project</th><th>Round</th><th>Date</th><th class="r">Raised</th><th class="r" title="Post-money valuation. 'est.' = Claude's estimate from typical dilution for the round type">Valuation</th><th>Lead</th><th>Other investors</th></tr></thead>
       <tbody id="fund-body"><tr><td colspan="7" class="empty">Waiting for the Monday crawl…</td></tr></tbody>
     </table></div>
-    <div class="src" style="margin-top:6px" id="fund-src"></div>
+    <div class="src" style="margin-top:6px" id="fund-src" aria-live="polite"></div>
+    <div id="fund-more" style="margin-top:8px"></div>
   </section>
 
   <!-- Weekly: raised→hiring + ecosystem -->
   <div class="grid two-even row">
     <section class="card" id="hiring">
-      <div class="card-h"><h2>Hiring watch <span class="sub">· verified openings and speculative leads</span></h2><span class="sub" id="hire-sub"></span></div>
-      <div id="hire-body" class="empty">Filled by the Monday crawl…</div>
+      <div class="card-h"><h2>Hiring watch </h2><span class="sub" id="hire-sub"></span></div>
+      <div class="tabs" id="hire-tabs" role="group" aria-label="Hiring view"></div>
+      <div id="hire-filters" class="tabs hire-filters" role="group" aria-label="Work arrangement"></div>
+      <div id="hire-body" class="hire-body" aria-live="polite">Checking listings…</div>
     </section>
     <section class="card" id="ecosystem">
       <div class="card-h"><h2>Ecosystem moves <span class="sub">· grants, accelerators, mainnets, TGEs</span></h2><span class="sub" id="eco-sub"></span></div>
@@ -402,15 +420,6 @@
       <div class="news-list" id="eco-body" style="max-height:420px"><div class="empty">Filled by the Monday crawl…</div></div>
     </section>
   </div>
-
-  <!-- Weekly winners / losers -->
-  <section class="card row" id="movers">
-    <div class="card-h"><h2>Winners &amp; losers · last 7 days</h2><span class="src">Prices: CoinGecko L1/L2 categories (top 60 by market cap) · TVL: DefiLlama (top 30 chains)</span></div>
-    <div class="mover-grid">
-      <div><div class="mini-h">L1 / L2 tokens, price 7d</div><div class="mover-grid" id="mv-price"><div class="empty">Loading…</div></div></div>
-      <div><div class="mini-h">Chains, TVL 7d</div><div class="mover-grid" id="mv-tvl"><div class="empty">Loading…</div></div></div>
-    </div>
-  </section>
 
   <!-- Launches + News -->
   <div class="grid two row">
@@ -439,7 +448,8 @@
 
 <!-- Written by the morning crawl. Missing is fine. -->
 <script src="intel.js"></script>
-<script src="data-health.js"></script>
+<script src="data-health.js?v=2"></script>
+<script src="hiring-watch.js?v=1"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -802,7 +812,7 @@
       n.url ? el('a', { class: 'title', href: n.url, target: '_blank', rel: 'noopener', text: n.title }) : el('span', { class: 'title', text: n.title }),
       n.summary ? el('p', { text: n.summary }) : null);
   }
-  let fundWeek = -1, FH = null, fhLoading = false, fhThrough = null, fhUpdated = null, fhError = false;
+  let fundPeriod = "30d", fundLimit = 25, FH = null, fhLoading = false, fhThrough = null, fhUpdated = null, fhError = false;
   const FH_DIL = { 'Pre-Seed': .10, 'Pre-seed': .10, 'Seed': .12, 'Series A': .18, 'Series B': .15, 'Series C': .12 };
   async function loadFundHist() {
     if (fhLoading) return; fhLoading = true;
@@ -813,46 +823,62 @@
     } catch (e) { fhError = true; }
     fhLoading = false; renderFunding();
   }
-  function last7() {
+  function rollingFunding() {
     const t = (d) => Date.parse(d + 'T00:00:00Z');
-    const w = DeskData.fundingWindow(FH, fhThrough);
+    const w = DeskData.fundingWindow(FH, fhThrough, Date.now(), fundPeriod);
     const map = (x) => { const d = FH_DIL[x.r]; const est = !x.v && d && x.a ? Math.round(x.a / d / 1e5) * 1e5 : null;
       return { project: x.n, what: x.s, round: x.r, date: new Date(t(x.d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), amount: x.a, valuation: x.v || est, valuationEst: !x.v && !!est, valuationNote: est ? `Estimate: assumes ~${Math.round(d * 100)}% sold in a ${x.r}` : '', lead: x.l, others: x.o, url: 'https://www.google.com/search?q=' + encodeURIComponent(`${x.n} ${x.r || ''} raise`) }; };
-    return { ...w, rows: w.current.map(map), prevN: w.prior.length };
+    return { ...w, rows: w.current.map(map) };
   }
+  const utcDateEqual = (a, b) => Math.floor(a / 864e5) === Math.floor(b / 864e5);
   function renderFunding() {
-    const F = window.INTEL?.funding; const weeks = F?.weeks || [];
     if (!FH && !fhLoading && !fhError) loadFundHist();
-    if (fundWeek >= weeks.length) fundWeek = -1;
-    $('fund-weeks').replaceChildren(el('button', { class: fundWeek === -1 ? 'on' : '', text: 'Last 7 days', onclick: () => { fundWeek = -1; renderFunding(); } }),
-      ...weeks.map((w, i) => el('button', { class: i === fundWeek ? 'on' : '', text: w.label, onclick: () => { fundWeek = i; renderFunding(); } })));
-    let rows, cmp = '';
-    if (fundWeek === -1) {
-      const L = last7();
-      const updateAt = Date.parse(fhUpdated);
-      const lastCheck = Number.isFinite(L.through) ? 'Verified coverage through ' + new Date(L.through).toISOString().slice(0, 10) + ' UTC.' : Number.isFinite(updateAt) ? 'Source file updated ' + new Date(updateAt).toISOString().slice(0, 10) + ' UTC. Coverage date not verified.' : 'No verified coverage date.';
-      $('fund-src').textContent = lastCheck + ' The source can miss unannounced or late-reported rounds.';
-      if (!FH || fhError || !L.usable) {
-        $('fund-sum').textContent = !FH || fhError ? '· data unavailable' : (Date.now() - (Number.isFinite(L.through) ? L.through : updateAt) > 2 * 864e5 ? '· coverage stale' : '· coverage unverified');
-        const message = fhLoading && !FH ? 'Loading the last 7 days…' : fhError ? 'Fundraising history is unavailable. Try Refresh or a completed week.' : 'Current seven-day coverage is incomplete. Select a completed week for historical figures.';
-        $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty', text: message }))); return;
-      }
-      rows = L.rows.sort((a, b) => (b.amount || 0) - (a.amount || 0));
-      if (L.delta != null) { const ch = L.delta; cmp = ` · ${ch >= 0 ? '+' : ''}${ch.toFixed(0)}% vs prior 7 days (${L.prevN} deals, ${usd(L.priorTotal)})`; }
-    } else { const w = weeks[fundWeek]; rows = [...(w.rounds || [])].sort((a, b) => (b.amount || 0) - (a.amount || 0)); }
-    const total = rows.reduce((a, r) => a + (r.amount || 0), 0);
-    $('fund-sum').textContent = `· ${rows.length} deals · ${usd(total)} disclosed${cmp}`;
-    if (!rows.length) { $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty', text: 'No reported rounds in this source for the selected window.' }))); return; }
-    $('fund-body').replaceChildren(...rows.map(r => el('tr', {},
+    const periods = [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['6m', 'Last 6 months']];
+    if (!$('fund-weeks').children.length) {
+      $('fund-weeks').replaceChildren(...periods.map(([id, label]) => el('button', { type: 'button',
+        id: 'fund-' + id, text: label, onclick: () => { fundPeriod = id; fundLimit = 25; renderFunding(); } })));
+    }
+    [...$('fund-weeks').children].forEach((button, i) => {
+      button.className = periods[i][0] === fundPeriod ? 'on' : '';
+      button.setAttribute('aria-pressed', String(periods[i][0] === fundPeriod));
+    });
+    const windowName = periods.find(([key]) => key === fundPeriod)[1];
+    const L = rollingFunding(), fmt = (date) => new Date(date).toISOString().slice(0, 10);
+    $('fund-more').replaceChildren();
+    const updateAt = Date.parse(fhUpdated);
+    const lastCheck = Number.isFinite(L.through) ? 'Source coverage through ' + fmt(L.through) + ' UTC.' :
+      Number.isFinite(updateAt) ? 'Source file updated ' + fmt(updateAt) + '; coverage end unverified.' : 'Coverage end unverified.';
+    $('fund-src').textContent = 'Window: ' + fmt(L.start) + ' to ' + fmt(Date.now()) + ' UTC. ' + lastCheck +
+      (fhError && FH ? ' Showing the last loaded data; refresh failed.' : '') +
+      ' Ranked by disclosed amount. The archive can have gaps or overlapping records; no market-wide total is implied.';
+    if (!FH) {
+      $('fund-sum').textContent = fhError ? '· data unavailable' : '· loading';
+      $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty',
+        text: fhError ? 'Fundraising history is unavailable. Try Refresh.' : 'Loading fundraising history…' })));
+      return;
+    }
+    const rows = L.rows.sort((a, b) => (b.amount ?? -1) - (a.amount ?? -1));
+    const complete = L.usable && !fhError && utcDateEqual(L.through, Date.now());
+    $('fund-sum').textContent = rows.length ? '· ' + rows.length + ' records' + (complete ? '' : ' · partial coverage')
+      : complete ? '· no reported rounds' : '· coverage stale or unverified';
+    if (!rows.length) {
+      $('fund-body').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty', text: complete ?
+        'No rounds reported in the source for this window.' : 'No rounds in the available data for ' + windowName.toLowerCase() + '. This does not mean none happened.' })));
+      return;
+    }
+    if (rows.length > fundLimit) {
+      $('fund-more').append(el('button', { type: 'button', text: 'Show more rounds (' + fundLimit + ' of ' + rows.length + ')',
+        onclick: () => { fundLimit += 25; renderFunding(); const next = $('fund-more').querySelector('button'); (next || $('fund-weeks').querySelector('[aria-pressed="true"]'))?.focus(); } }));
+    }
+    $('fund-body').replaceChildren(...rows.slice(0, fundLimit).map(r => el('tr', {},
       el('td', { style: 'white-space:normal;min-width:200px' }, r.url ? el('a', { href: r.url, target: '_blank', rel: 'noopener', style: 'font-weight:600;text-decoration:none', text: r.project }) : el('b', { text: r.project }),
         r.what ? el('div', { class: 'muted', style: 'font-size:12px', text: r.what }) : null),
       el('td', { class: 'muted', text: r.round || '—' }),
       el('td', { class: 'muted', text: r.date || '—' }),
-      el('td', { class: 'r num', text: r.amount ? usd(r.amount) : 'undisclosed' }),
+      el('td', { class: 'r num', text: Number.isFinite(r.amount) ? usd(r.amount) : 'undisclosed' }),
       el('td', { class: 'r num' + (r.valuationEst ? ' muted' : ''), title: r.valuationNote || '', text: r.valuation ? (r.valuationEst ? '~' + usd(r.valuation) + ' est.' : (r.valuationPrefix || '') + usd(r.valuation)) : '—' }),
       el('td', { style: 'white-space:normal;min-width:140px', text: (r.lead || []).join(', ') || '—' }),
       el('td', { class: 'muted', style: 'white-space:normal;min-width:180px', text: (r.others || []).join(', ') || '—' }))));
-    if (fundWeek !== -1) $('fund-src').textContent = (F?.note || '') + (F?.updatedAt ? ' Updated ' + dateStr(Date.parse(F.updatedAt)) + '.' : '');
   }
   let newsFilter = 'All', launchTab = 'recent';
   function renderIntel() {
@@ -1242,23 +1268,56 @@
   }
 
   // ---------- Weekly: hiring + ecosystem ----------
+  let hireView = 'open', hireFilter = 'all';
+  const displayCheck = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  function renderHiring(W, focusId) {
+    const { current, previous, leads } = DeskData.hiringWatch(window.HIRING_WATCH, W?.hiring);
+    const btn = (id, label, active, select) => el('button', { type: 'button', id, class: active ? 'on' : '', text: label,
+      'aria-pressed': String(active), onclick: () => { select(); renderHiring(W, id); } });
+    $('hire-tabs').replaceChildren(
+      btn('hire-open', 'Verified roles (' + current.length + ')', hireView === 'open', () => { hireView = 'open'; }),
+      btn('hire-leads', 'Funded teams (' + leads.length + ')', hireView === 'leads', () => { hireView = 'leads'; }));
+    $('hire-filters').replaceChildren();
+    $('hire-sub').textContent = hireView === 'leads' && W?.label ? W.label : 'BD / growth / ecosystem';
+    const link = (url, label, className = '') => /^https:\/\//i.test(url || '') ?
+      el('a', { class: className, href: url, target: '_blank', rel: 'noopener', text: label }) : null;
+    const chip = text => el('span', { class: 'chip', text });
+    const roleCard = (r, older = false) => el('div', { class: 'eco-item' },
+      el('div', { class: 'nh' }, chip(r.company), r.location ? el('span', { text: r.location }) : null,
+        r.checkedAt ? el('span', { text: 'Checked ' + displayCheck(r.checkedAt) }) : null),
+      el('div', {}, link(r.url, r.title, 'title')),
+      r.focus ? el('p', { class: 'muted', style: 'margin:3px 0 0', text: r.focus }) : null,
+      link(r.url, older ? 'Recheck employer listing ↗' : 'View employer listing ↗', 'hire-action'));
+    if (hireView === 'open') {
+      const filters = [['all', 'All'], ['remote', 'Remote'], ['hybrid', 'Hybrid / on-site']];
+      $('hire-filters').replaceChildren(...filters.map(([id, label]) =>
+        btn('hire-filter-' + id, label, hireFilter === id, () => { hireFilter = id; })));
+      const matches = current.filter(r => hireFilter === 'all' || r.mode === hireFilter || (hireFilter === 'hybrid' && r.mode === 'onsite'));
+      $('hire-body').replaceChildren(
+        el('p', { class: 'src', text: 'Employer listings checked in the last 7 days, not a live feed. Remote does not mean worldwide.' }),
+        ...(matches.length ? matches.map(r => roleCard(r)) : [el('p', { class: 'muted',
+          text: current.length ? 'No recently verified listings match this filter.' : 'No relevant openings verified in the last 7 days.' })]),
+        previous.length ? el('details', { style: 'margin-top:10px' }, el('summary', { text: 'Needs recheck (' + previous.length + ')' }),
+          ...previous.map(r => roleCard(r, true))) : null);
+    } else {
+      $('hire-body').replaceChildren(
+        el('p', { class: 'src', text: 'Funding is a lead, not a vacancy. These teams had no verified matching role in the scan.' }),
+        ...leads.map(h => el('div', { class: 'eco-item' },
+          el('div', { class: 'nh' }, h.raise ? chip(h.raise) : null),
+          el('b', { text: h.company }), h.what ? el('p', { class: 'muted', style: 'margin:3px 0 0', text: h.what }) : null,
+          h.note ? el('p', { class: 'muted', style: 'margin:3px 0 0', text: h.note }) : null,
+          link(h.url, /career|jobs/i.test(h.url || '') ? 'Check careers ↗' : 'Visit company ↗', 'hire-action'))),
+        leads.length ? null : el('p', { class: 'muted', text: 'No unverified leads in the current scan.' }));
+    }
+    if (focusId) {
+      [...$('hire-tabs').children, ...$('hire-filters').children].find(b => b.getAttribute('id') === focusId)?.focus();
+    }
+  }
   let ecoFilter = 'All';
   function renderWeekly() {
-    const W = window.INTEL?.weekly; if (!W) return;
-    if (W.hiring?.length) {
-      $('hire-body').className = ''; $('hire-sub').textContent = W.label || '';
-      const { opened, speculative } = DeskData.hiringGroups(W.hiring);
-      const entry = h => el('div', { class: 'eco-item' },
-        el('div', { class: 'nh' }, el('span', { class: 'chip', text: h.raise || '' }), h.what ? el('span', { text: h.what }) : null),
-        el('div', {}, h.url ? el('a', { class: 'title', href: h.url, target: '_blank', rel: 'noopener', text: h.company }) : el('b', { text: h.company })),
-        h.roles.length ? el('div', { style: 'margin-top:3px' }, ...h.roles.map(r => el('a', { href: r.url, target: '_blank', rel: 'noopener', style: 'margin-right:8px', text: r.title }))) : null,
-        h.note ? el('p', { class: 'muted', style: 'margin:3px 0 0', text: h.note }) : null);
-      $('hire-body').replaceChildren(
-        el('h3', { text: 'Verified openings' }),
-        ...(opened.length ? opened.map(entry) : [el('p', { class: 'muted', text: 'No relevant openings verified in this scan. This does not mean these teams are not hiring.' })]),
-        el('h3', { text: 'Speculative leads · no verified opening' }),
-        ...speculative.map(entry));
-    }
+    const W = window.INTEL?.weekly;
+    renderHiring(W);
+    if (!W) return;
     if (W.ecosystem?.length) {
       $('eco-sub').textContent = W.ecoLabel || '';
       const types = ['All', ...new Set(W.ecosystem.map(e => e.type))];

@@ -14,6 +14,8 @@ class El{
  replaceChildren(...c){this._text='';this.children=c.filter(x=>x!=null);}
  addEventListener(n,f){this.events[n]=f;}
  setAttribute(k,v){this.attrs[k]=v;}
+ getAttribute(k){return this.attrs[k];}
+ focus(){}
  closest(){return this.parent??this;}
  querySelector(q){let m=q.match(/data-feed-state="([^"]+)/);if(m)return this.children.find(x=>x?.attrs?.['data-feed-state']===m[1])??null; return null;}
  querySelectorAll(){return[];}
@@ -23,7 +25,7 @@ const els=new Map([...page.matchAll(/\bid="([^"]+)"/g)].map(([,id])=>[id,new El(
 const doc={getElementById:id=>els.get(id),createElement:()=>new El(),createElementNS:()=>new El(),createTextNode:t=>String(t)};
 const hits=[], errs=[];
 const ctx={document:doc,console:{warn:(...x)=>errs.push(x),log:()=>{}},
- Date:FDate,AbortController,location:{protocol:'https:'},clearTimeout(){},setTimeout(){},setInterval(){},
+ Date:FDate,URL,AbortController,location:{protocol:'https:'},clearTimeout(){},setTimeout(){},setInterval(){},
  localStorage:{getItem(){return null;},setItem(){}},addEventListener(){},requestAnimationFrame:f=>f(),
  fetch:async raw=>{
  const u=new URL(raw,'https://fixture.local/'); hits.push(u.pathname);
@@ -41,15 +43,25 @@ const ctx={document:doc,console:{warn:(...x)=>errs.push(x),log:()=>{}},
  return {ok:false,status:403};
  }};
 ctx.window=ctx; vm.createContext(ctx);
-for(const f of ['intel.js','data-health.js']) vm.runInContext(fs.readFileSync(repo+f,'utf8'),ctx);
+for(const f of ['intel.js','data-health.js','hiring-watch.js']) vm.runInContext(fs.readFileSync(repo+f,'utf8'),ctx);
 vm.runInContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
 await new Promise(setImmediate);await new Promise(setImmediate);
 const read=id=>els.get(id).textContent;
 assert.match(read('live-at'),/Partial/);
 assert.match(read('k-oi'),/Partial 1\/4/);
+assert.match(read('fund-sum'),/partial coverage/);
+assert.match(read('fund-body'),/Sample/);
+assert.match(read('hire-body'),/Wormhole Labs/);
+assert.doesNotMatch(read('hire-body'),/Cournot Protocol/);
+els.get('hire-tabs').children[1].events.click();
+assert.match(read('hire-body'),/Cournot Protocol/);
+assert.doesNotMatch(read('hire-body'),/Wormhole Labs/);
+els.get('fund-weeks').children[0].events.click();
 assert.match(read('fund-sum'),/coverage stale/);
-assert.match(read('hire-body'),/No relevant openings verified/);
-assert.match(read('hire-body'),/Speculative leads/);
+assert.match(read('fund-body'),/does not mean none happened/);
+assert.ok(page.indexOf('id="markets"') < page.indexOf('id="movers"'));
+assert.ok(page.indexOf('id="movers"') < page.indexOf('id="funding"'));
+assert.ok(page.indexOf('id="funding"') < page.indexOf('id="hiring"'));
 assert.match(read('sec-body'),/Layer 1/);
 assert.match(read('etf-btc-stats'),/4 Dec/);
 assert.match(read('etf-btc-stats'),/\$0\.00/);
