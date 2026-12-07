@@ -1,14 +1,15 @@
 {
- "updatedAt": "2026-12-06T01:54:35Z",
- "briefNote": "Crawled 2026-12-06 01:54 UTC. RSS feeds, CoinCarp and Farside were unreachable again (fetch blocked), so news came from search headlines and token-sale lists are unchanged. ETH ETF flow for 4 Dec (-$69.95M, TokenPost/SoSoValue) added; AUM is the last reported figure. Unlocks and macro only pruned and annotated; no new unlock values could be verified.",
+ "updatedAt": "2026-12-07T01:59:33Z",
+ "briefNote": "Crawled 2026-12-07 01:59 UTC. RSS feeds, CoinCarp and Farside could not be fetched (approval prompt unanswered), so news came from search and token-sale lists are unchanged. No ETF trading days since 4 Dec. Some articles were readable only as headlines. No new crypto VC fund closes found this week; careers pages mostly unverified.",
  "brief": [
-  "**BTC & sentiment:** bitcoin ended its worst week in years down about 25%, briefly breaking below $42K after OpenAI denied a quantum-breakthrough rumour, before steadying around $43K as AI labs played down the threat.",
-  "**Damage report:** spot BTC ETF holders sit on roughly $35B of paper losses and Strategy's unrealised loss is near $27B; ETH dipped under $1,300 and its market cap fell below the largest stablecoin's.",
-  "**ETFs:** spot ETH funds lost ~$70M on 4 Dec (14th straight outflow day, ~$320M for the week); staking exits now outnumber entries for the first time in a year.",
-  "**Quantum response:** Hyperliquid, Sui and Tron all published post-quantum plans; Ethereum's 65,536-validator post-quantum devnet is due 8 Dec, and Adam Back says Bitcoin's response is under control.",
-  "**Macro:** quiet weekend. Next week is heavy: FOMC decision 9 Dec 19:00 UTC (markets had priced a 25bp hike) with Warsh's presser, then November CPI on 10 Dec 13:30 UTC.",
-  "**Chains:** BNB Chain's Jenner hard fork activates 8 Dec; Tron passed 418M accounts on stablecoin traffic.",
-  "**Unlocks (next 3 days):** Hyperliquid's core-contributor unlock lands today (6 Dec), though reports suggest only ~$4M is actually liquid versus ~$650M headline; GRAM (~$34M) and GoldFinger (~$6M) also unlock today."
+  "**BTC & sentiment:** bitcoin bounced about 8% on Sunday to roughly $46.5K after OpenAI and Anthropic played down the encryption scare, but Fear & Greed sat at 8 (extreme fear) and volume was thin. ETH was near $1,440 and SOL near $62.",
+  "**ETFs:** spot ETH funds lost $70M on Friday 4 Dec, a 15th straight outflow day by SoSoValue's count; net assets are down to about $7.65B. Monday's flows are the first test of the rebound.",
+  "**Macro today:** light, with NY Fed inflation expectations at 16:00 UTC. The week turns on Wednesday's FOMC (9 Dec 19:00 UTC, about 95% odds of a 25bp hike from 3.75–4.00%) and Thursday's November CPI (headline seen flat to -0.1% m/m).",
+  "**BNB Chain:** the Jenner hard fork is due Tuesday 8 Dec at 02:30 UTC, reserving 5% of block gas for payments and adding stablecoin controls.",
+  "**Ethereum:** the 65,536-validator post-quantum devnet is targeted for 8 Dec, and Glamsterdam reaches its next testnet on 15 Dec.",
+  "**XRPL:** native lending will not switch on 11 Dec after the amendment lost its validator majority; Ripple now treats quantum safety as a 2027 priority.",
+  "**Funding:** a thin week. JusToken's $10M Series A (Ripple, Vox Capital) and Twilight's $5.3M Sequoia-led pre-seed stood out among startup rounds.",
+  "**Unlocks (next 3 days):** Stable ($31M, 8 Dec), NAME ($80M, 9 Dec, reported as larger than its market cap) and HumidiFi ($7.5M, about 53% of circulating, 9 Dec)."
  ],
  "launches": [
   {
@@ -376,12 +377,100 @@
  ],
  "news": [
   {
+   "chain": "Market",
+   "date": "6 Dec",
+   "source": "The Motley Fool",
+   "title": "Crypto Market Today, Dec. 6: Crypto Rally as OpenAI and Anthropic Calm Crypto Security Fears",
+   "summary": "BTC, ETH and SOL each rose 8–9% on Sunday as the AI labs eased encryption worries, though short covering may explain much of it.",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/06/crypto-market-today-dec-6-crypto-rally-as-openai-and-anthropic-calm-crypto-security-fears/"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "6 Dec",
+   "source": "TokenPost",
+   "title": "Bitcoin rises above $45,000 as volume drops and extreme fear persists",
+   "summary": "Bitcoin gained almost 6% while volume halved and the Fear & Greed Index slipped to 8.",
+   "url": "https://tokenpost.com/news/investing/69785"
+  },
+  {
+   "chain": "Market",
+   "date": "6 Dec",
+   "source": "CoinDesk",
+   "title": "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
+   "summary": "CoinDesk reviews how two overblown encryption scares in a week still knocked about a quarter off bitcoin.",
+   "url": "https://www.coindesk.com/policy/2026/12/06/unpacking-the-way-ai-threats-to-cryptography-were-disclosed-state-of-crypto"
+  },
+  {
+   "chain": "Market",
+   "date": "6 Dec",
+   "source": "Bitcoin.com News",
+   "title": "This Week in Crypto Law (December 6, 2026)",
+   "summary": "OKX applied for a US national trust bank charter and a Bermuda court ring-fenced Bittrex Global customer wallets.",
+   "url": "https://news.bitcoin.com/regulation-and-legal/this-week-in-crypto-law-december-6-2026/"
+  },
+  {
+   "chain": "Base",
+   "date": "6 Dec",
+   "source": "TokenPost",
+   "title": "Polygon Adds Coinbase's Base, but Base Payments Generate No POL Fees",
+   "summary": "Polygon Labs' payments stack now settles on Base, but those payments bring no fee revenue to POL.",
+   "url": "https://www.tokenpost.com/news/business/69836"
+  },
+  {
+   "chain": "Solana",
+   "date": "6 Dec",
+   "source": "Coin-Turk",
+   "title": "Solana rebounds 12% from recent low, recovers to $60 as DeFi activity stays high",
+   "summary": "SOL recovered from about $53 while Solana DEXs handled roughly $2.2B in a day.",
+   "url": "https://en.coin-turk.com/solana-rebounds-12yuzde-from-recent-low-recovers-to-60-as-defi-activity-stays-high/"
+  },
+  {
+   "chain": "XRPL",
+   "date": "6 Dec",
+   "source": "Altcoin Buzz",
+   "title": "XRP Ledger Lending Won't Switch On 11 December as Vote Resets",
+   "summary": "The lending amendment fell one vote short of its majority, resetting the countdown with no new date.",
+   "url": "https://altcoinbuzz.io/xrp-ledger-lending-11-december-vote-reset"
+  },
+  {
+   "chain": "XRPL",
+   "date": "6 Dec",
+   "source": "24/7 Wall St.",
+   "title": "Bank of America's New Patent Names the XRP Ledger: Could It Create Demand for XRP?",
+   "summary": "A newly granted Bank of America patent cites the XRP Ledger, but the estimated demand effect is negligible.",
+   "url": "https://247wallst.com/investing/cryptocurrency/2026/12/06/bank-of-americas-new-patent-names-the-xrp-ledger-could-it-create-demand-for-xrp/"
+  },
+  {
+   "chain": "Arbitrum",
+   "date": "6 Dec",
+   "source": "The Crypto Times",
+   "title": "Dory Exploit on Arbitrum: Attacker Sweeps 2,250 Wallets, Mints 1M DORY in $2.31M Attack",
+   "summary": "Dory on Arbitrum was reportedly hit for about $2.3M through wallet sweeps and unauthorised minting.",
+   "url": "https://www.cryptotimes.io/2026/12/06/dory-exploit-on-arbitrum-attacker-sweeps-2250-wallets-mints-1m-dory-in-2-31m-attack/"
+  },
+  {
    "chain": "Bitcoin",
    "date": "6 Dec",
    "source": "Bloomingbit",
    "title": "Bitcoin Rebounds to $43,000 Range After Weekly 25% Plunge on Quantum Fears as OpenAI, Anthropic Reassure",
    "summary": "BTC steadied around $43K after a week in which it lost about a quarter of its value, helped by AI labs downplaying the quantum scare.",
    "url": "https://en.bloomingbit.io/feed/news/126014"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "5 Dec",
+   "source": "CoinDesk",
+   "title": "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
+   "summary": "Bitcoin recovered from near $41.4K, while Standard Chartered cut its year-end target to $60K from $100K.",
+   "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat"
+  },
+  {
+   "chain": "Market",
+   "date": "5 Dec",
+   "source": "Cointelegraph",
+   "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan",
+   "summary": "Trump Media reportedly sent $25M to Blockchain.com days after taking $450M of bitcoin-backed loans.",
+   "url": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report"
   },
   {
    "chain": "Bitcoin",
@@ -646,94 +735,6 @@
    "title": "Bitcoin slips below $51,000 after NSA quantum warning as liquidations top $2.56 billion",
    "summary": "BTC extended its slide into Friday's Asian session, with forced liquidations across crypto climbing past $2.5B.",
    "url": "https://journalarta.com/en/2026/12/04/bitcoin-slips-below-51000-after-nsa-quantum-warning-as-liquidations-top-2-56-billion/"
-  },
-  {
-   "chain": "Market",
-   "date": "3 Dec",
-   "source": "CoinDesk",
-   "title": "Bitcoin (BTC) price crashes as U.S. urges faster adoption of quantum-resistant encryption",
-   "summary": "A US government push to speed up the move to post-quantum cryptography triggered a sharp crypto sell-off that took BTC toward $52K.",
-   "url": "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000"
-  },
-  {
-   "chain": "Market",
-   "date": "3 Dec",
-   "source": "The Block",
-   "title": "Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
-   "summary": "The quantum-security scare wiped about 15% off bitcoin in a day and forced more than $2B of leveraged positions out.",
-   "url": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "3 Dec",
-   "source": "CoinDesk",
-   "title": "Bitcoin (BTC) price hits two-year low as NSA, Cloudflare warnings stoke crypto security fears",
-   "summary": "Security advisories from the NSA and Cloudflare pushed BTC to its weakest level since 2024.",
-   "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "3 Dec",
-   "source": "CoinDesk",
-   "title": "Bitcoin Core developers promise quantum fix proposals by end of January 2027",
-   "summary": "Core contributors committed to publishing concrete post-quantum migration proposals within about two months.",
-   "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027"
-  },
-  {
-   "chain": "Market",
-   "date": "3 Dec",
-   "source": "Decrypt",
-   "title": "'Code Red': Coinbase CEO Orders Employees to Accelerate Post-Quantum Protections",
-   "summary": "Coinbase's chief executive told staff to fast-track quantum-resistant safeguards across the exchange.",
-   "url": "https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum"
-  },
-  {
-   "chain": "Market",
-   "date": "3 Dec",
-   "source": "The Block",
-   "title": "Strategy, Coinbase shares plunge as bitcoin hits realized price for first time since 2023",
-   "summary": "Crypto equities sold off hard as BTC fell to its on-chain realized price, a level last touched in 2023.",
-   "url": "https://www.theblock.co/news/markets/2026-12-03-strategy-coinbase-shares-plunge-bitcoin-hits-realized-price-first-time-since-2023-449656"
-  },
-  {
-   "chain": "Market",
-   "date": "3 Dec",
-   "source": "The Block",
-   "title": "JPMorgan says bitcoin short covering has begun after 'extreme' bearish positioning",
-   "summary": "JPMorgan analysts think heavily bearish positioning has started to unwind through short covering.",
-   "url": "https://www.theblock.co/news/markets/2026-12-03-jpmorgan-bitcoin-short-covering-after-extreme-bearish-positioning-449739"
-  },
-  {
-   "chain": "Market",
-   "date": "3 Dec",
-   "source": "CoinDesk",
-   "title": "BTC news: Below $57,000 as 50-basis-point Fed rate hike talk returns",
-   "summary": "Renewed chatter about a half-point Fed hike next week added macro pressure on bitcoin.",
-   "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-falls-under-usd58-000-as-50-basis-point-fed-hike-talk-resurfaces"
-  },
-  {
-   "chain": "Market",
-   "date": "3 Dec",
-   "source": "The Block",
-   "title": "CryptoQuant warns of $50,000 bitcoin, OCC plans to examine World Liberty's USD1, and more",
-   "summary": "CryptoQuant flagged $50K as the next BTC target, while the OCC plans a review of World Liberty's USD1 stablecoin.",
-   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-03-cryptoquant-50000-bitcoin-occ-world-liberty-usd1-more-crypto-news-449566"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "3 Dec",
-   "source": "The Block",
-   "title": "Elon Musk says Bitcoin is safe 'for now' as cryptography concerns spread",
-   "summary": "Musk weighed in on the quantum debate, saying bitcoin's cryptography is not broken yet.",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "3 Dec",
-   "source": "Decrypt",
-   "title": "Bitcoin Crashes to Two-Year Low: It's Not Just AI and Quantum Fears",
-   "summary": "Analysis argues weak ETF demand, leverage and macro worries amplified the quantum-driven drop.",
-   "url": "https://decrypt.co/384492/bitcoin-price-crashes-two-year-low-ai-quantum-fears"
   }
  ],
  "launchSource": "CoinCarp",
@@ -743,7 +744,7 @@
    "source": "Farside Investors (history) + SoSoValue daily reports (via KuCoin/Odaily/PANews/Coinotag/TokenPost)",
    "asOf": "2026-12-04",
    "cumulative": 10464440000,
-   "aum": 8702000000,
+   "aum": 7647000000,
    "last7d": null,
    "days": [
     {
@@ -3172,13 +3173,223 @@
     }
    ],
    "last30d": null,
-   "aumAsOf": "2026-11-27"
+   "aumAsOf": "2026-12-04"
   }
  },
  "funding": {
-  "updatedAt": "2026-11-30T02:08:29Z",
+  "updatedAt": "2026-12-07T01:59:33Z",
   "note": "Compiled weekly from crypto.news / DefiLlama weekly roundup, crypto-fundraising.info and company announcements. Valuations marked est. are estimates.",
   "weeks": [
+   {
+    "label": "28 Nov–4 Dec",
+    "from": "2026-11-28",
+    "to": "2026-12-04",
+    "rounds": [
+     {
+      "project": "Superplanet",
+      "what": "Nasdaq-listed bitcoin treasury company (formerly Super League) now about 92% owned by Metaplanet, which put in 2,100 BTC plus $2.5M cash",
+      "round": "Corporate",
+      "date": "1 Dec",
+      "isoDate": "2026-12-01",
+      "amount": 129200000,
+      "valuation": null,
+      "valuationEst": false,
+      "valuationPrefix": "",
+      "valuationNote": "",
+      "lead": [
+       "Metaplanet"
+      ],
+      "others": [],
+      "url": "https://www.globenewswire.com/news-release/2026/12/02/3413843/0/en/metaplanet-launches-superplanet-on-nasdaq-completing-2-100-bitcoin-investment-in-super-league.html",
+      "category": "Treasury",
+      "chains": [
+       "Bitcoin"
+      ]
+     },
+     {
+      "project": "JusToken",
+      "what": "Commodity and energy tokenization platform from Argentina (formerly Agrotoken), with most activity in Brazil",
+      "round": "Series A",
+      "date": "1 Dec",
+      "isoDate": "2026-12-01",
+      "amount": 10000000,
+      "valuation": 55600000.0,
+      "valuationEst": true,
+      "valuationPrefix": "~",
+      "valuationNote": "Estimate: assumes ~18% sold in a Series A round",
+      "lead": [
+       "Ripple",
+       "Vox Capital"
+      ],
+      "others": [
+       "Bunge Ventures",
+       "Borderless Capital",
+       "Visa",
+       "Tuesday Capital"
+      ],
+      "url": "https://dealroom.co/news/177642-justoken-lands-10m-series-a-to-tokenize-commodities/",
+      "category": "RWA",
+      "chains": [
+       "XRPL"
+      ]
+     },
+     {
+      "project": "Twilight",
+      "what": "Onchain settlement software moving cash and tokenized assets between blockchains and bank systems",
+      "round": "Pre-seed",
+      "date": "3 Dec",
+      "isoDate": "2026-12-03",
+      "amount": 5300000,
+      "valuation": 53000000.0,
+      "valuationEst": true,
+      "valuationPrefix": "~",
+      "valuationNote": "Estimate: assumes ~10% sold in a Pre-seed round",
+      "lead": [
+       "Sequoia Capital"
+      ],
+      "others": [
+       "Alan Howard",
+       "Rob Witoff",
+       "Guillermo Rauch",
+       "Macrina Kgil",
+       "Dan Westgarth"
+      ],
+      "url": "https://dealroom.co/news/178582-sequoia-leads-5-3m-pre-seed-for-onchain-settlement-startup-twilight/",
+      "category": "Infrastructure",
+      "chains": []
+     },
+     {
+      "project": "Antseed",
+      "what": "Open network where independent providers serve AI models to buyers, settled in stablecoins",
+      "round": "Undisclosed",
+      "date": "1 Dec",
+      "isoDate": "2026-12-01",
+      "amount": 3300000,
+      "valuation": null,
+      "valuationEst": false,
+      "valuationPrefix": "",
+      "valuationNote": "",
+      "lead": [
+       "1confirmation",
+       "Spark Capital"
+      ],
+      "others": [],
+      "url": "https://crypto.news/crypto-vc-funding-weekly-justoken-twilight/",
+      "category": "AI",
+      "chains": []
+     },
+     {
+      "project": "OZAV",
+      "what": "Brazilian white-label stablecoin infrastructure for dollar accounts, wallets, payments and cards",
+      "round": "Pre-seed",
+      "date": "4 Dec",
+      "isoDate": "2026-12-04",
+      "amount": 3170000,
+      "valuation": 31700000.0,
+      "valuationEst": true,
+      "valuationPrefix": "~",
+      "valuationNote": "Estimate: assumes ~10% sold in a Pre-seed round",
+      "lead": [
+       "SaaSholic"
+      ],
+      "others": [
+       "Antler"
+      ],
+      "url": "https://dealroom.co/news/179058-ozav-raises-3-17m-pre-seed-for-stablecoin-banking-infrastructure/",
+      "category": "Stablecoins",
+      "chains": []
+     },
+     {
+      "project": "BlockBooster",
+      "what": "Former venture studio now building digital-asset investment products for institutions",
+      "round": "Strategic",
+      "date": "30 Nov",
+      "isoDate": "2026-11-30",
+      "amount": 2500000,
+      "valuation": null,
+      "valuationEst": false,
+      "valuationPrefix": "",
+      "valuationNote": "",
+      "lead": [],
+      "others": [
+       "Mirana Ventures",
+       "Conflux"
+      ],
+      "url": "https://crypto.news/crypto-vc-funding-weekly-justoken-twilight/",
+      "category": "Asset Management",
+      "chains": []
+     },
+     {
+      "project": "Debifi",
+      "what": "Swiss bitcoin-backed lending software for banks, wallets and exchanges",
+      "round": "Undisclosed",
+      "date": "1 Dec",
+      "isoDate": "2026-12-01",
+      "amount": null,
+      "valuation": null,
+      "valuationEst": false,
+      "valuationPrefix": "",
+      "valuationNote": "",
+      "lead": [
+       "Tether",
+       "Fulgur Ventures"
+      ],
+      "others": [
+       "Cantilever Advisers",
+       "Timechain",
+       "Willy Woo",
+       "Brad Mills"
+      ],
+      "url": "https://crypto.news/crypto-vc-funding-weekly-justoken-twilight/",
+      "category": "Lending",
+      "chains": [
+       "Bitcoin"
+      ]
+     },
+     {
+      "project": "Caddy Finance",
+      "what": "Project backed through the Stacks Endowment Foundry Onboard program",
+      "round": "Strategic",
+      "date": "1 Dec",
+      "isoDate": "2026-12-01",
+      "amount": null,
+      "valuation": null,
+      "valuationEst": false,
+      "valuationPrefix": "",
+      "valuationNote": "",
+      "lead": [
+       "Stacks Endowment"
+      ],
+      "others": [],
+      "url": "https://crypto.news/crypto-vc-funding-weekly-justoken-twilight/",
+      "category": "DeFi",
+      "chains": [
+       "Stacks"
+      ]
+     },
+     {
+      "project": "Sats Terminal",
+      "what": "App combining bitcoin trading, borrowing and yield",
+      "round": "Strategic",
+      "date": "2 Dec",
+      "isoDate": "2026-12-02",
+      "amount": null,
+      "valuation": null,
+      "valuationEst": false,
+      "valuationPrefix": "",
+      "valuationNote": "",
+      "lead": [
+       "Stacks Endowment"
+      ],
+      "others": [],
+      "url": "https://crypto.news/crypto-vc-funding-weekly-justoken-twilight/",
+      "category": "DeFi",
+      "chains": [
+       "Bitcoin"
+      ]
+     }
+    ]
+   },
    {
     "label": "21–27 Nov",
     "from": "2026-11-21",
@@ -3850,8 +4061,15 @@
   ]
  },
  "macro": {
-  "source": "BLS 2026 release schedule; ISM ROB calendar; Census retail schedule; BEA schedule; federalreserve.gov Dec 2026 calendar; NBS China 2026 release calendar; ESRI Japan; RBA/ECB/BoJ/BoE meeting calendars; TradingKey & Rio Times week-ahead (29 Nov 2026); CNBC Nov jobs report (4 Dec); Newsquawk & Regards of Wall Street week-ahead (7-11 Dec)",
+  "source": "BLS/BEA/Fed/NBS/ESRI calendars; Newsquawk, Fattail, TradingKey and Investrade week-ahead (7-11 Dec 2026)",
   "events": [
+   {
+    "time": "2026-12-07T16:00:00Z",
+    "event": "NY Fed consumer inflation expectations (Nov)",
+    "region": "US",
+    "impact": "medium",
+    "note": "Prior 1-year median 3.9%"
+   },
    {
     "time": "2026-12-07T23:50:00Z",
     "event": "Japan Q3 GDP 2nd preliminary estimate",
@@ -3865,6 +4083,20 @@
     "event": "FOMC meeting day 1 (Dec 8-9)",
     "region": "US",
     "impact": "high"
+   },
+   {
+    "time": "2026-12-08T00:00:00Z",
+    "event": "China trade balance (Nov)",
+    "region": "CN",
+    "impact": "medium",
+    "allDay": true,
+    "note": "Time not confirmed"
+   },
+   {
+    "time": "2026-12-08T11:00:00Z",
+    "event": "NFIB small business optimism (Nov)",
+    "region": "US",
+    "impact": "medium"
    },
    {
     "time": "2026-12-08T13:30:00Z",
@@ -3885,7 +4117,7 @@
     "event": "FOMC rate decision + SEP/dot plot",
     "region": "US",
     "impact": "high",
-    "note": "Confirmed. Weak Nov payrolls (-6k) land days before the decision; Polymarket had ~94.5% odds of a 25bp hike on 29 Nov (Rio Times)"
+    "note": "25bp hike from 3.75–4.00% expected; CME ~94.6% for 25bp, 5.4% for 50bp (4 Dec)"
    },
    {
     "time": "2026-12-09T19:30:00Z",
@@ -3895,140 +4127,330 @@
     "note": "Confirmed"
    },
    {
+    "time": "2026-12-09T22:00:00Z",
+    "event": "Broadcom earnings call (after close)",
+    "region": "US",
+    "impact": "medium",
+    "note": "AI bellwether for risk appetite; 5pm ET call"
+   },
+   {
     "time": "2026-12-10T13:30:00Z",
     "event": "US CPI (Nov)",
     "region": "US",
     "impact": "high",
-    "note": "Thursday 10 Dec per week-ahead previews"
+    "note": "Consensus: headline 0.0 to -0.1% m/m, 3.7% y/y; core +0.2 to +0.3% m/m"
    },
    {
     "time": "2026-12-10T13:30:00Z",
     "event": "US initial jobless claims (weekly)",
     "region": "US",
     "impact": "medium"
+   },
+   {
+    "time": "2026-12-11T00:00:00Z",
+    "event": "UK monthly GDP (Oct)",
+    "region": "UK",
+    "impact": "medium",
+    "allDay": true,
+    "note": "Consensus +0.1% m/m"
+   },
+   {
+    "time": "2026-12-11T00:00:00Z",
+    "event": "US government funding deadline",
+    "region": "US",
+    "impact": "medium",
+    "allDay": true,
+    "note": "A lapse would begin 12 Dec"
+   },
+   {
+    "time": "2026-12-15T13:30:00Z",
+    "event": "US PPI (Nov)",
+    "region": "US",
+    "impact": "medium",
+    "note": "Standard 8:30 ET release time"
    }
   ]
  },
  "unlocks": {
-  "source": "Tokenomist (token pages + Token Unlocks data via PANews/TokenPost/BlockBeats); gaps filled from Bitcoin Sistemi weekly schedule and TokenWorth calendar. Dates UTC.",
+  "source": "Tokenomist via BTC-Pulse (1 Dec); TokenPost and Bitcoin Sistemi weekly lists (6 Dec; its shares are unlock value ÷ market cap). Dates UTC.",
   "items": [
    {
-    "date": "2026-12-06",
-    "token": "HYPE",
-    "name": "Hyperliquid",
-    "valueUsd": 650140000,
+    "date": "2026-12-07",
+    "token": "DGAI",
+    "name": "DGrid AI",
+    "valueUsd": 2100000,
     "pctCirc": null,
-    "recipients": "Core Contributors",
-    "url": "https://tokenomist.ai/hyperliquid",
-    "note": "Coin-Turk reports only ~$4M is actually liquid, far below headline estimates"
+    "recipients": "",
+    "url": "https://tokenpost.com/news/investing/69779"
    },
    {
-    "date": "2026-12-06",
-    "token": "GRAM",
-    "name": "Gram (formerly Toncoin)",
-    "valueUsd": 34200000,
-    "pctCirc": 1.19,
+    "date": "2026-12-08",
+    "token": "STABLE",
+    "name": "Stable",
+    "valueUsd": 31020000,
+    "pctCirc": 10.6,
     "recipients": "",
-    "url": "https://panews.io/articles/01a2272c-5711-7555-8d49-224fe1c47548"
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/"
    },
    {
-    "date": "2026-12-06",
-    "token": "GF",
-    "name": "GoldFinger",
-    "valueUsd": 6180000,
-    "pctCirc": 1.58,
+    "date": "2026-12-09",
+    "token": "NAME",
+    "name": "NAME",
+    "valueUsd": 79710000,
+    "pctCirc": 131.47,
     "recipients": "",
-    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-15-altcoins-this-week-here-s-the-day-by-day-hour-by-hou-3/"
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/",
+    "note": "Reported unlock exceeds current market cap; single source"
+   },
+   {
+    "date": "2026-12-09",
+    "token": "WET",
+    "name": "HumidiFi",
+    "valueUsd": 7500000,
+    "pctCirc": 52.74,
+    "recipients": "",
+    "url": "https://tokenpost.com/news/investing/69779"
+   },
+   {
+    "date": "2026-12-11",
+    "token": "ALLO",
+    "name": "Allora",
+    "valueUsd": 2350000,
+    "pctCirc": 12.85,
+    "recipients": "",
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/"
+   },
+   {
+    "date": "2026-12-12",
+    "token": "M",
+    "name": "MemeCore",
+    "valueUsd": 29800000,
+    "pctCirc": 2.03,
+    "recipients": "",
+    "url": "https://tokenpost.com/news/investing/69779"
+   },
+   {
+    "date": "2026-12-12",
+    "token": "UB",
+    "name": "Unibase",
+    "valueUsd": 27100000,
+    "pctCirc": 5.88,
+    "recipients": "",
+    "url": "https://tokenpost.com/news/investing/69779"
    },
    {
     "date": "2026-12-12",
     "token": "PUMP",
     "name": "Pump.fun",
-    "valueUsd": 24400000,
-    "pctCirc": 1.5,
+    "valueUsd": 19110000,
+    "pctCirc": 1.97,
     "recipients": "Team, Existing Investors",
-    "url": "https://tokenworth.org/unlocks"
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/"
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-12",
+    "token": "APT",
+    "name": "Aptos",
+    "valueUsd": 1600000,
+    "pctCirc": 0.51,
+    "recipients": "Community, Foundation",
+    "url": "https://tokenpost.com/news/investing/69779",
+    "note": "Share is of released supply (Tokenomist)"
+   },
+   {
+    "date": "2026-12-13",
+    "token": "UP",
+    "name": "Unitas Labs",
+    "valueUsd": 1800000,
+    "pctCirc": 6.29,
+    "recipients": "",
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/"
+   },
+   {
+    "date": "2026-12-15",
+    "token": "STRK",
+    "name": "Starknet",
+    "valueUsd": 3600000,
+    "pctCirc": 3.15,
+    "recipients": "Early contributors, investors",
+    "url": "https://btc-pulse.com/market/token-unlocks-december-2026/",
+    "note": "Share is of released supply (Tokenomist); value at 1 Dec prices"
+   },
+   {
+    "date": "2026-12-15",
     "token": "SEI",
     "name": "Sei",
-    "valueUsd": 4600000,
-    "pctCirc": 1.6,
-    "recipients": "Private Sale, Strategic Allocation, Team",
-    "url": "https://tokenworth.org/unlocks"
+    "valueUsd": 2100000,
+    "pctCirc": 0.81,
+    "recipients": "Team",
+    "url": "https://btc-pulse.com/market/token-unlocks-december-2026/",
+    "note": "Share is of released supply (Tokenomist); value at 1 Dec prices"
+   },
+   {
+    "date": "2026-12-16",
+    "token": "ARB",
+    "name": "Arbitrum",
+    "valueUsd": 10800000,
+    "pctCirc": 1.5,
+    "recipients": "Team, advisors, investors",
+    "url": "https://btc-pulse.com/market/token-unlocks-december-2026/",
+    "note": "Share is of released supply (Tokenomist); value at 1 Dec prices"
+   },
+   {
+    "date": "2026-12-20",
+    "token": "ZRO",
+    "name": "LayerZero",
+    "valueUsd": 27200000,
+    "pctCirc": 3.56,
+    "recipients": "Strategic partners, core contributors",
+    "url": "https://btc-pulse.com/market/token-unlocks-december-2026/",
+    "note": "Share is of released supply (Tokenomist); value at 1 Dec prices"
+   },
+   {
+    "date": "2026-12-20",
+    "token": "KAITO",
+    "name": "KAITO",
+    "valueUsd": 2800000,
+    "pctCirc": 3.43,
+    "recipients": "Ecosystem, contributors, early backers, foundation",
+    "url": "https://btc-pulse.com/market/token-unlocks-december-2026/",
+    "note": "Share is of released supply (Tokenomist); value at 1 Dec prices"
    }
   ]
  },
  "weekly": {
-  "label": "from raises of 21–27 Nov",
-  "ecoLabel": "20–30 Nov",
+  "label": "from raises of 28 Nov–4 Dec",
+  "ecoLabel": "27 Nov–8 Dec",
   "hiring": [
    {
-    "company": "Lemon",
-    "raise": "$14.5M strategic · Tether",
-    "what": "Argentine consumer crypto and stablecoin wallet with a card and payments, expanding across LatAm.",
-    "url": "https://www.lemon.me/careers",
+    "company": "JusToken",
+    "what": "Tokenizes commodities and energy, with most business in Brazil.",
+    "url": "https://dealroom.co/news/177642-justoken-lands-10m-series-a-to-tokenize-commodities/",
     "roles": [],
-    "note": "lemon.me/careers showed '0 vacantes abiertas' (its JS job list didn't render) and Valor's job board listed only a treasury onboarding analyst, so I found no BD roles. Fresh Tether money plus a LatAm expansion makes stablecoin and merchant partnerships a natural speculative pitch."
+    "note": "Search found no careers listing. Ripple joining the cap table makes XRPL, issuer and RWA distribution partnerships a natural pitch.",
+    "raise": "$10M Series A · Ripple, Vox Capital"
    },
    {
-    "company": "Rialto",
-    "raise": "$5M seed · Robinhood, Tandem/Offchain Labs",
-    "what": "Onchain spot exchange on Robinhood Chain for tokenized stocks, ETFs and RWAs, with its own AMM liquidity.",
-    "url": "https://rialto.xyz",
+    "company": "Twilight",
+    "what": "Onchain settlement between blockchains and banks, led by a former Brevan Howard Digital CTO.",
+    "url": "https://dealroom.co/news/178582-sequoia-leads-5-3m-pre-seed-for-onchain-settlement-startup-twilight/",
     "roles": [],
-    "note": "rialto.xyz and its ATS board couldn't be fetched (permission not granted), and searches found no job listings. An early team that just raised and needs issuer, market-maker and RWA partnerships is a good target for a speculative ecosystem/BD pitch."
+    "note": "Search found no confirmed careers page. Fresh out of stealth and selling to institutions, so an early BD hire is plausible.",
+    "raise": "$5.3M pre-seed · Sequoia"
    },
    {
-    "company": "Cournot Protocol",
-    "raise": "$5M strategic · Paper Ventures, Beam Foundation",
-    "what": "Outcome-resolution/oracle infrastructure for onchain event and prediction markets.",
-    "url": "https://cournot.ai",
+    "company": "OZAV",
+    "what": "White-label stablecoin banking infrastructure in Brazil.",
+    "url": "https://dealroom.co/news/179058-ozav-raises-3-17m-pre-seed-for-stablecoin-banking-infrastructure/",
     "roles": [],
-    "note": "I found no careers page or job board in searches, and I didn't fetch cournot.ai. Its resolution-layer deal with the '42' event-trading protocol (seen in search results) suggests integration-led growth, so a protocol-partnerships pitch fits."
+    "note": "Search found no careers listing. An API business needs fintech and chain partners, though Portuguese may matter.",
+    "raise": "~$3.2M pre-seed · SaaSholic"
    },
    {
-    "company": "Paybacks",
-    "raise": "$10M · Foresight Ventures",
-    "what": "Gives crypto traders cashback on exchange trading fees.",
-    "url": "https://paybacks.io",
+    "company": "Debifi",
+    "what": "Bitcoin-backed lending software for banks, wallets and exchanges.",
+    "url": "https://debifi.com",
     "roles": [],
-    "note": "I found no jobs page or ATS listing in searches, and I didn't fetch paybacks.io. Its model depends on exchange and affiliate partnerships, so a speculative BD/partnerships approach after a $10M raise is well-founded."
+    "note": "Search found no open roles; own site not checked. Its model depends on wallet, exchange and bank integrations.",
+    "raise": "Undisclosed · Tether, Fulgur"
    },
    {
-    "company": "Ulys",
-    "raise": "$4M seed · Streamlined",
-    "what": "New York AI investing app that turns plain-language prompts into approved portfolios of stocks, ETFs, gold and crypto.",
-    "url": "https://ulys.ai",
+    "company": "Antseed",
+    "what": "Open AI inference market settled in stablecoins.",
+    "url": "https://antseed.com",
     "roles": [],
-    "note": "The launch press release (11/10/2026) didn't mention hiring, searches found no job board, and I didn't fetch ulys.ai. A newly public consumer app needs distribution and brokerage/data partnerships, so a growth/BD pitch is timely."
+    "note": "Search found no open roles; own site not checked. A second raise in two months and a two-sided network point to ecosystem growth needs.",
+    "raise": "$3.3M · 1confirmation, Spark Capital"
    },
    {
-    "company": "OpenVault",
-    "raise": "$2M seed · HorizonArc",
-    "what": "Structured-finance products for digital assets.",
-    "url": "",
+    "company": "BlockBooster",
+    "what": "Former venture studio building institutional investment products.",
+    "url": "https://www.blockbooster.io",
     "roles": [],
-    "note": "Searches didn't find the company's website or any careers page. A very early structured-finance shop usually needs capital-markets and distribution BD, so a speculative approach is worth trying once the domain is confirmed."
-   },
-   {
-    "company": "Sequent",
-    "raise": "$2.2M pre-seed · Frachtis, Metaplanet",
-    "what": "Early-stage crypto security company.",
-    "url": "https://sequent.inc",
-    "roles": [],
-    "note": "Searches found no info and no jobs page, and I didn't fetch sequent.inc. At pre-seed, founders often do BD themselves, so a speculative partnerships pitch (e.g. via Metaplanet's Japan network) could land."
+    "note": "Careers not checked. The venture background could suit an investment or partnerships approach.",
+    "raise": "$2.5M strategic · Mirana, Conflux"
    }
   ],
   "ecosystem": [
    {
+    "type": "Upgrade",
+    "chain": "BSC",
+    "date": "8 Dec",
+    "title": "BNB Chain Jenner hard fork scheduled",
+    "summary": "Due 02:30 UTC, it reserves 5% of block gas for payments and adds stablecoin controls and millisecond timestamps.",
+    "url": "https://www.coininsider.org/news/bnb-chain-jenner-hard-fork-payment-lane-token-controls/"
+   },
+   {
+    "type": "Upgrade",
+    "chain": "Ethereum",
+    "date": "8 Dec",
+    "title": "Ethereum post-quantum devnet targeted",
+    "summary": "Developers aim to start a 65,536-validator devnet for quantum-resistant consensus.",
+    "url": "https://crypto.news/ethereum-post-quantum-devnet-december-8/"
+   },
+   {
+    "type": "Accelerator",
+    "chain": "Cardano",
+    "date": "4 Dec",
+    "title": "Seven Cardano teams join UN blockchain accelerator",
+    "summary": "The third SDG Blockchain Accelerator cohort pairs them with UN agencies on identity, payments and supply chains.",
+    "url": "https://www.cryptonewsz.com/seven-cardano-teams-un-development-projects/"
+   },
+   {
+    "type": "Partnership",
+    "chain": "Solana",
+    "date": "3 Dec",
+    "title": "Solana Foundation joins Hong Kong tokenized securities framework",
+    "summary": "It takes part as an ecosystem participant, which the organisers say is not an endorsement.",
+    "url": "https://solanacompass.com/news/solana-foundation-joins-hong-kongs-tokenized-securities-framework-as-an-ecosystem-participant"
+   },
+   {
+    "type": "Partnership",
+    "chain": "Base",
+    "date": "3 Dec",
+    "title": "Polygon payments stack adds Base",
+    "summary": "Businesses using Polygon's Open Money Stack can now send USDC or bank payouts over Base.",
+    "url": "https://www.tokenpost.com/news/business/69836"
+   },
+   {
+    "type": "Mainnet",
+    "chain": "Telcoin",
+    "date": "2 Dec",
+    "title": "Telcoin Network mainnet starts in restricted mode",
+    "summary": "The carrier-validated EVM L1 is open only to validators, with public access targeted for mid-December.",
+    "url": "https://cryptobriefing.com/telcoin-network-mainnet-launch-december/"
+   },
+   {
+    "type": "Grant",
+    "chain": "Stacks",
+    "date": "2 Dec",
+    "title": "Stacks Endowment backs Caddy Finance and Sats Terminal",
+    "summary": "Both received strategic investments of undisclosed size through the Foundry Onboard program.",
+    "url": "https://crypto.news/crypto-vc-funding-weekly-justoken-twilight/"
+   },
+   {
+    "type": "Upgrade",
+    "chain": "XRPL",
+    "date": "1 Dec",
+    "title": "XRP Ledger lending activation pulled",
+    "summary": "The amendment lost its validator majority, cancelling the planned 11 December start.",
+    "url": "https://altcoinbuzz.io/xrp-ledger-lending-11-december-vote-reset"
+   },
+   {
     "type": "Mainnet",
     "chain": "LayerZero Zero",
     "date": "30 Nov",
-    "title": "LayerZero Zero mainnet and lzATLAS scheduled to go live",
-    "summary": "LayerZero's new high-throughput L1 is set to launch today with its ATLAS trading engine as the first app, starting across more than a dozen trading venues.",
-    "url": "https://www.tradingview.com/news/coinmarketcal:7a8aa7bf7094b:0-layerzero-zero-mainnet-launches-with-atlas-across-over-a-dozen-trading-venues-30-nov-2026/"
+    "title": "LayerZero Zero mainnet goes live",
+    "summary": "The L1 launched with 46 genesis validators and starts a phased 12–24 month rollout.",
+    "url": "https://www.quicknode.com/blog/quicknode-now-supports-zero-mainnet"
+   },
+   {
+    "type": "Upgrade",
+    "chain": "Ethereum",
+    "date": "28 Nov",
+    "title": "Glamsterdam testnet date set",
+    "summary": "Developers chose 15 December for the next Glamsterdam testnet despite open gas concerns.",
+    "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-sets-december-15-glamsterdam-testnet-launch-despite-gas-concerns-202611280532"
    },
    {
     "type": "Partnership",
@@ -4037,70 +4459,6 @@
     "title": "Midnight Foundation, WEA Japan and Netstars sign MOU on private stablecoin payments",
     "summary": "The three signed an exploratory memorandum to test confidential stablecoin merchant payments in Japan using Midnight's zero-knowledge network; no commercial timeline yet.",
     "url": "https://coingape.com/midnight-wea-japan-and-netstars-team-up-to-explore-privacy-focused-stablecoin-payments/"
-   },
-   {
-    "type": "Upgrade",
-    "chain": "Sei",
-    "date": "26 Nov",
-    "title": "Sei v6.8 mainnet upgrade goes live",
-    "summary": "Sei shipped its v6.8 release on mainnet, a large code cleanup that moves the network closer to the Sei Giga performance upgrade.",
-    "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-november-26-2026"
-   },
-   {
-    "type": "Partnership",
-    "chain": "ADI Chain",
-    "date": "26 Nov",
-    "title": "ADI Foundation and Hashed sign preliminary term sheet",
-    "summary": "The Abu Dhabi-based foundation and Korean investor Hashed agreed non-binding terms to connect digital-asset businesses across Asia, the Middle East and Africa; final deals pending.",
-    "url": "https://thecryptobasic.com/2026/11/26/tcb-daily-edition-what-happened-in-crypto-on-november-26-2026/"
-   },
-   {
-    "type": "Partnership",
-    "chain": "Solana",
-    "date": "25 Nov",
-    "title": "SBI, SMFG and Solana Foundation launch SBI Solana Global",
-    "summary": "The restructured former SBI R3 Japan venture began operating to build stablecoin payments, tokenized assets and on-chain asset management, starting in Japan.",
-    "url": "https://crypto.news/sbi-solana-global-launch-japan-onchain-finance/"
-   },
-   {
-    "type": "Grant",
-    "chain": "Bitcoin",
-    "date": "25 Nov",
-    "title": "HRF Bitcoin Development Fund Round III grants",
-    "summary": "The Human Rights Foundation funded seven Bitcoin freedom-tech projects including SeedSigner and Specter DIY; total amount not disclosed.",
-    "url": "https://bitcoinmagazine.com/news/hrf-bitcoin-development-seven-projects"
-   },
-   {
-    "type": "Upgrade",
-    "chain": "Injective",
-    "date": "24 Nov",
-    "title": "Injective Veyra mainnet upgrade",
-    "summary": "Stakers approved the Veyra upgrade with about 99.5% support for 24 Nov activation, adding institutional RWA issuance rails, RFQ trading and groundwork for the CypherOS privacy layer.",
-    "url": "https://phemex.com/news/article/injective-veyra-mainnet-upgrade-passes-governance-vote-with-9951-approval-set-for-nov-24-104117"
-   },
-   {
-    "type": "Partnership",
-    "chain": "Solana",
-    "date": "23 Nov",
-    "title": "Solana launches solana.ai agent platform with Alibaba Cloud",
-    "summary": "Solana bundled agent toolkits, USDC pay-per-use access and payment channels into a new AI-agent platform, naming Alibaba Cloud as launch partner for agent payments.",
-    "url": "https://crypto.news/solana-launches-solana-ai-platform-for-autonomous-ai-agents-and-payments/"
-   },
-   {
-    "type": "Upgrade",
-    "chain": "Polygon",
-    "date": "20 Nov",
-    "title": "Polygon Purley upgrade activates on mainnet",
-    "summary": "Polygon PoS activated Purley with new Heimdall software that requires bridge-event confirmation and extra signature checks on validator vote data.",
-    "url": "https://thecryptobasic.com/2026/11/20/tcb-daily-edition-what-happened-in-crypto-on-november-20-2026/"
-   },
-   {
-    "type": "Partnership",
-    "chain": "Multi-chain",
-    "date": "20 Nov",
-    "title": "bitbank and Nyx Foundation research pact on AI-agent trading",
-    "summary": "Japanese exchange bitbank and the Nyx Foundation will study formally verified limits so AI trading agents cannot exceed user-authorized amounts.",
-    "url": "https://thecryptobasic.com/2026/11/20/tcb-daily-edition-what-happened-in-crypto-on-november-20-2026/"
    }
   ]
  }
