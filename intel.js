@@ -1,16 +1,16 @@
 // Written by the morning crawl.
 window.INTEL = {
- "updatedAt": "2026-12-08T01:59:19Z",
- "briefNote": "Crawled 2026-12-08 01:59 UTC. RSS feeds, CoinCarp and Farside could not be fetched (approval prompt unanswered), so news came from search and token-sale lists are unchanged. The 7 Dec ETH ETF flow was not yet found. Some articles were readable only as headlines. Unlock lists disagree between sources.",
+ "updatedAt": "2026-12-09T01:57:33Z",
+ "briefNote": "Crawled 2026-12-09 01:57 UTC. RSS feeds, CoinCarp and Farside could not be fetched (approval prompt unanswered), so news came from search and token-sale lists are unchanged. The 8 Dec ETF flows were not yet found. Unlock lists disagree between sources.",
  "brief": [
-  "**BTC & sentiment:** bitcoin traded around $47–48K on Monday after a weekend low near $40.8K, closing out its worst week since June 2022. Fear & Greed is at 6, with ETH near $1,460 and SOL near $60. Stocks slipped about 1%.",
-  "**ETFs:** last week cost bitcoin funds $1.8B, their second-worst week ever, and ether funds about $365M, a tenth straight weekly loss. Monday's ether figure was not published at crawl time.",
-  "**Macro today:** FOMC day one, plus US trade data and Q3 productivity at 13:30 UTC. A 25bp hike is widely expected on Wednesday (19:00 UTC), then November CPI on Thursday. NY Fed one-year inflation expectations fell to 3.5%.",
-  "**Ethereum:** the Foundation says the BN254 curve is no longer safe even against ordinary computers. L1 and normal wallets are fine, but Tornado Cash users were told to withdraw and rollups and bridges using BN254 proofs to review exposure.",
-  "**Bitcoin:** developers proposed a quantum-resistant output type, and BlackRock, Coinbase, Fidelity and Strategy are among the institutions backing the push. Strategy bought 500 BTC; Smarter Web and Empery Digital sold.",
-  "**BNB Chain & Polygon:** BNB's Jenner fork was set for 02:30 UTC today. Polygon's Salvador fork follows on 10 Dec, enabling recovery of about 70.5M POL from blocked addresses.",
-  "**Policy:** the Senate advanced new SEC and CFTC commissioners to a final vote, and the UK is extending its digital securities sandbox to 2032.",
-  "**Unlocks (next 3 days):** Stable ($31M, today), ADI ($80M, 9 Dec), HumidiFi ($7.5M, 9 Dec) and Rain ($73M, 10 Dec)."
+  "**BTC & sentiment:** bitcoin held around $47.5K on Tuesday, well above the weekend low near $40.8K. Fear & Greed was 7, with ETH near $1,420 and SOL near $59. The Nasdaq rose 0.85% and the S&P 500 0.5%.",
+  "**ETFs:** bitcoin funds took in $214M on Monday, ending a two-day run of outflows. Ether funds lost another $33.6M, taking total assets to $7.24B. Tuesday's figures were not out at crawl time.",
+  "**Macro today:** the Fed decides at 19:00 UTC and Chair Warsh speaks at 19:30. A 25bp hike to 4.00–4.25% is about 95% priced, so the new rate projections matter most. Broadcom reports after the close; November CPI is Thursday.",
+  "**US policy:** the SEC proposed rules for brokers holding tokenized securities and crypto, and the Labor Department finalized a safe harbor for crypto in 401(k)s.",
+  "**Quantum:** Strategy's CEO sees mid-2027 as the best case for Bitcoin's migration, per Mizuho. Solana aims to protect user assets by end-March 2027; XRPL and Avalanche are testing new signatures.",
+  "**BNB Chain & Polygon:** BNB's Jenner fork is live, reserving 5% of block gas for payments. Polygon pushed its Salvador fork back from 10 Dec to 14 Dec.",
+  "**Tether & Ethena:** Tether plans to invest in Ethena Labs, which will lend USDT to institutions from Q1 2027. Separately, the EU proposed a transaction ban on KuCoin.",
+  "**Unlocks (next 3 days):** ADI ($80M, today), HumidiFi ($7M, today, date disputed), Rain ($73M, 10 Dec; another list says 12 Dec), KYO ($26M, 10 Dec), then MemeCore, Unibase and Pump.fun on 12 Dec."
  ],
  "launches": [
   {
@@ -378,12 +378,204 @@ window.INTEL = {
  ],
  "news": [
   {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "CoinDesk",
+   "title": "U.S. SEC pushes framework for broker-dealers handling tokenized assets, non-security crypto",
+   "summary": "The proposal would let one broker-dealer hold traditional and tokenized securities plus other crypto, with a 2% haircut on compliant stablecoins; comments run 60 days.",
+   "url": "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets"
+  },
+  {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "The Block",
+   "title": "Department of Labor clears regulatory path for crypto in 401(k)s despite volatility concerns",
+   "summary": "A final rule gives retirement-plan fiduciaries a legal safe harbor when adding digital assets and other alternatives.",
+   "url": "https://www.theblock.co/news/regulation/2026-12-08-department-of-labor-clears-regulatory-path-for-crypto-in-401ks-despite-volatility-concerns-451607"
+  },
+  {
+   "chain": "BSC",
+   "date": "8 Dec",
+   "source": "CoinGape",
+   "title": "BNB Chain Activates Jenner Hardfork With 3 Major Protocol Upgrades",
+   "summary": "Live since 02:30 UTC on 8 Dec, it reserves 5% of block gas for payments, adds millisecond timestamps and lays groundwork for the CAS20 token standard.",
+   "url": "https://coingape.com/bnb-chain-activates-jenner-hardfork-with-3-major-protocol-upgrades/"
+  },
+  {
+   "chain": "Polygon",
+   "date": "8 Dec",
+   "source": "PANews",
+   "title": "Polygon Postpones Salvador Hard Fork on POL PoS Mainnet to December 14",
+   "summary": "The fork slips from 10 Dec to about 14:00 UTC on 14 Dec, and nodes on the beta client must upgrade first.",
+   "url": "https://panews.io/articles/01a25455-ee31-7027-9e04-e3ad7c1ee4f7"
+  },
+  {
+   "chain": "Solana",
+   "date": "8 Dec",
+   "source": "The Block",
+   "title": "Solana on track to 'smash' its post-quantum security deadlines, Anza CEO says",
+   "summary": "The roadmap targets protecting user assets by end-March 2027 and upgrading the network's cryptography by the end of 2027.",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-08-solana-track-smash-post-quantum-security-deadlines-anza-ceo-says-451564"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "8 Dec",
+   "source": "The Block",
+   "title": "Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment",
+   "summary": "Institutional loans start in Q1 2027 against overcollateralized assets; the size of Tether's stake in Ethena Labs was not disclosed.",
+   "url": "https://www.theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "8 Dec",
+   "source": "CoinDesk",
+   "title": "Bitcoin little changed as ETF inflows return and fear lingers in options before Fed decision",
+   "summary": "Spot bitcoin funds took in $214M on Monday, led by $340M into Fidelity's FBTC while BlackRock's IBIT lost $120M.",
+   "url": "https://www.coindesk.com/markets/2026/12/08/bitcoin-little-changed-as-etf-inflows-return-and-fear-lingers-in-options-before-fed-decision"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "8 Dec",
+   "source": "CoinDesk",
+   "title": "Live updates: Bitcoin rises from lows as Anthropic bans Claude from working on cryptography break",
+   "summary": "Bitcoin hovered around $47,500 on Tuesday as US stocks rose, with the Nasdaq up 0.85%.",
+   "url": "https://www.coindesk.com/tech/2026/12/08/live-updates-bitcoin-holding-near-usd47-000-as-quantum-upgrade-proposal-gets-debated"
+  },
+  {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "The Block",
+   "title": "Anthropic bans use of Claude to develop new ways to break cryptography",
+   "summary": "An updated usage policy blocks work on new attacks against widely used encryption, following last week's security scare.",
+   "url": "https://www.theblock.co/news/markets/2026-12-08-anthropic-bans-claude-use-cryptography-451592"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "8 Dec",
+   "source": "The Block",
+   "title": "Strategy says Bitcoin quantum upgrade could take until mid-2027 as dormant coins pose challenge: Mizuho",
+   "summary": "Mizuho's note on a call with CEO Phong Le puts the best case for a full migration at the end of Q2 2027.",
+   "url": "https://www.theblock.co/news/markets/2026-12-08-strategy-bitcoin-quantum-upgrade-migration-2027-mizuho-451618"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "8 Dec",
+   "source": "Cointelegraph",
+   "title": "GameStop empties Bitcoin holdings less than 18 months after first buy",
+   "summary": "Its Q3 filing shows about 3,858 BTC sold for $328.7M, with the rest delivered to settle covered calls by 31 October.",
+   "url": "https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "8 Dec",
+   "source": "The Block",
+   "title": "Ionic Digital sells entire bitcoin treasury for $175 million to fund AI expansion",
+   "summary": "The miner sold 2,991 BTC at an average of about $58,446 and will spend the money on data centers.",
+   "url": "https://www.theblock.co/news/business/2026-12-08-ionic-digital-sells-entire-bitcoin-treasury-for-175-million-to-fund-ai-expansion-451236"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "8 Dec",
+   "source": "CoinDesk",
+   "title": "Bitcoin crash prompted four firms to sell or hand over 1,100 BTC to repay loans",
+   "summary": "Smarter Web sold 805 BTC to clear a Coinbase credit line, and Matador settled a loan with about 139 BTC.",
+   "url": "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans"
+  },
+  {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "PrimeXBT",
+   "title": "EU Proposes KuCoin Transaction Ban in 22nd Russia Sanctions Package",
+   "summary": "The measure needs approval from all 27 member states; Austria separately barred KuCoin's EU unit from doing business on Monday.",
+   "url": "https://primexbt.com/news/eu-proposes-kucoin-transaction-ban-in-22nd-russia-sanctions-package"
+  },
+  {
+   "chain": "XRPL",
+   "date": "8 Dec",
+   "source": "CoinDesk",
+   "title": "XRP Ledger's quantum-security push reaches third signature system in five days",
+   "summary": "All six AlphaNet test validators moved to Falcon signatures; the live ledger is unchanged and no final method is chosen.",
+   "url": "https://www.coindesk.com/tech/2026/12/08/xrp-ledger-s-quantum-security-push-reaches-third-signature-system-in-five-days"
+  },
+  {
+   "chain": "Avalanche",
+   "date": "8 Dec",
+   "source": "Crypto Briefing",
+   "title": "Avalanche C-Chain passes $1.5 billion in distributed tokenized value",
+   "summary": "Avalanche counts more than 850 tokenized assets on the chain, with BlackRock's BUIDL among the largest.",
+   "url": "https://cryptobriefing.com/avalanche-c-chain-1-5-billion-tokenized-value/"
+  },
+  {
+   "chain": "Avalanche",
+   "date": "8 Dec",
+   "source": "AMBCrypto",
+   "title": "Avalanche tests post-quantum EVM prototype – Can AVAX crypto hold $5.68?",
+   "summary": "Ava Labs published experimental code for checking ML-DSA signatures natively in the EVM, aimed at smart-contract wallets.",
+   "url": "https://ambcrypto.com/avalanche-tests-post-quantum-evm-prototype-can-avax-crypto-hold-5-68/"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "8 Dec",
+   "source": "Crypto Briefing",
+   "title": "Aave V4 reaches $1.9 billion in total value locked across five blockchains",
+   "summary": "The figure is Token Terminal's; DefiLlama shows about $850M because it leaves out loans.",
+   "url": "https://cryptobriefing.com/aave-v4-1-9-billion-tvl-five-blockchains/"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "8 Dec",
+   "source": "crypto.news",
+   "title": "Ethereum is back near $1,400, what would revive the rebound?",
+   "summary": "Ether traded near $1,417 on Tuesday, down about 15% this month as ETF outflows continue.",
+   "url": "https://crypto.news/ethereum-price-1400-rebound-december-8/"
+  },
+  {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "CoinDesk",
+   "title": "Galaxy to help UBS wealth clients move bitcoin (BTC) holdings into spot ETPs",
+   "summary": "Eligible US clients can lend crypto to Galaxy and be repaid in spot ETP shares.",
+   "url": "https://www.coindesk.com/business/2026/12/08/ubs-taps-galaxy-to-help-wealth-clients-shift-crypto-holdings-into-etps"
+  },
+  {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "Cointelegraph",
+   "title": "Nexo eyes two crypto exchange deals before year-end as funding tightens",
+   "summary": "The lender wants to buy two centralized exchanges but has not named targets or terms.",
+   "url": "https://cointelegraph.com/news/nexo-two-crypto-exchange-deals-year-end-2026-funding-tightens"
+  },
+  {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "The Block",
+   "title": "SEC closed an inquiry into Trump-backed World Liberty Financial weeks after inauguration, report finds",
+   "summary": "Records obtained by POGO show the preliminary matter was closed in February 2025; the SEC says it never became a formal investigation.",
+   "url": "https://www.theblock.co/news/regulation/2026-12-08-sec-closed-inquiry-into-trump-world-liberty-financial-weeks-after-inauguration-report-451566"
+  },
+  {
+   "chain": "Market",
+   "date": "8 Dec",
+   "source": "Decrypt",
+   "title": "The Fed Will Decide on Interest Rates Tomorrow: Here's What to Expect",
+   "summary": "Futures show about 95% odds of a quarter-point hike to 4.00–4.25%, with October core PCE at 3.3%.",
+   "url": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect"
+  },
+  {
    "chain": "Bitcoin",
    "date": "8 Dec",
    "source": "CoinDesk",
    "title": "Bitcoin developers propose new security upgrade as cryptography fears rock markets",
    "summary": "A developer group proposed a new output type pairing hash-based SHRINCS signatures with a P-521 path that could later be switched off; it takes no stance on freezing exposed coins.",
    "url": "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "7 Dec",
+   "source": "The Block",
+   "title": "Strive scoops up another 758 BTC for $35 million, becomes largest public company bitcoin holder after Strategy",
+   "summary": "The purchases between 28 Nov and 6 Dec bring Strive to 44,210 BTC, second only to Strategy among public companies.",
+   "url": "https://www.theblock.co/news/business/2026-12-07-strive-scoops-up-758-btc-35-million-largest-public-company-bitcoin-holder-after-strategy-451115"
   },
   {
    "chain": "Bitcoin",
@@ -544,198 +736,6 @@ window.INTEL = {
    "title": "Solana Price Recovers Despite Early SOL Investor Dumps Over $53M in Tokens",
    "summary": "Lookonchain traced 811,719 SOL from wallets linked to Kyle Samani to trading firms over ten days; sales are not confirmed.",
    "url": "https://www.thecoinrepublic.com/2026/12/07/solana-price-prediction-as-early-sol-investor-dumps-over-53m-in-tokens/"
-  },
-  {
-   "chain": "BSC",
-   "date": "7 Dec",
-   "source": "TokenPost",
-   "title": "BNB Rebounds 6.91% as Jenner Hardfork Nears Dec. 8",
-   "summary": "BNB bounced before the 8 Dec 02:30 UTC fork, which reserves 5% of block gas for payments (headline plus earlier reporting).",
-   "url": "https://www.tokenpost.com/news/investing/70216"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "7 Dec",
-   "source": "Crypto Briefing",
-   "title": "Hyperliquid aims for US expansion before 2029 amid regulatory challenges",
-   "summary": "Hyperliquid wants to serve US users before January 2029 through licensed partners; its Payward and ICE tie-ups still await approval.",
-   "url": "https://cryptobriefing.com/hyperliquid-us-expansion-before-2029"
-  },
-  {
-   "chain": "Arbitrum",
-   "date": "7 Dec",
-   "source": "Crypto Daily",
-   "title": "178.9M ARB Votes Back Release of Frozen Binance Funds, Topping 150M Quorum",
-   "summary": "The DAO backed returning about 8,426 ETH and 74.6M ARB to Binance, and the proposal is queued for execution.",
-   "url": "https://cryptodaily.co.uk/2026/12/178-9m-arb-votes-back-release-of-frozen-binance-funds-topping-150m-quorum"
-  },
-  {
-   "chain": "XRPL",
-   "date": "7 Dec",
-   "source": "CoinDesk",
-   "title": "XRP Ledger tests quantum-safe security without restarting its network",
-   "summary": "The XRPL Foundation trialled quantum-resistant signatures on its AlphaNet test network without disruption.",
-   "url": "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network"
-  },
-  {
-   "chain": "Avalanche",
-   "date": "7 Dec",
-   "source": "Coin-Turk",
-   "title": "Droplinked launches cross-border trade finance on Avalanche for 250,000 merchants",
-   "summary": "The Abu Dhabi firm’s onchain trade-finance pilot is early, with no loan volumes or default rates disclosed.",
-   "url": "https://en.coin-turk.com/droplinked-launches-cross-border-trade-finance-on-avalanche-for-250000-merchants"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "7 Dec",
-   "source": "TokenPost",
-   "title": "Strategy, BitMine Add Crypto as Sell-Off Tests Treasury Funding",
-   "summary": "BitMine bought 8,623 ETH, taking its holdings to about 6.1M ETH.",
-   "url": "https://www.tokenpost.com/news/business/70600"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "6 Dec",
-   "source": "Ethereum Foundation",
-   "title": "A security warning about the BN254 curve",
-   "summary": "The foundation says BN254 should be treated as insecure even without quantum computers; L1 and ordinary wallets are safe, but Tornado Cash, RAILGUN, Privacy Pools and any rollup or bridge using BN254 proofs need review.",
-   "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
-  },
-  {
-   "chain": "Market",
-   "date": "6 Dec",
-   "source": "The Motley Fool",
-   "title": "Crypto Market Today, Dec. 6: Crypto Rally as OpenAI and Anthropic Calm Crypto Security Fears",
-   "summary": "BTC, ETH and SOL each rose 8–9% on Sunday as the AI labs eased encryption worries, though short covering may explain much of it.",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/06/crypto-market-today-dec-6-crypto-rally-as-openai-and-anthropic-calm-crypto-security-fears/"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "6 Dec",
-   "source": "TokenPost",
-   "title": "Bitcoin rises above $45,000 as volume drops and extreme fear persists",
-   "summary": "Bitcoin gained almost 6% while volume halved and the Fear & Greed Index slipped to 8.",
-   "url": "https://tokenpost.com/news/investing/69785"
-  },
-  {
-   "chain": "Market",
-   "date": "6 Dec",
-   "source": "CoinDesk",
-   "title": "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
-   "summary": "CoinDesk reviews how two overblown encryption scares in a week still knocked about a quarter off bitcoin.",
-   "url": "https://www.coindesk.com/policy/2026/12/06/unpacking-the-way-ai-threats-to-cryptography-were-disclosed-state-of-crypto"
-  },
-  {
-   "chain": "Market",
-   "date": "6 Dec",
-   "source": "Bitcoin.com News",
-   "title": "This Week in Crypto Law (December 6, 2026)",
-   "summary": "OKX applied for a US national trust bank charter and a Bermuda court ring-fenced Bittrex Global customer wallets.",
-   "url": "https://news.bitcoin.com/regulation-and-legal/this-week-in-crypto-law-december-6-2026/"
-  },
-  {
-   "chain": "Base",
-   "date": "6 Dec",
-   "source": "TokenPost",
-   "title": "Polygon Adds Coinbase's Base, but Base Payments Generate No POL Fees",
-   "summary": "Polygon Labs' payments stack now settles on Base, but those payments bring no fee revenue to POL.",
-   "url": "https://www.tokenpost.com/news/business/69836"
-  },
-  {
-   "chain": "Solana",
-   "date": "6 Dec",
-   "source": "Coin-Turk",
-   "title": "Solana rebounds 12% from recent low, recovers to $60 as DeFi activity stays high",
-   "summary": "SOL recovered from about $53 while Solana DEXs handled roughly $2.2B in a day.",
-   "url": "https://en.coin-turk.com/solana-rebounds-12yuzde-from-recent-low-recovers-to-60-as-defi-activity-stays-high/"
-  },
-  {
-   "chain": "XRPL",
-   "date": "6 Dec",
-   "source": "Altcoin Buzz",
-   "title": "XRP Ledger Lending Won't Switch On 11 December as Vote Resets",
-   "summary": "The lending amendment fell one vote short of its majority, resetting the countdown with no new date.",
-   "url": "https://altcoinbuzz.io/xrp-ledger-lending-11-december-vote-reset"
-  },
-  {
-   "chain": "XRPL",
-   "date": "6 Dec",
-   "source": "24/7 Wall St.",
-   "title": "Bank of America's New Patent Names the XRP Ledger: Could It Create Demand for XRP?",
-   "summary": "A newly granted Bank of America patent cites the XRP Ledger, but the estimated demand effect is negligible.",
-   "url": "https://247wallst.com/investing/cryptocurrency/2026/12/06/bank-of-americas-new-patent-names-the-xrp-ledger-could-it-create-demand-for-xrp/"
-  },
-  {
-   "chain": "Arbitrum",
-   "date": "6 Dec",
-   "source": "The Crypto Times",
-   "title": "Dory Exploit on Arbitrum: Attacker Sweeps 2,250 Wallets, Mints 1M DORY in $2.31M Attack",
-   "summary": "Dory on Arbitrum was reportedly hit for about $2.3M through wallet sweeps and unauthorised minting.",
-   "url": "https://www.cryptotimes.io/2026/12/06/dory-exploit-on-arbitrum-attacker-sweeps-2250-wallets-mints-1m-dory-in-2-31m-attack/"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "6 Dec",
-   "source": "Bloomingbit",
-   "title": "Bitcoin Rebounds to $43,000 Range After Weekly 25% Plunge on Quantum Fears as OpenAI, Anthropic Reassure",
-   "summary": "BTC steadied around $43K after a week in which it lost about a quarter of its value, helped by AI labs downplaying the quantum scare.",
-   "url": "https://en.bloomingbit.io/feed/news/126014"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "5 Dec",
-   "source": "CoinDesk",
-   "title": "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
-   "summary": "Bitcoin recovered from near $41.4K, while Standard Chartered cut its year-end target to $60K from $100K.",
-   "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat"
-  },
-  {
-   "chain": "Market",
-   "date": "5 Dec",
-   "source": "Cointelegraph",
-   "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan",
-   "summary": "Trump Media reportedly sent $25M to Blockchain.com days after taking $450M of bitcoin-backed loans.",
-   "url": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "5 Dec",
-   "source": "Yahoo Finance",
-   "title": "Bitcoin keeps crashing after OpenAI denies Martin Shkreli's quantum rumor",
-   "summary": "A quantum-breakthrough rumour that OpenAI denied still coincided with BTC breaking below $42K.",
-   "url": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "5 Dec",
-   "source": "TokenPost",
-   "title": "Bitcoin Falls 25% in a Week as Developers Set Quantum Plans",
-   "summary": "Bitcoin's weekly loss reached roughly 25% while developers outlined their post-quantum response plans.",
-   "url": "https://www.tokenpost.com/news/investing/69543"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "5 Dec",
-   "source": "World Today Journal",
-   "title": "Adam Back Says Bitcoin Quantum Response 'Under Control' After Selloff",
-   "summary": "Blockstream's CEO argued the quantum threat is being handled and does not justify panic selling.",
-   "url": "https://world-today-journal.com/adam-back-says-bitcoin-quantum-response-under-control-after-selloff/"
-  },
-  {
-   "chain": "Market",
-   "date": "5 Dec",
-   "source": "World Today News",
-   "title": "Wall Street's Bitcoin Funds Are Nursing Roughly $35 Billion in Unrealized Losses After a Quantum-Computing Scare Sent the Cryptocurrency Tumbling",
-   "summary": "Spot bitcoin ETF holders are sitting on an estimated $35B of paper losses after the crash.",
-   "url": "https://www.world-today-news.com/wall-streets-bitcoin-funds-are-nursing-roughly-35-billion-in-unrealized-losses-after-a-quantum-computing-scare-sent-the-cryptocurrency-tumbling/"
-  },
-  {
-   "chain": "Market",
-   "date": "5 Dec",
-   "source": "TheStreet",
-   "title": "Saylor's paper loss on bitcoin hits $27 billion",
-   "summary": "Strategy's unrealised loss on its bitcoin treasury widened to about $27B.",
-   "url": "https://www.thestreet.com/crypto/markets/saylors-paper-loss-on-bitcoin-hits-27-billion"
   }
  ],
  "launchSource": "CoinCarp",
@@ -743,9 +743,9 @@ window.INTEL = {
  "etf": {
   "eth": {
    "source": "Farside Investors (history) + SoSoValue daily reports (via KuCoin/Odaily/PANews/Coinotag/TokenPost)",
-   "asOf": "2026-12-04",
-   "cumulative": 10464440000,
-   "aum": 7647000000,
+   "asOf": "2026-12-07",
+   "cumulative": 10430880000,
+   "aum": 7237000000,
    "last7d": null,
    "days": [
     {
@@ -3171,10 +3171,14 @@ window.INTEL = {
     {
      "date": "2026-12-04",
      "flow": -69950000
+    },
+    {
+     "date": "2026-12-07",
+     "flow": -33560000
     }
    ],
    "last30d": null,
-   "aumAsOf": "2026-12-04"
+   "aumAsOf": "2026-12-07"
   }
  },
  "funding": {
@@ -4062,37 +4066,8 @@ window.INTEL = {
   ]
  },
  "macro": {
-  "source": "BLS/BEA/Fed/NBS/ESRI calendars; Trading Economics, Newsquawk, FedRateCalc, Exchanges.com (Dec 2026)",
+  "source": "BLS/BEA/Fed/NBS/ESRI calendars; Admirals, Exchanges.com, LiteFinance, Kagels Trading, Trading Economics (Dec 2026)",
   "events": [
-   {
-    "time": "2026-12-07T16:00:00Z",
-    "event": "NY Fed consumer inflation expectations (Nov)",
-    "region": "US",
-    "impact": "medium",
-    "note": "Actual: 1-year 3.5% (prior 3.9%)"
-   },
-   {
-    "time": "2026-12-07T23:50:00Z",
-    "event": "Japan Q3 GDP 2nd preliminary estimate",
-    "region": "JP",
-    "impact": "medium",
-    "note": "08:50 JST 8 Dec (ESRI)"
-   },
-   {
-    "time": "2026-12-08T00:00:00Z",
-    "allDay": true,
-    "event": "FOMC meeting day 1 (Dec 8-9)",
-    "region": "US",
-    "impact": "high"
-   },
-   {
-    "time": "2026-12-08T00:00:00Z",
-    "event": "China trade balance (Nov)",
-    "region": "CN",
-    "impact": "medium",
-    "allDay": true,
-    "note": "Time not confirmed"
-   },
    {
     "time": "2026-12-08T11:00:00Z",
     "event": "NFIB small business optimism (Nov)",
@@ -4118,7 +4093,7 @@ window.INTEL = {
     "event": "FOMC rate decision + SEP/dot plot",
     "region": "US",
     "impact": "high",
-    "note": "25bp hike from 3.75–4.00% expected; CME ~94.6% for 25bp, 5.4% for 50bp (4 Dec)"
+    "note": "25bp hike to 4.00–4.25% expected; CME ~95%, Polymarket ~97% (8 Dec)"
    },
    {
     "time": "2026-12-09T19:30:00Z",
@@ -4196,25 +4171,62 @@ window.INTEL = {
     "impact": "medium"
    },
    {
+    "time": "2026-12-16T09:00:00Z",
+    "event": "Eurozone flash PMIs (Dec)",
+    "region": "EU",
+    "impact": "medium"
+   },
+   {
     "time": "2026-12-16T13:30:00Z",
     "event": "US retail sales (Nov)",
     "region": "US",
     "impact": "medium"
+   },
+   {
+    "time": "2026-12-16T14:45:00Z",
+    "event": "US flash PMIs (Dec)",
+    "region": "US",
+    "impact": "medium"
+   },
+   {
+    "time": "2026-12-17T12:00:00Z",
+    "event": "Bank of England rate decision",
+    "region": "UK",
+    "impact": "medium",
+    "note": "Bank Rate 4.00%; November poll and market pricing disagreed on hold vs hike"
+   },
+   {
+    "time": "2026-12-17T13:15:00Z",
+    "event": "ECB rate decision + projections",
+    "region": "EU",
+    "impact": "medium",
+    "note": "25bp hike to 2.75% expected (Reuters poll, 12 Nov); press conference 13:45 UTC"
+   },
+   {
+    "time": "2026-12-17T13:30:00Z",
+    "event": "US initial jobless claims (weekly, to 12 Dec)",
+    "region": "US",
+    "impact": "medium",
+    "note": "Standard 8:30 ET release time"
+   },
+   {
+    "time": "2026-12-17T13:30:00Z",
+    "event": "US housing starts & permits (Nov)",
+    "region": "US",
+    "impact": "medium"
+   },
+   {
+    "time": "2027-01-27T19:00:00Z",
+    "event": "FOMC rate decision (Jan 26–27)",
+    "region": "US",
+    "impact": "high",
+    "note": "Date tentative until confirmed by the Fed"
    }
   ]
  },
  "unlocks": {
-  "source": "Tokenomist via BTC-Pulse (1 Dec); CryptoRank via TokenPost (7 Dec); TokenPost and Bitcoin Sistemi weekly lists (6 Dec). Lists disagree; some shares are unlock value ÷ market cap. Dates UTC.",
+  "source": "Tokenomist via ETHNews (7 Dec), CoinGabbar, Blockchainmedia and BTC-Pulse (early Dec); CryptoRank via TokenPost (7 Dec); KuCoin (8 Dec). Lists disagree. Dates UTC.",
   "items": [
-   {
-    "date": "2026-12-08",
-    "token": "STABLE",
-    "name": "Stable",
-    "valueUsd": 31020000,
-    "pctCirc": 10.6,
-    "recipients": "",
-    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/"
-   },
    {
     "date": "2026-12-09",
     "token": "ADI",
@@ -4229,10 +4241,11 @@ window.INTEL = {
     "date": "2026-12-09",
     "token": "WET",
     "name": "HumidiFi",
-    "valueUsd": 7500000,
+    "valueUsd": 7220000,
     "pctCirc": 52.74,
-    "recipients": "",
-    "url": "https://tokenpost.com/news/investing/69779"
+    "recipients": "Foundation, HumidiFi Labs, ecosystem",
+    "url": "https://ethnews.com/altcoin-unlocks-put-67-million-in-new-supply-on-the-calendar/",
+    "note": "Share is of released supply (Tokenomist); date and size disputed by other trackers"
    },
    {
     "date": "2026-12-10",
@@ -4242,7 +4255,17 @@ window.INTEL = {
     "pctCirc": 5.03,
     "recipients": "",
     "url": "https://www.tokenpost.com/news/investing/70429",
-    "note": "Share is unlock value ÷ market cap (CryptoRank)"
+    "note": "Share is unlock value ÷ market cap (CryptoRank); KuCoin lists 12 Dec"
+   },
+   {
+    "date": "2026-12-10",
+    "token": "KYO",
+    "name": "KYO",
+    "valueUsd": 25790000,
+    "pctCirc": 2.68,
+    "recipients": "",
+    "url": "https://kucoin.com/news/articles/crypto-daily-market-report-december-8-2026",
+    "note": "Single source (KuCoin)"
    },
    {
     "date": "2026-12-11",
@@ -4257,19 +4280,21 @@ window.INTEL = {
     "date": "2026-12-12",
     "token": "M",
     "name": "MemeCore",
-    "valueUsd": 29800000,
+    "valueUsd": 28110000,
     "pctCirc": 2.03,
-    "recipients": "",
-    "url": "https://tokenpost.com/news/investing/69779"
+    "recipients": "Community, investors, foundation, core contributors",
+    "url": "https://ethnews.com/altcoin-unlocks-put-67-million-in-new-supply-on-the-calendar/",
+    "note": "Share is of released supply (Tokenomist)"
    },
    {
     "date": "2026-12-12",
     "token": "UB",
     "name": "Unibase",
-    "valueUsd": 27100000,
+    "valueUsd": 27370000,
     "pctCirc": 5.88,
-    "recipients": "",
-    "url": "https://tokenpost.com/news/investing/69779"
+    "recipients": "Community, treasury, team and advisors, ecosystem",
+    "url": "https://ethnews.com/altcoin-unlocks-put-67-million-in-new-supply-on-the-calendar/",
+    "note": "Share is of released supply (Tokenomist)"
    },
    {
     "date": "2026-12-12",
@@ -4278,26 +4303,18 @@ window.INTEL = {
     "valueUsd": 19110000,
     "pctCirc": 1.97,
     "recipients": "Team, Existing Investors",
-    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/"
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/",
+    "note": "CryptoRank lists 14 Dec"
    },
    {
-    "date": "2026-12-12",
-    "token": "APT",
-    "name": "Aptos",
-    "valueUsd": 1600000,
-    "pctCirc": 0.51,
-    "recipients": "Community, Foundation",
-    "url": "https://tokenpost.com/news/investing/69779",
-    "note": "Share is of released supply (Tokenomist)"
-   },
-   {
-    "date": "2026-12-13",
-    "token": "UP",
-    "name": "Unitas Labs",
-    "valueUsd": 1800000,
-    "pctCirc": 6.29,
-    "recipients": "",
-    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-are-coming-for-11-altcoins-this-week-here-s-the-day-by-day-hour-by-hou/"
+    "date": "2026-12-14",
+    "token": "PIEVERSE",
+    "name": "Pieverse",
+    "valueUsd": 139000000,
+    "pctCirc": 9.84,
+    "recipients": "Investors, team and advisors, community, ecosystem, foundation, marketing",
+    "url": "https://www.coingabbar.com/en/december-2026-token-unlocks",
+    "note": "Share is of released supply (Tokenomist); value at 30 Nov prices, after a sharp rally, so likely stale"
    },
    {
     "date": "2026-12-15",
@@ -4318,6 +4335,16 @@ window.INTEL = {
     "recipients": "Team",
     "url": "https://btc-pulse.com/market/token-unlocks-december-2026/",
     "note": "Share is of released supply (Tokenomist); value at 1 Dec prices"
+   },
+   {
+    "date": "2026-12-16",
+    "token": "CRO",
+    "name": "Cronos",
+    "valueUsd": 45850000,
+    "pctCirc": null,
+    "recipients": "",
+    "url": "https://blockchainmedia.id/token-unlock-desember-2026-tembus-us154-miliar-ada-kripto-milikmu/",
+    "note": "Tokenomist value as of 1 Dec; share not stated"
    },
    {
     "date": "2026-12-16",
