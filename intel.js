@@ -1,16 +1,16 @@
 // Written by the morning crawl.
 window.INTEL = {
- "updatedAt": "2026-12-14T01:59:21Z",
- "briefNote": "Crawled 2026-12-14 01:59 UTC. RSS feeds, CoinCarp and Farside could not be fetched (permission requests unanswered), so news came from search results and article pages and token-sale lists are unchanged. No US ETF trading since 11 Dec. Weekly funding (5–11 Dec), hiring and ecosystem refreshed today; no new crypto VC fund closes found.",
+ "updatedAt": "2026-12-15T01:57:47Z",
+ "briefNote": "Crawled 2026-12-15 UTC. RSS feeds, CoinCarp and Farside could not be fetched (permission requests unanswered), so news came from search results and article pages and token-sale lists are unchanged. Monday (14 Dec) ETH ETF flows were not yet published, so ETF data still ends 11 Dec. Weekly sections unchanged from yesterday.",
  "brief": [
-  "**BTC & sentiment:** bitcoin closed the week at about $47,590, up ~2.5%, ending a nine-week losing streak with its first green weekly candle since early October. ETH is near $1,470–1,490 and SOL near $58. Saylor hinted at another buy, but Strategy has spent $2B on STRC buybacks this quarter versus $378M on bitcoin.",
-  "**ETFs:** ether funds lost $3M on Friday (Fidelity −$43M, BlackRock +$43M), leaving the week about −$22M and net assets at $7.15B. Bitcoin ETFs shed $197M Friday but still took in roughly $571M over the week.",
-  "**Macro:** a quiet US Monday after Japan's Tankan. Tuesday US PPI (−0.2% m/m expected); Wednesday US retail sales (flat expected), UK CPI (3.7%) and flash PMIs; Thursday hikes expected from the BoE (to 4.25%) and ECB; Friday the BoJ (to 1.5%).",
-  "**Chains today:** BNB Chain's new L1 Devnet-3 goes live with optional post-quantum signatures, and Polygon's Salvador hard fork hits mainnet around 14:00 UTC to recover ~70M stuck POL. Abstract L2 shuts down at 00:00 UTC tomorrow with ~$8.7M still not bridged.",
-  "**Ethereum:** about 1.45M ETH is queued to exit staking (~25-day wait) against ~390K entering. Glamsterdam reaches the Hoodi testnet tomorrow, with 26 Jan kept as the mainnet target.",
-  "**Base & payments:** Jesse Pollak says Citi now takes stablecoin deposits on Base, and Base plans 12–24 hard forks in 2027. Tron pitched USDT for institutional settlement. An FT probe says sanctioned Russian firm A7 moved over $10B in USDT.",
-  "**Unlocks (next 3 days):** Pieverse ~$166M (9.8% of circulating) today, plus YZY ~$8M and DGrid ~$2M; Starknet ~$5M (3.2%) on 15 Dec; Cronos ~$39M (2.3%) and Arbitrum ~$9M (1.5%) on 16 Dec.",
-  "**Funding:** a thin week of ~$37M disclosed: QIZ Security $19M, Amadeus Protocol $8M (AI-agent L1), Proto $5M (Multicoin-led Solana prediction markets) and Animoca's Minds $5M."
+  "**BTC & sentiment:** bitcoin gave back its weekly gain on Monday, sliding about 2% to near $46,800, below its ~$51K realized price; Fear & Greed sits at an extreme 6 and on-chain SOPR has hit levels last seen at the 2018 and 2022 bottoms. ETH is near $1,450, SOL near $57.",
+  "**ETFs:** ether funds ended last week −$22M (an 11th straight weekly outflow) with $7.15B in net assets; BlackRock's ETHA took in $243M while Fidelity's FETH lost $156M. Monday's figures are not out yet. Small HYPE ETFs logged a second week of inflows.",
+  "**Macro today:** US PPI (Nov) at 13:30 UTC (−0.2% m/m expected) and Empire State manufacturing, after UK jobs data. Wednesday brings US retail sales and UK CPI; Thursday the BoE and ECB (hikes expected); Friday the BoJ (hike to 1.5% expected).",
+  "**Stablecoin rules:** the OCC opened its GENIUS Act licensing and waiver window, giving issuers about five weeks before the 18 January effective date and warning of penalties for stragglers.",
+  "**Ethereum:** Glamsterdam forks the Hoodi testnet at about 19:12 UTC today, its final testnet step before a tentative 26 January mainnet. Etherscan disclosed a server breach via Microsoft IIS flaws and has not yet said whether user data was exposed.",
+  "**Security:** TRM puts 2026 hack losses at a record ~$9B, about 70% from October's Binance theft. THORChain paused Ethereum after a small exploit, and Abstract L2 shuts down today.",
+  "**Solana & BNB:** Solana kept its March 2027 post-quantum target and floated faster SOL disinflation; Swiss bank EFG ran pilot tokenized trades on Solana. BNB Chain published a privacy whitepaper for its new L1 (testnet Q1, mainnet H2 2027) and has ~34% of tokenized-stock volume this year.",
+  "**Unlocks (next 3 days):** Starknet ~$5M (3.2%) today, Cronos ~$39M (2.3%) and Arbitrum ~$9M (1.5%) on 16 Dec; then LayerZero ~$15M, Bedrock ~$11M and Lista on 20 Dec."
  ],
  "launches": [
   {
@@ -378,6 +378,126 @@ window.INTEL = {
  ],
  "news": [
   {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "The Block",
+   "title": "OCC opens stablecoin license window ahead of GENIUS Act, setting up holiday crunch for issuers",
+   "summary": "The OCC began taking stablecoin issuer applications and waiver requests, urging early filings before the GENIUS Act takes effect on 18 January.",
+   "url": "https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "15 Dec",
+   "source": "CryptoSlate",
+   "title": "Etherscan confirms server exploitation as Ethereum users await answers on data exposure",
+   "summary": "Etherscan found attackers on some servers via Microsoft IIS flaws and is patching and rotating credentials, without yet saying whether user data was touched.",
+   "url": "https://cryptoslate.com/etherscan-confirms-server-exploitation-as-ethereum-users-await-answers-on-data-exposure/"
+  },
+  {
+   "chain": "Solana",
+   "date": "15 Dec",
+   "source": "TokenPost",
+   "title": "Solana DEX Volume More Than Doubles as Crypto Sell-Off Deepens",
+   "summary": "Solana DEX activity surged to more than double its recent daily average during the sell-off, even as SOL fell about 14%.",
+   "url": "https://www.tokenpost.com/news/investing/75020"
+  },
+  {
+   "chain": "BSC",
+   "date": "15 Dec",
+   "source": "TokenPost",
+   "title": "BNB Chain Takes 34% of Year-to-Date Tokenized-Stock Volume",
+   "summary": "BNB Chain handled about $28.5B of the $83.7B in on-chain tokenized-stock spot volume so far this year.",
+   "url": "https://www.tokenpost.com/news/investing/74994"
+  },
+  {
+   "chain": "Market",
+   "date": "14 Dec",
+   "source": "CoinDesk",
+   "title": "U.S. application window opens for stablecoin issuers, and OCC urges rapid action",
+   "summary": "Existing stablecoin issuers were told to seek waivers quickly, with the bank regulator warning of penalties for missing the January deadline.",
+   "url": "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action"
+  },
+  {
+   "chain": "Market",
+   "date": "14 Dec",
+   "source": "TRM Labs",
+   "title": "A Record Year for Crypto Hacks, With Nearly USD 9 Billion Stolen",
+   "summary": "TRM tallies close to $9B stolen in 2026, about 70% of it from October's North Korea-linked Binance theft, with code exploits up more than fourfold.",
+   "url": "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "14 Dec",
+   "source": "Tech Times",
+   "title": "Ethereum Final Testnet Fork Tuesday: Glamsterdam Keeps Gas Repricing Developers Declined to Change",
+   "summary": "Glamsterdam forks the Hoodi testnet at 19:12 UTC on 15 December with its gas repricing intact, keeping 26 January as the tentative mainnet date.",
+   "url": "https://www.techtimes.com/articles/332526/20261214/ethereum-final-testnet-fork-tuesday-glamsterdam-keeps-gas-repricing-developers-declined-change.htm"
+  },
+  {
+   "chain": "Market",
+   "date": "14 Dec",
+   "source": "The Crypto Times",
+   "title": "THORChain Hack: Exploit Drains 0.667 ETH, Ethereum Trading Halted",
+   "summary": "A mismatch in how THORChain's validator and Ethereum signer parsed addresses let an attacker repeat small ETH withdrawals; Ethereum activity was halted and node bonds cover the loss.",
+   "url": "https://www.cryptotimes.io/2026/12/14/thorchain-hack-exploit-drains-0-667-eth-ethereum-trading-halted/"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "14 Dec",
+   "source": "Brave New Coin",
+   "title": "Bitcoin (BTC) Price Today: SOPR Hits 2018 and 2022 Bear Market Lows as BTC Slips Below $51K Realized Price",
+   "summary": "BTC sat near $46,800, below its roughly $51K realized price, while the spent-output profit ratio dropped to levels seen at the last two bear-market bottoms.",
+   "url": "https://bravenewcoin.com/insights/bitcoin-btc-price-today-sopr-hits-2018-and-2022-bear-market-lows-as-btc-slips-below-51k-realized-price"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "14 Dec",
+   "source": "FinanceFeeds",
+   "title": "Bitcoin Price Today: BTC Falls 2.4% to $46,789, Fear at 6",
+   "summary": "Bitcoin slid about 2% on Monday with the Fear & Greed index at an extreme 6, as traders braced for PPI and three central bank decisions.",
+   "url": "https://financefeeds.com/bitcoin-price-today-btc-falls-2-4-to-46789/"
+  },
+  {
+   "chain": "Solana",
+   "date": "14 Dec",
+   "source": "Solana Foundation",
+   "title": "Post-Quantum Update: December 14",
+   "summary": "Solana showed an 18k TPS post-quantum Agave prototype and new SIMDs, still aiming for post-quantum asset security on mainnet by 31 March 2027.",
+   "url": "https://solana.com/news/post-quantum-update-december-14"
+  },
+  {
+   "chain": "Solana",
+   "date": "14 Dec",
+   "source": "CryptoTicker",
+   "title": "Solana price at $57 as EFG Bank trades on Solana",
+   "summary": "Swiss private bank EFG completed two pilot tokenized trades on Solana, a structured note and a money market fund, while SOL held near $57.",
+   "url": "https://cryptoticker.io/en/efg-bank-solana-tokenized-trades-sol-price-57/"
+  },
+  {
+   "chain": "Solana",
+   "date": "14 Dec",
+   "source": "AD HOC NEWS",
+   "title": "Solana price: Foundation outlines faster SOL disinflation in Solana 2.0",
+   "summary": "A Solana Foundation proposal would double the yearly cut in SOL's inflation rate to 30% while keeping the 1.5% floor.",
+   "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/solana-price-foundation-outlines-faster-sol-disinflation-in-solana-2-0/70670801"
+  },
+  {
+   "chain": "BSC",
+   "date": "14 Dec",
+   "source": "crypto.news",
+   "title": "BNB Chain unveils privacy whitepaper as new layer-1 blockchain targets 2027 launch",
+   "summary": "BNB Chain laid out shielded transactions for its planned new L1, with public testing in Q1 2027 and mainnet in the second half.",
+   "url": "https://crypto.news/bnb-chain-privacy-whitepaper-new-layer-1-2027-launch/"
+  },
+  {
+   "chain": "Hyperliquid L1",
+   "date": "14 Dec",
+   "source": "BeInCrypto",
+   "title": "Why Is Hyperliquid (HYPE) Price Flat While ETF Money Returns?",
+   "summary": "HYPE ETFs logged a second week of small inflows while other altcoin funds bled, yet HYPE stayed near $61.50, well under its September high.",
+   "url": "https://beincrypto.com/hyperliquid-etf-inflows-second-week"
+  },
+  {
    "chain": "Bitcoin",
    "date": "14 Dec",
    "source": "KuCoin (BlockBeats)",
@@ -552,166 +672,6 @@ window.INTEL = {
    "title": "US Labor Department finalizes 401(k) safe harbor covering bitcoin fund reviews",
    "summary": "A new rule shields 401(k) fiduciaries who document their review of bitcoin funds, per Phemex's daily report.",
    "url": "https://www.phemex.com/news/article/phemex-crypto-market-daily-crypto-market-daily-report-market-analysis-insights-dec-13-106456"
-  },
-  {
-   "chain": "Market",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "Fed's Waller says 'DeFi crypto bros' can't escape the need for trust",
-   "summary": "Fed governor Waller argued that decentralized finance still depends on trusted parties.",
-   "url": "https://www.theblock.co/news/defi/2026-12-11-feds-waller-says-defi-crypto-bros-cant-escape-the-need-for-trust-454916"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "BitGo CEO says Bitcoin would recover 'pretty fast' if hackers dumped Satoshi's coins",
-   "summary": "BitGo's chief said a quantum-enabled dump of early coins would hit price only briefly.",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-11-bitgo-ceo-says-bitcoin-would-recover-pretty-fast-hackers-stole-dumped-satoshis-coins-454761"
-  },
-  {
-   "chain": "Market",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "Goldman Sachs drops plans for Bitcoin Premium Income ETF after NEOS acquisition",
-   "summary": "Goldman withdrew its planned bitcoin covered-call ETF after buying NEOS, which already runs similar products.",
-   "url": "https://www.theblock.co/news/markets/2026-12-11-goldman-sachs-drops-plans-bitcoin-premium-income-etf-after-neos-acquisition-454762"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "Bitcoin miners face revenue squeeze as hashprice falls 63% below 2022 bear market lows",
-   "summary": "Miner revenue per unit of hashpower has sunk far below the 2022 trough, pressuring margins.",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "TD Cowen cuts year-end 2027 bitcoin forecast to $104,000 after quantum selloff",
-   "summary": "The broker lowered its 2027 BTC target by about a third and trimmed crypto-treasury stock targets.",
-   "url": "https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733"
-  },
-  {
-   "chain": "Ethereum",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "Three dormant Ethereum addresses move $133 million in ETH after more than 10 years",
-   "summary": "Three genesis-era wallets moved a combined $133M of ether for the first time in a decade.",
-   "url": "https://www.theblock.co/news/markets/2026-12-11-three-dormant-ethereum-addresses-wake-up-to-move-133-million-in-eth-after-more-than-10-years-454704"
-  },
-  {
-   "chain": "Market",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "FDIC board approves final rule implementing GENIUS Act for payment stablecoins",
-   "summary": "The FDIC finalized how its banks may issue stablecoins through subsidiaries, effective 18 Jan 2027.",
-   "url": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693"
-  },
-  {
-   "chain": "XRPL",
-   "date": "11 Dec",
-   "source": "The Block",
-   "title": "SBI's stake in XRP treasury firm Evernorth plunges 57% in value",
-   "summary": "SBI is sitting on a large paper loss on its Evernorth holding as XRP slumped.",
-   "url": "https://www.theblock.co/news/business/2026-12-11-japans-sbi-paper-loss-evernorth-454689"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "11 Dec",
-   "source": "Binance Square",
-   "title": "Bitcoin nears record 10th straight weekly loss as price hovers just above $46,492",
-   "summary": "BTC sat near $46,800 on Friday; a Sunday close below $46,492 would make ten red weeks in a row, beating the 2022 record, with the run already down about 46%.",
-   "url": "https://www.binance.com/en/square/post/12-11-2026-bitcoin-news-bitcoin-nears-record-10th-straight-weekly-loss-as-price-hovers-just-above-46-492-397716806448900"
-  },
-  {
-   "chain": "Market",
-   "date": "11 Dec",
-   "source": "CoinDesk",
-   "title": "Bitcoin remains under pressure as interest rate and cryptography fears grow",
-   "summary": "Fed governor Waller said more hikes may be needed if inflation stays sticky, while bitcoin clawed back toward $47,000 after an Asian-session slide and oil fell more than 5%.",
-   "url": "https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "11 Dec",
-   "source": "The Crypto Basic",
-   "title": "Bitcoin developer issues urgent security warning to Ledger users after reports of drained Taproot wallets",
-   "summary": "Ledger told Taproot users who sent BTC with Bitcoin app versions before 2.6.0 to update and move funds, after reports of drained Taproot balances; Galaxy Research puts up to about 1,211 BTC at risk.",
-   "url": "https://thecryptobasic.com/2026/12/11/bitcoin-developer-issues-urgent-security-warning-to-ledger-users-after-reports-of-drained-taproot-wallets/"
-  },
-  {
-   "chain": "Market",
-   "date": "11 Dec",
-   "source": "Bitcoin Magazine",
-   "title": "US Regulators Push 2027 Crypto Rules Even After Senate Stalls CLARITY Act",
-   "summary": "With market-structure legislation stuck, the SEC, CFTC and bank regulators are writing crypto rules under existing powers, and the FDIC finalized its GENIUS Act stablecoin rule effective 18 Jan.",
-   "url": "https://bitcoinmagazine.com/news/us-regulators-push-2027-crypto"
-  },
-  {
-   "chain": "Market",
-   "date": "11 Dec",
-   "source": "TokenPost",
-   "title": "Ether spot ETFs draw $19.04 million as inflows extend to a second day",
-   "summary": "US ether ETFs took in a net $19M on 10 Dec as BlackRock's ETHA absorbed $86M against Fidelity outflows, leaving total assets near $7.31B.",
-   "url": "https://www.tokenpost.com/news/investing/73228"
-  },
-  {
-   "chain": "Market",
-   "date": "11 Dec",
-   "source": "Bitcoin Sistemi",
-   "title": "A judge in Washington rules Coinbase's staking service is not a security",
-   "summary": "A Washington state administrative judge found Coinbase staking is not a securities offering and set aside a proposed fine, though either side can still seek review.",
-   "url": "https://en.bitcoinsistemi.com/a-judge-in-washington-rules-coinbase-s-staking-service-is-not-a-security/"
-  },
-  {
-   "chain": "Solana",
-   "date": "11 Dec",
-   "source": "CoinGabbar",
-   "title": "Solana News: Will Old Apps Still Run as the SOL Price Falls?",
-   "summary": "SIMD-0500 went live on Solana mainnet, so new program deployments and upgrades must now target SBPFv3, while existing programs keep running unchanged.",
-   "url": "https://www.coingabbar.com/en/solana-news-sbpfv3-mainnet-upgrade-sol-price"
-  },
-  {
-   "chain": "Tron",
-   "date": "11 Dec",
-   "source": "Crypto Briefing via CryptoNews.net",
-   "title": "TRON DAO says network has passed $32 trillion in total transfer volume",
-   "summary": "TRON DAO reports lifetime transfers above $32T, with more than $94B of USDT circulating on the chain and about $6T of USDT moved on it this year.",
-   "url": "https://cryptonews.net/news/altcoins/33890255/"
-  },
-  {
-   "chain": "Hyperliquid L1",
-   "date": "11 Dec",
-   "source": "crypto.news",
-   "title": "Why is Hyperliquid price down today, December 11?",
-   "summary": "HYPE fell about 6% to near $59 with the wider market as futures open interest shrank to about $2.3B, down over 40% from its October peak.",
-   "url": "https://crypto.news/hyperliquid-price-down-today-hype-open-interest/"
-  },
-  {
-   "chain": "Cyber",
-   "date": "11 Dec",
-   "source": "Bitcoin Sistemi",
-   "title": "Cyber network is shutting down, claim process begins on BNB Chain",
-   "summary": "The Cyber team will halt block production on its L2 on 11 Jan 2027 and is opening a process on BNB Chain for users to claim assets.",
-   "url": "https://en.bitcoinsistemi.com/cyber-network-is-shutting-down-demand-process-begins-on-bnb-chain-for-the-network/"
-  },
-  {
-   "chain": "Zcash",
-   "date": "11 Dec",
-   "source": "Bitcoin Sistemi",
-   "title": "Zcash activates NU8 update on its official testnet",
-   "summary": "Zcash switched on its NU8 upgrade on testnet, bringing quantum-resistance groundwork and new transaction formats ahead of an unscheduled mainnet launch.",
-   "url": "https://en.bitcoinsistemi.com/zcash-activates-nu8-update-bringing-quantum-computer-resistant-payment-infrastructure-on-official-te/"
-  },
-  {
-   "chain": "Bitcoin",
-   "date": "11 Dec",
-   "source": "IT Times",
-   "title": "Crypto Prices on Dec. 11: BTC Drops 4.93%, NIGHT Plunges 7.75%",
-   "summary": "Bitcoin slid to about $47,300 by early Asian trading on Friday as the post-CPI risk-off mood carried over, with SOL and ETH also lower.",
-   "url": "https://www.ittimes.com/news/articleView.html?idxno=88437"
   }
  ],
  "launchSource": "CoinCarp",
@@ -4209,20 +4169,6 @@ window.INTEL = {
   "source": "BLS/BEA/Fed/NBS/ESRI calendars; investingLive and Rio Times week-ahead (14–18 Dec); Wisevoter US calendar; ThriveInMarkets",
   "events": [
    {
-    "time": "2026-12-13T23:50:00Z",
-    "event": "Japan Tankan survey (Q4)",
-    "region": "JP",
-    "impact": "medium",
-    "note": "08:50 JST 14 Dec"
-   },
-   {
-    "time": "2026-12-14T00:00:00Z",
-    "allDay": true,
-    "event": "G20 leaders' summit, Miami",
-    "region": "US",
-    "impact": "medium"
-   },
-   {
     "time": "2026-12-15T02:00:00Z",
     "event": "China industrial output & retail sales (Nov)",
     "region": "CN",
@@ -4360,6 +4306,14 @@ window.INTEL = {
     "note": "Per ThriveInMarkets calendar; shutdown-delayed releases"
    },
    {
+    "time": "2026-12-25T00:00:00Z",
+    "allDay": true,
+    "event": "US markets closed (Christmas)",
+    "region": "US",
+    "impact": "medium",
+    "note": "NYSE holiday; early 1pm ET close on 24 Dec"
+   },
+   {
     "time": "2027-01-27T19:00:00Z",
     "event": "FOMC rate decision (Jan 26–27)",
     "region": "US",
@@ -4369,48 +4323,8 @@ window.INTEL = {
   ]
  },
  "unlocks": {
-  "source": "TokenPost/PANews weekly unlock list (13 Dec); CoinGabbar Tokenomist-based December calendar (30 Nov prices) for later dates; ThriveInMarkets. Dates UTC.",
+  "source": "Tokenomist Dec 14–20 digest; TokenPost/CryptoRank weekly list (13 Dec); CoinGabbar Tokenomist-based December calendar for later dates. Dates UTC.",
   "items": [
-   {
-    "date": "2026-12-14",
-    "token": "PIEVERSE",
-    "name": "Pieverse",
-    "valueUsd": 166000000,
-    "pctCirc": 9.84,
-    "recipients": "Investors, team and advisors, community, ecosystem, foundation, marketing",
-    "url": "https://www.tokenpost.com/news/investing/74175",
-    "note": "TokenPost/PANews weekly list (13 Dec prices); CoinGabbar/Tokenomist end-Nov figure $139M"
-   },
-   {
-    "date": "2026-12-14",
-    "token": "YZY",
-    "name": "YZY",
-    "valueUsd": 8400000,
-    "pctCirc": 3.95,
-    "recipients": "",
-    "url": "https://www.tokenpost.com/news/investing/74175",
-    "note": "TokenPost/PANews weekly list (13 Dec prices)"
-   },
-   {
-    "date": "2026-12-14",
-    "token": "SEI",
-    "name": "Sei",
-    "valueUsd": 2900000,
-    "pctCirc": null,
-    "recipients": "",
-    "url": "https://thriveinmarkets.com/calendar/2026-12-14/",
-    "note": "Single source (ThriveInMarkets calendar)"
-   },
-   {
-    "date": "2026-12-14",
-    "token": "DGAI",
-    "name": "DGrid AI",
-    "valueUsd": 2100000,
-    "pctCirc": 1.33,
-    "recipients": "",
-    "url": "https://www.tokenpost.com/news/investing/74175",
-    "note": "TokenPost/PANews weekly list (13 Dec prices)"
-   },
    {
     "date": "2026-12-15",
     "token": "STRK",
@@ -4435,11 +4349,11 @@ window.INTEL = {
     "date": "2026-12-16",
     "token": "CRO",
     "name": "Cronos",
-    "valueUsd": 39100000,
+    "valueUsd": 39400000,
     "pctCirc": 2.25,
     "recipients": "",
-    "url": "https://www.tokenpost.com/news/investing/74175",
-    "note": "TokenPost/PANews weekly list (13 Dec prices)"
+    "url": "https://insights.unlocks.app/weekly-unlock-digest-dec-14-20-2026-pieverses-165m-unlock-leads-a-263m-week-as-the-fed-hikes-again-2/",
+    "note": "Tokenomist Dec 14–20 digest"
    },
    {
     "date": "2026-12-16",
@@ -4470,6 +4384,16 @@ window.INTEL = {
     "recipients": "",
     "url": "https://www.tokenpost.com/news/investing/74175",
     "note": "TokenPost/PANews weekly list (13 Dec prices)"
+   },
+   {
+    "date": "2026-12-20",
+    "token": "BR",
+    "name": "Bedrock",
+    "valueUsd": 10600000,
+    "pctCirc": null,
+    "recipients": "",
+    "url": "https://www.tokenpost.com/news/investing/74540",
+    "note": "TokenPost/CryptoRank: ~16% of market cap"
    },
    {
     "date": "2026-12-22",
