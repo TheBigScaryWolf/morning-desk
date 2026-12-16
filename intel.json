@@ -1,15 +1,14 @@
 {
- "updatedAt": "2026-12-15T01:57:47Z",
- "briefNote": "Crawled 2026-12-15 UTC. RSS feeds, CoinCarp and Farside could not be fetched (permission requests unanswered), so news came from search results and article pages and token-sale lists are unchanged. Monday (14 Dec) ETH ETF flows were not yet published, so ETF data still ends 11 Dec. Weekly sections unchanged from yesterday.",
+ "updatedAt": "2026-12-16T01:58:05Z",
+ "briefNote": "Crawled 2026-12-16 UTC. RSS feeds, CoinCarp and Farside could not be fetched (permission requests unanswered), so news came from search results and article pages and token-sale lists are unchanged. ETH ETF data now runs to Monday 14 Dec; Tuesday's figures were not yet published. Weekly sections unchanged since Monday.",
  "brief": [
-  "**BTC & sentiment:** bitcoin gave back its weekly gain on Monday, sliding about 2% to near $46,800, below its ~$51K realized price; Fear & Greed sits at an extreme 6 and on-chain SOPR has hit levels last seen at the 2018 and 2022 bottoms. ETH is near $1,450, SOL near $57.",
-  "**ETFs:** ether funds ended last week −$22M (an 11th straight weekly outflow) with $7.15B in net assets; BlackRock's ETHA took in $243M while Fidelity's FETH lost $156M. Monday's figures are not out yet. Small HYPE ETFs logged a second week of inflows.",
-  "**Macro today:** US PPI (Nov) at 13:30 UTC (−0.2% m/m expected) and Empire State manufacturing, after UK jobs data. Wednesday brings US retail sales and UK CPI; Thursday the BoE and ECB (hikes expected); Friday the BoJ (hike to 1.5% expected).",
-  "**Stablecoin rules:** the OCC opened its GENIUS Act licensing and waiver window, giving issuers about five weeks before the 18 January effective date and warning of penalties for stragglers.",
-  "**Ethereum:** Glamsterdam forks the Hoodi testnet at about 19:12 UTC today, its final testnet step before a tentative 26 January mainnet. Etherscan disclosed a server breach via Microsoft IIS flaws and has not yet said whether user data was exposed.",
-  "**Security:** TRM puts 2026 hack losses at a record ~$9B, about 70% from October's Binance theft. THORChain paused Ethereum after a small exploit, and Abstract L2 shuts down today.",
-  "**Solana & BNB:** Solana kept its March 2027 post-quantum target and floated faster SOL disinflation; Swiss bank EFG ran pilot tokenized trades on Solana. BNB Chain published a privacy whitepaper for its new L1 (testnet Q1, mainnet H2 2027) and has ~34% of tokenized-stock volume this year.",
-  "**Unlocks (next 3 days):** Starknet ~$5M (3.2%) today, Cronos ~$39M (2.3%) and Arbitrum ~$9M (1.5%) on 16 Dec; then LayerZero ~$15M, Bedrock ~$11M and Lista on 20 Dec."
+  "**BTC & sentiment:** bitcoin fell to a nine-day low near $43,700 on Tuesday as tech stocks sold off and tax-loss selling hit, then recovered to about $45,000; ETH is near $1,400 and SOL near $56. Fear & Greed is at an extreme 5, and liquidations topped $700M.",
+  "**ETFs:** spot bitcoin funds lost $289M on Monday (third straight outflow day, led by IBIT and FBTC); ether funds shed $46.5M, their second losing session, leaving about $7.1B in net assets.",
+  "**Macro today:** UK CPI (07:00 UTC), euro-area flash PMIs, then US retail sales (13:30 UTC) and US flash PMIs. Tuesday's US PPI dipped 0.1% but core rose a hot 0.4%, keeping a January Fed hike in play. BoE and ECB decide Thursday, the BoJ Friday; hikes are expected at all three.",
+  "**Regulation:** 24 US states sued the CFTC over its prediction-market rule, NYC lawmakers threatened Polymarket with a subpoena, and the SEC gave WisdomTree relief to tokenize an ETF. The Bank of England proposed a £40B cap per systemic sterling stablecoin.",
+  "**Ethereum & L2s:** Vitalik Buterin proposed a 160-bit security target for Ethereum. Arbitrum became the first L2 to pass $500B in cumulative Uniswap volume, and Superstate brought its ~$1B tokenized funds to Avalanche.",
+  "**Other chains:** Polygon PoS activated its Salvador hard fork; Solana's post-quantum test cluster sustained 18,000 TPS; Zcash's NU8 upgrade with post-quantum addresses is a few days out. Ledger traced a Taproot key flaw to its random-number generator and urged users of older addresses to move funds.",
+  "**Unlocks (next 3 days):** Arbitrum ~$9M (1.5%), STBL ~$5.7M and Magma ~$4.6M today; Cronos ~$39M (2.3%) around 16–17 Dec; Spark ~$3.6M (7.8%) and Pudgy Penguins ~$2.3M on 17 Dec; RateX ~$4.9M on 19 Dec. LayerZero ~$15M and Bedrock ~$11M follow on 20 Dec."
  ],
  "launches": [
   {
@@ -380,6 +379,94 @@
    "chain": "Market",
    "date": "15 Dec",
    "source": "The Block",
+   "title": "Bitcoin slides to $44,000 amid equities selloff and year-end tax-loss harvesting",
+   "summary": "BTC hit a nine-day low near $44K as tech stocks fell, leveraged longs were liquidated and investors booked tax losses.",
+   "url": "https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411"
+  },
+  {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "CoinDesk",
+   "title": "Live updates: Bitcoin stays under pressure as risk assets continue to sell off",
+   "summary": "Bitcoin bounced off a $43,670 low toward $45,500 while a NY Fed official signalled more rate hikes next year.",
+   "url": "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain"
+  },
+  {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "The Motley Fool",
+   "title": "Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar",
+   "summary": "November producer prices dipped 0.1% on energy but core rose 0.4%, keeping odds of a January Fed hike high.",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/crypto-prices-today-dec-15-bitcoin-slides-toward-usd45-000-as-sticky-inflation-fuels-rate-hike-fears-and-a-stronger-dollar/"
+  },
+  {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "TokenPost",
+   "title": "U.S. Bitcoin ETFs See $289 Million in Net Outflows; Ether ETFs Lose $46.5 Million",
+   "summary": "Spot bitcoin funds bled for a third day led by IBIT and FBTC, and ether funds lost money for a second session.",
+   "url": "https://www.tokenpost.com/news/investing/75143"
+  },
+  {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "BitPredict",
+   "title": "24 US States Sue CFTC Over Prediction-Market Rule as Bitcoin Slides 6.9%",
+   "summary": "Two dozen states sued to stop a CFTC prediction-market rule they say overrides state gambling law.",
+   "url": "https://www.bitpredict.io/crypto-news/2026-12-15"
+  },
+  {
+   "chain": "Ethereum",
+   "date": "15 Dec",
+   "source": "The Block",
+   "title": "Vitalik Buterin proposes 160-bit security target for Ethereum to make network AI-proof",
+   "summary": "Buterin suggested a higher cryptographic security target for Ethereum to stay safe against more capable attackers.",
+   "url": "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403"
+  },
+  {
+   "chain": "Arbitrum",
+   "date": "15 Dec",
+   "source": "Crypto Briefing",
+   "title": "Arbitrum becomes first layer-2 to pass $500 billion in Uniswap volume",
+   "summary": "Uniswap said Arbitrum is the first L2 to top $500B in cumulative trading on the DEX, though weekly volume has cooled.",
+   "url": "https://cryptobriefing.com/arbitrum-first-layer-2-500-billion-uniswap-volume/"
+  },
+  {
+   "chain": "Avalanche",
+   "date": "15 Dec",
+   "source": "Crypto Briefing",
+   "title": "Superstate integrates Avalanche to expand tokenized funds and institutional collateral",
+   "summary": "Superstate, with about $1B in tokenized funds on Ethereum and Solana, added Avalanche so its fund shares can serve as onchain collateral.",
+   "url": "https://cryptobriefing.com/superstate-integrates-avalanche-tokenized-funds"
+  },
+  {
+   "chain": "Starknet",
+   "date": "15 Dec",
+   "source": "The Crypto Times",
+   "title": "Starknet Price Gains 15% After Token Unlock as Short Sellers Lose $2.35M",
+   "summary": "STRK rallied after its monthly unlock of about 127M tokens, squeezing short positions.",
+   "url": "https://cryptotimes.io/2026/12/15/starknet-price-gains-15-after-token-unlock-as-short-sellers-lose-2-35m"
+  },
+  {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "The Crypto Basic",
+   "title": "TCB Daily Edition: What Happened in Crypto on December 15, 2026",
+   "summary": "Roundup: Ledger traced a Taproot key flaw to its random-number generator, Chainlink added NYSE data feeds and the BoE set a £40B cap per systemic stablecoin.",
+   "url": "https://thecryptobasic.com/2026/12/15/tcb-daily-edition-what-happened-in-crypto-on-december-15-2026/"
+  },
+  {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "KuCoin",
+   "title": "Crypto Daily Market Report – December 15, 2026",
+   "summary": "Fear & Greed fell to 5; the report also flags Polygon's Salvador hard fork going live and Solana's post-quantum test cluster hitting 18,000 TPS.",
+   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-15-2026"
+  },
+  {
+   "chain": "Market",
+   "date": "15 Dec",
+   "source": "The Block",
    "title": "OCC opens stablecoin license window ahead of GENIUS Act, setting up holiday crunch for issuers",
    "summary": "The OCC began taking stablecoin issuer applications and waiver requests, urging early filings before the GENIUS Act takes effect on 18 January.",
    "url": "https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353"
@@ -407,6 +494,38 @@
    "title": "BNB Chain Takes 34% of Year-to-Date Tokenized-Stock Volume",
    "summary": "BNB Chain handled about $28.5B of the $83.7B in on-chain tokenized-stock spot volume so far this year.",
    "url": "https://www.tokenpost.com/news/investing/74994"
+  },
+  {
+   "chain": "Market",
+   "date": "14 Dec",
+   "source": "The Block",
+   "title": "NYC Council threatens Polymarket with subpoena at heated prediction market hearing",
+   "summary": "New York City lawmakers warned Polymarket it could be compelled to testify after a tense hearing on prediction markets.",
+   "url": "https://www.theblock.co/news/regulation/2026-12-14-nyc-council-threatens-polymarket-subpoena-heated-prediction-market-hearing-455371"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "14 Dec",
+   "source": "The Block",
+   "title": "Jack Mallers pushes back against freezing Satoshi's bitcoin",
+   "summary": "Strike's CEO rejected proposals to freeze early-era coins over quantum fears, calling it confiscation.",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "14 Dec",
+   "source": "The Block",
+   "title": "Crypto exchange Kraken launches onchain USDC loans backed by bitcoin",
+   "summary": "Kraken now lets users borrow USDC onchain against BTC collateral.",
+   "url": "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241"
+  },
+  {
+   "chain": "Bitcoin",
+   "date": "14 Dec",
+   "source": "The Block",
+   "title": "'Dots don't panic': Michael Saylor's Strategy acquires another 500 bitcoin for $24 million as BTC ends nine-week losing streak",
+   "summary": "Strategy added a small 500 BTC purchase, lifting its stack to about 853,500 BTC.",
+   "url": "https://www.theblock.co/news/business/2026-12-14-dots-dont-panic-michael-saylor-strategy-bitcoin-ends-nine-week-losing-streak-455132"
   },
   {
    "chain": "Market",
@@ -599,88 +718,16 @@
    "title": "Ethereum price at $1,467: Ether lags Bitcoin's rebound",
    "summary": "ETH rose less than BTC on Saturday while the validator exit queue grew to about 1.5M ETH, roughly a 27-day wait.",
    "url": "https://cryptoticker.io/en/ether-lags-recovery-ethereum-price-1467/"
-  },
-  {
-   "chain": "Base",
-   "date": "12 Dec",
-   "source": "Crypto Briefing",
-   "title": "Base aims for 12 to 24 hard forks next year, says Jesse Pollak",
-   "summary": "Base plans a hard fork every two to four weeks in 2027, up from four this year.",
-   "url": "https://cryptobriefing.com/base-aims-12-to-24-hard-forks-next-year"
-  },
-  {
-   "chain": "Market",
-   "date": "12 Dec",
-   "source": "CoinDesk",
-   "title": "Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo",
-   "summary": "Bamboo froze about A$28M of customer funds after a service provider failed; administrators hold a first creditors' meeting on 22 Dec.",
-   "url": "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo"
-  },
-  {
-   "chain": "Solana",
-   "date": "12 Dec",
-   "source": "KuCoin (daily briefing)",
-   "title": "Hylo Earn Pool drained of about $5.2M via hyloSOL pricing mismatch",
-   "summary": "An attacker exploited a gap between live and epoch hyloSOL rates to burn ~9.9M hyUSD from Hylo's Earn Pool; the protocol paused and offered a 10% bounty.",
-   "url": "https://www.kucoin.com/news/insight/BTC/6b1d41cdfe7b0a0007ed0d9e"
-  },
-  {
-   "chain": "Market",
-   "date": "12 Dec",
-   "source": "TokenPost",
-   "title": "Two of 11 Ethereum ETFs see outflows as daily net withdrawals reach $3 million",
-   "summary": "Ether funds slipped back to a small $3M net outflow on 11 Dec as Fidelity's FETH outflow offset BlackRock's ETHA inflow; assets stand near $7.15B.",
-   "url": "https://www.tokenpost.com/news/investing/73663"
-  },
-  {
-   "chain": "Market",
-   "date": "12 Dec",
-   "source": "The Coin Republic",
-   "title": "Crypto ETFs Lose $200M as Fidelity and BlackRock Lead Outflows",
-   "summary": "US spot bitcoin ETFs lost about $197M on 11 Dec, taking December outflows past $800M, while ether funds were roughly flat.",
-   "url": "https://www.thecoinrepublic.com/2026/12/12/crypto-etfs-lose-200m-as-fidelity-and-blackrock-lead-outflows/"
-  },
-  {
-   "chain": "Market",
-   "date": "12 Dec",
-   "source": "CryptoSlate",
-   "title": "The Fed is raising rates as America loses jobs, trapping Bitcoin in a different kind of bear market",
-   "summary": "Analysis argues that hikes amid falling payrolls and near-record real yields leave bitcoin in an inflation-driven bear market.",
-   "url": "https://cryptoslate.com/fed-raises-rates-us-job-losses-bitcoin-bear-market/"
-  },
-  {
-   "chain": "Market",
-   "date": "12 Dec",
-   "source": "CryptoTicker",
-   "title": "Bond yields and bitcoin: a five-year correlation of just 0.03",
-   "summary": "A data look finds bitcoin has barely tracked Treasury yields over five years despite the current rate-driven selloff.",
-   "url": "https://cryptoticker.io/en/bond-yields-bitcoin-correlation/"
-  },
-  {
-   "chain": "Polkadot",
-   "date": "12 Dec",
-   "source": "CryptoTicker",
-   "title": "Polkadot app hits Google Play: can the messenger lift DOT from $0.54?",
-   "summary": "Polkadot's messaging and payments app is now on Android, with DOT trading near $0.54.",
-   "url": "https://cryptoticker.io/en/polkadot-app-google-play-cash-payments/"
-  },
-  {
-   "chain": "Market",
-   "date": "12 Dec",
-   "source": "Phemex",
-   "title": "US Labor Department finalizes 401(k) safe harbor covering bitcoin fund reviews",
-   "summary": "A new rule shields 401(k) fiduciaries who document their review of bitcoin funds, per Phemex's daily report.",
-   "url": "https://www.phemex.com/news/article/phemex-crypto-market-daily-crypto-market-daily-report-market-analysis-insights-dec-13-106456"
   }
  ],
  "launchSource": "CoinCarp",
  "launchSourceUrl": "https://www.coincarp.com/past-ido/",
  "etf": {
   "eth": {
-   "source": "Farside (history) + SoSoValue via TokenPost/KuCoin for recent days",
-   "asOf": "2026-12-11",
-   "cumulative": 10442658200,
-   "aum": 7154000000,
+   "source": "Farside (history) + SoSoValue via TokenPost for recent days",
+   "asOf": "2026-12-14",
+   "cumulative": 10396168200,
+   "aum": 7100000000,
    "last7d": null,
    "days": [
     {
@@ -3126,6 +3173,10 @@
     {
      "date": "2026-12-11",
      "flow": -3001800
+    },
+    {
+     "date": "2026-12-14",
+     "flow": -46490000
     }
    ],
    "last30d": null,
@@ -4185,7 +4236,7 @@
     "event": "US PPI (Nov)",
     "region": "US",
     "impact": "medium",
-    "note": "Consensus −0.2% m/m headline, +0.2% core (investingLive)"
+    "note": "Actual: −0.1% m/m headline, core +0.4% m/m (4.9% y/y), hotter than the +0.2% expected"
    },
    {
     "time": "2026-12-15T13:30:00Z",
@@ -4322,28 +4373,8 @@
   ]
  },
  "unlocks": {
-  "source": "Tokenomist Dec 14–20 digest; TokenPost/CryptoRank weekly list (13 Dec); CoinGabbar Tokenomist-based December calendar for later dates. Dates UTC.",
+  "source": "Bitcoin Sistemi/AltcoinBuzz (Tokenomist/CoinGlass data) Dec 14–20 lists; TokenPost/KuCoin weekly lists; CoinGabbar Tokenomist-based December calendar for later dates. Dates UTC.",
   "items": [
-   {
-    "date": "2026-12-15",
-    "token": "STRK",
-    "name": "Starknet",
-    "valueUsd": 4800000,
-    "pctCirc": 3.15,
-    "recipients": "Early contributors, investors",
-    "url": "https://www.tokenpost.com/news/investing/74175",
-    "note": "TokenPost/PANews weekly list (13 Dec prices)"
-   },
-   {
-    "date": "2026-12-15",
-    "token": "CONX",
-    "name": "CONX",
-    "valueUsd": 8000000,
-    "pctCirc": null,
-    "recipients": "",
-    "url": "https://www.coingabbar.com/en/december-2026-token-unlocks",
-    "note": "Single source (CoinGabbar, Tokenomist daily list, 30 Nov prices)"
-   },
    {
     "date": "2026-12-16",
     "token": "CRO",
@@ -4365,22 +4396,48 @@
     "note": "TokenPost/PANews weekly list (13 Dec prices)"
    },
    {
+    "date": "2026-12-16",
+    "token": "STBL",
+    "name": "STBL",
+    "valueUsd": 5660000,
+    "pctCirc": null,
+    "recipients": "Team, staking",
+    "url": "https://www.altcoinbuzz.io/arbitrum-token-unlock-date-split"
+   },
+   {
+    "date": "2026-12-16",
+    "token": "MAGMA",
+    "name": "Magma Finance",
+    "valueUsd": 4630000,
+    "pctCirc": null,
+    "recipients": "",
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-scheduled-for-18-altcoins-this-week-here-s-the-day-by-day-hour-by-hour/"
+   },
+   {
+    "date": "2026-12-17",
+    "token": "SPK",
+    "name": "Spark",
+    "valueUsd": 3580000,
+    "pctCirc": 7.8,
+    "recipients": "",
+    "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-15-2026"
+   },
+   {
+    "date": "2026-12-19",
+    "token": "RTX",
+    "name": "RateX",
+    "valueUsd": 4890000,
+    "pctCirc": null,
+    "recipients": "",
+    "url": "https://en.bitcoinsistemi.com/watch-out-major-token-unlocks-scheduled-for-18-altcoins-this-week-here-s-the-day-by-day-hour-by-hour/"
+   },
+   {
     "date": "2026-12-20",
     "token": "ZRO",
     "name": "LayerZero",
     "valueUsd": 15300000,
     "pctCirc": 3.56,
     "recipients": "Strategic partners, core contributors",
-    "url": "https://www.tokenpost.com/news/investing/74175",
-    "note": "TokenPost/PANews weekly list (13 Dec prices)"
-   },
-   {
-    "date": "2026-12-20",
-    "token": "LISTA",
-    "name": "Lista DAO",
-    "valueUsd": 2700000,
-    "pctCirc": 4.82,
-    "recipients": "",
     "url": "https://www.tokenpost.com/news/investing/74175",
     "note": "TokenPost/PANews weekly list (13 Dec prices)"
    },
@@ -4395,14 +4452,14 @@
     "note": "TokenPost/CryptoRank: ~16% of market cap"
    },
    {
-    "date": "2026-12-22",
-    "token": "MBG",
-    "name": "MultiBank Group",
-    "valueUsd": 2400000,
-    "pctCirc": null,
+    "date": "2026-12-20",
+    "token": "LISTA",
+    "name": "Lista DAO",
+    "valueUsd": 2700000,
+    "pctCirc": 4.82,
     "recipients": "",
-    "url": "https://www.coingabbar.com/en/december-2026-token-unlocks",
-    "note": "Single source (CoinGabbar, 30 Nov prices)"
+    "url": "https://www.tokenpost.com/news/investing/74175",
+    "note": "TokenPost/PANews weekly list (13 Dec prices)"
    },
    {
     "date": "2026-12-23",
@@ -4441,6 +4498,24 @@
     "recipients": "",
     "url": "https://www.coingabbar.com/en/december-2026-token-unlocks",
     "note": "Single source (CoinGabbar, 30 Nov prices)"
+   },
+   {
+    "date": "2026-12-29",
+    "token": "FF",
+    "name": "Falcon Finance",
+    "valueUsd": 19000000,
+    "pctCirc": null,
+    "recipients": "",
+    "url": "https://www.coingabbar.com/en/december-2026-token-unlocks"
+   },
+   {
+    "date": "2026-12-30",
+    "token": "KMNO",
+    "name": "Kamino",
+    "valueUsd": 5200000,
+    "pctCirc": null,
+    "recipients": "",
+    "url": "https://www.coingabbar.com/en/december-2026-token-unlocks"
    }
   ]
  },
